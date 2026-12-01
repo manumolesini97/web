@@ -1,0 +1,125 @@
+{
+  "site": {
+    "name": "Manu Molesini",
+    "role": "Director & Photographer",
+    "base": "London / Worldwide",
+    "url": "https://manumolesini.com",
+    "email": "contact@manumolesini.com",
+    "instagram": "https://www.instagram.com/manu.molesini/",
+    "instagramHandle": "@manu.molesini",
+    "title": "Manu Molesini — Director & Photographer | Fashion, Sport & Destination Films",
+    "description": "Manu Molesini is a director and photographer working where sport, fashion and destination meet. She films real people in real places, in the moment, for brands, athletes and talent.",
+    "bio": [
+      "Manu Molesini is a director and photographer working where sport, fashion and destination meet. She films real people in real places, in the moment, for brands, athletes and talent, with a cinematic, elegant and sensitive eye.",
+      "She directs, shoots and edits, often leading small, trusted crews. She works in English, Spanish, Italian and Portuguese."
+    ],
+    "names": ["Lacoste", "Stella Artois", "ATP", "WTA", "Falconeri", "Adidas", "Wilson", "Radisson Collection", "Oakberry"],
+    "languages": ["English", "Spanish", "Italian", "Portuguese"],
+    "knowsAbout": ["Film direction", "Fashion film", "Sports film", "Tennis", "Destination film", "Photography", "Analogue film photography"],
+    "portrait": { "src": "manu-molesini-portrait.jpg", "w": 1100, "h": 1100, "alt": "Manu Molesini with her camera in the desert." }
+  },
+  "films": [
+    {
+      "slug": "stella-artois",
+      "title": "Stella Artois",
+      "sub": "Marina Ruy Barbosa & Chico Lachowski",
+      "place": "",
+      "year": "2026",
+      "genre": "Commercial",
+      "description": "A scripted lifestyle commercial with Marina Ruy Barbosa and Chico Lachowski.",
+      "about": ["Stella Artois", "Marina Ruy Barbosa", "Chico Lachowski"],
+      "video": "",
+      "instagram": "",
+      "frames": [
+        { "src": "stella-artois-01.jpg", "w": 1800, "h": 1323, "alt": "Chico Lachowski raises a glass of Stella Artois on a rooftop at dusk." }
+      ]
+    },
+    {
+      "slug": "lacoste",
+      "title": "Lacoste",
+      "sub": "SS26 · Grigor Dimitrov & Arthur Fils",
+      "place": "Paris",
+      "year": "2025",
+      "genre": "Campaign",
+      "description": "Lacoste SS26 with Grigor Dimitrov and Arthur Fils, directed and shot in Paris.",
+      "about": ["Lacoste", "Grigor Dimitrov", "Arthur Fils"],
+      "video": "",
+      "instagram": "",
+      "frames": [
+        { "src": "lacoste-ss26-01.jpg", "w": 1800, "h": 1013, "alt": "A tennis player in a white Lacoste polo reads a tennis magazine on the grass, surrounded by tennis balls." }
+      ]
+    },
+    {
+      "slug": "serena-williams",
+      "title": "WTA",
+      "sub": "Serena Williams",
+      "place": "London",
+      "year": "2026",
+      "genre": "Sport film",
+      "description": "Serena Williams returns to the court in London. Published with the WTA.",
+      "about": ["WTA", "Serena Williams"],
+      "video": "",
+      "instagram": "",
+      "frames": [
+        { "src": "serena-williams-01.jpg", "w": 1200, "h": 1800, "alt": "Serena Williams serves on grass in front of a full stand in London." },
+        { "src": "serena-williams-02.jpg", "w": 1200, "h": 1800, "alt": "Serena Williams follows through on a serve on grass." }
+      ]
+    },
+    {
+      "slug": "tsitsipas",
+      "title": "Stefanos Tsitsipas",
+      "sub": "Postcards from London",
+      "place": "Wimbledon",
+      "year": "2025",
+      "genre": "Sport and destination film",
+      "description": "Postcards from London, a film with Stefanos Tsitsipas at Wimbledon.",
+      "about": ["Stefanos Tsitsipas", "Wimbledon"],
+      "video": "",
+      "instagram": "",
+      "frames": [
+        { "src": "tsitsipas-postcards-01.jpg", "w": 1127, "h": 1500, "alt": "Stefanos Tsitsipas in motion blur on a grass court at Wimbledon." }
+      ]
+    },
+    {
+      "slug": "us-open",
+      "title": "US Open",
+      "sub": "The Energy of NYC",
+      "place": "New York",
+      "year": "2025",
+      "genre": "Sport and destination film",
+      "description": "The Energy of NYC, a film from the US Open in New York.",
+      "about": ["US Open", "New York"],
+      "video": "",
+      "instagram": "",
+      "frames": [
+        { "src": "us-open-energy-01.jpg", "w": 1290, "h": 943, "alt": "The US Open sign and clock against a summer sky in New York." }
+      ]
+    }
+  ],
+  "stills": [
+    {
+      "slug": "hsbc-championships",
+      "title": "HSBC Championships",
+      "sub": "ATP & WTA",
+      "place": "London",
+      "year": "2026",
+      "onFilm": false,
+      "photos": [
+        { "src": "hsbc-championships-01.jpg", "w": 1200, "h": 1500, "alt": "Seen from above, a player and her long shadow on the grass court, racquet in hand." },
+        { "src": "hsbc-championships-02.jpg", "w": 1201, "h": 1500, "alt": "A player kisses her racquet strings in close-up, a pink wristband on her wrist." },
+        { "src": "hsbc-championships-03.jpg", "w": 1200, "h": 1500, "alt": "Grass courts seen from above, with London townhouses behind." }
+      ]
+    },
+    {
+      "slug": "adidas-event",
+      "title": "Adidas event",
+      "sub": "Alexander Zverev, Stefanos Tsitsipas & Daria Kasatkina",
+      "place": "",
+      "year": "2025",
+      "onFilm": true,
+      "photos": [
+        { "src": "adidas-event-01.jpg", "w": 1125, "h": 1500, "alt": "Alexander Zverev smiles and holds up a tennis ball with the Adidas logo." }
+      ]
+    }
+  ]
+}
