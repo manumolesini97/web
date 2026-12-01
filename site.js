@@ -26,10 +26,9 @@
       if (dist > n / 2) dist -= n;
       if (dist < -n / 2) dist += n;
       var ad = Math.abs(dist);
-      r.style.setProperty('--ty', (dist * 116) + '%');
-      r.style.setProperty('--rx', (-dist * 34) + 'deg');
-      r.style.setProperty('--sc', ad === 0 ? 1 : 0.94);
-      r.style.setProperty('--op', ad === 0 ? 1 : (ad === 1 ? 0.3 : 0));
+      r.style.setProperty('--d', String(dist));
+      r.style.setProperty('--sc', ad === 0 ? 1 : 0.92);
+      r.style.setProperty('--op', ad === 0 ? 1 : (ad === 1 ? 0.34 : 0));
       r.style.setProperty('--gs', ad === 0 ? 0 : 1);
       r.style.visibility = ad <= 1 ? 'visible' : 'hidden';
       r.style.zIndex = String(10 - ad);
@@ -227,23 +226,8 @@
     });
   }
 
-  /* ---------- Vista previa: comparar tipografías ---------- */
-  function setType(t) {
-    root.dataset.type = t;
-    $$('[data-type-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.typeSet === t ? 'true' : 'false'); });
-  }
-  var pv = $$('[data-type-set]');
-  if (pv.length) {
-    try { var saved = localStorage.getItem('mm-type'); if (saved === 'serif' || saved === 'sans') setType(saved); } catch (e) {}
-    pv.forEach(function (b) {
-      b.addEventListener('click', function () {
-        setType(b.dataset.typeSet);
-        try { localStorage.setItem('mm-type', b.dataset.typeSet); } catch (e) {}
-      });
-    });
-  }
-
   place();
   route();
   window.addEventListener('hashchange', route);
+  setTimeout(function () { if (wheel) wheel.classList.add('ready'); }, 80);
 })();

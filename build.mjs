@@ -37,12 +37,12 @@ const rows = films
       ? `<video class="frame" muted loop playsinline preload="metadata"${f.frames[0] ? ` poster="assets/img/${f.frames[0].src}"` : ''} style="aspect-ratio:${f.videoRatio || '4/3'}"><source src="assets/video/${f.video}" type="video/mp4"></video>`
       : '';
     const frames = f.frames.slice(f.video ? 1 : 0).map((p) => img(p, 'frame', true)).join('\n');
-    return `<article class="row" data-slug="${f.slug}">
+    return `<article class="row" data-slug="${f.slug}" data-n="${Math.min(3, f.frames.length + (f.video ? 1 : 0) - (f.video && f.frames.length ? 1 : 0))}">
 <div class="row-text">
 <span class="eyebrow">${[pad(k + 1), where(f)].filter(Boolean).join(' · ')}</span>
 <h2 class="title">${esc(f.title)}</h2>
 <p class="sub">${esc(f.sub)}</p>
-<a class="open" href="#${f.slug}">Open film ${arrow('right')}</a>
+<a class="open" href="#${f.slug}"><span class="ball" aria-hidden="true"></span>Open film ${arrow('right')}</a>
 </div>
 <a class="row-frames" href="#${f.slug}" tabindex="-1" aria-hidden="true">
 ${media}${frames}
@@ -165,7 +165,7 @@ const og = films[1] && films[1].frames[0] ? films[1].frames[0].src : site.portra
 const title = preview ? 'Manu Molesini Web' : site.title;
 
 const html = `<!DOCTYPE html>
-<html lang="en" data-type="serif">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -178,24 +178,15 @@ const html = `<!DOCTYPE html>
 <meta property="og:url" content="${site.url}/">
 <meta property="og:image" content="${site.url}/assets/img/${og}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F6F2EA">
+<meta name="theme-color" content="#F5F2EB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
 <div class="app" id="app">
-${
-  preview
-    ? `<div class="pv" role="group" aria-label="Vista previa">
-<span>Vista previa · Títulos</span>
-<button type="button" data-type-set="serif" aria-pressed="true">Serif</button>
-<button type="button" data-type-set="sans" aria-pressed="false">Sans</button>
-</div>`
-    : ''
-}
 <header class="top" id="top">
 <a class="mark" href="#films">${esc(site.name)}</a>
 <nav aria-label="Main">
