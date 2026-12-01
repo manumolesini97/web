@@ -1,17 +1,18 @@
 // Genera index.html a partir de content.json.
 // Uso:  node build.mjs            → versión para publicar
-//       node build.mjs --preview  → versión de revisión (con el selector de tipografía)
+//       node build.mjs --preview  → versión de revisión (título corto)
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const preview = process.argv.includes('--preview');
 const here = (p) => new URL(p, import.meta.url);
-const { site, films, stills } = JSON.parse(readFileSync(here('./content.json'), 'utf8'));
+const source = process.env.CONTENT || './content.json';
+const { site, films, stills } = JSON.parse(readFileSync(here(source), 'utf8'));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pad = (n) => String(n).padStart(2, '0');
 const where = (x) => [x.place, x.year].filter(Boolean).join(' · ');
 const img = (p, cls, eager) =>
-  `<img class="${cls}" src="assets/img/${p.src}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" style="aspect-ratio:${p.w}/${p.h}"${eager ? '' : ' loading="lazy" decoding="async"'}>`;
+  `<img${cls ? ` class="${cls}"` : ''} src="assets/img/${p.src}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" style="aspect-ratio:${p.w}/${p.h}"${eager ? '' : ' loading="lazy" decoding="async"'}>`;
 const arrow = (dir) => {
   const paths = {
     right: 'M2.5 8H13.5M9 3.5L13.5 8L9 12.5',
@@ -29,15 +30,19 @@ const reelNav = (target, count, label) =>
 <button type="button" class="icon-btn" data-step="1" aria-label="Next ${label}">${arrow('right')}</button>
 </div>`
     : '';
+const videoRatio = (f) => f.videoRatio || '4/3';
+
+const foot = `<footer class="foot">
+<span>All films and photographs © ${esc(site.name)}</span>
+<span>Based in London, working worldwide</span>
+</footer>`;
 
 // ---------- Portada: la rueda de films ----------
+// En la rueda entran hasta 8 frames por film; la página del proyecto los muestra todos.
 const rows = films
   .map((f, k) => {
-    const media = f.video
-      ? `<video class="frame" muted loop playsinline preload="metadata"${f.frames[0] ? ` poster="assets/img/${f.frames[0].src}"` : ''} style="aspect-ratio:${f.videoRatio || '4/3'}"><source src="assets/video/${f.video}" type="video/mp4"></video>`
-      : '';
-    const frames = f.frames.slice(f.video ? 1 : 0).map((p) => img(p, 'frame', true)).join('\n');
-    return `<article class="row" data-slug="${f.slug}" data-n="${Math.min(3, f.frames.length + (f.video ? 1 : 0) - (f.video && f.frames.length ? 1 : 0))}">
+    const strip = f.frames.slice(0, 8);
+    return `<article class="row" data-slug="${f.slug}" data-n="${Math.min(3, strip.length)}">
 <div class="row-text">
 <span class="eyebrow">${[pad(k + 1), where(f)].filter(Boolean).join(' · ')}</span>
 <h2 class="title">${esc(f.title)}</h2>
@@ -45,45 +50,46 @@ const rows = films
 <a class="open" href="#${f.slug}"><span class="ball" aria-hidden="true"></span>Open film ${arrow('right')}</a>
 </div>
 <a class="row-frames" href="#${f.slug}" tabindex="-1" aria-hidden="true">
-${media}${frames}
+${strip.map((p) => img(p, 'frame', true)).join('\n')}
 </a>
 <button type="button" class="ghost" aria-label="Show ${esc(f.title)}, ${esc(f.sub)}"></button>
 </article>`;
   })
   .join('\n\n');
 
-// ---------- La sala de cine: una ficha por film ----------
-const cines = films
+// ---------- La página de cada film: título gigante y mosaico ----------
+const projects = films
   .map((f, k) => {
-    const next = films[(k + 1) % films.length];
-    const id = `reel-${f.slug}`;
-    const shots = [
-      f.video
-        ? `<figure class="shot"><video muted loop playsinline preload="none"${f.frames[0] ? ` poster="assets/img/${f.frames[0].src}"` : ''}><source src="assets/video/${f.video}" type="video/mp4"></video></figure>`
-        : '',
-      ...f.frames.slice(f.video ? 1 : 0).map((p) => `<figure class="shot">${img(p, '', false)}</figure>`),
-    ].filter(Boolean);
-    return `<article class="cine" data-slug="${f.slug}" aria-labelledby="c-${f.slug}" hidden>
-<div class="stage">
-<div class="reel" id="${id}" tabindex="0" aria-label="${esc(f.title)}, ${esc(f.sub)}">
-${shots.join('\n')}
+    const before = films[(k - 1 + films.length) % films.length];
+    const after = films[(k + 1) % films.length];
+    const poster = f.frames[0];
+    const hero = f.video
+      ? `<button type="button" class="play" data-video="assets/video/${f.video}" data-title="${esc(f.title)}" style="--r:${videoRatio(f).replace('/', ' / ')}" aria-label="Play ${esc(f.title)}, ${esc(f.sub)}">
+${poster ? img(poster, '', true) : ''}
+<span class="play-label"><span class="ball" aria-hidden="true"></span>Play film</span>
+</button>`
+      : '';
+    const tiles = f.frames
+      .slice(f.video ? 1 : 0)
+      .map((p) => `<figure style="--r:${(p.w / p.h).toFixed(4)}">${img(p, '', false)}</figure>`)
+      .join('\n');
+    return `<section class="view view-project" data-view="${f.slug}" aria-labelledby="p-${f.slug}" hidden>
+<p class="credits">${esc([f.sub, where(f)].filter(Boolean).join(' · '))}</p>
+<h1 class="project-title" id="p-${f.slug}">${esc(f.title)}</h1>
+${hero}
+<div class="mosaic">
+${tiles}
 </div>
-${reelNav(id, shots.length, 'frame')}
-</div>
-<div class="cine-info">
-<div class="cine-head">
-<span class="eyebrow">${where(f)}</span>
-<h2 class="title" id="c-${f.slug}">${esc(f.title)}</h2>
-<p class="sub">${esc(f.sub)}</p>
+<div class="project-foot">
 <p class="desc">${esc(f.description)}</p>
+${f.instagram ? `<a class="more" href="${esc(f.instagram)}">Watch with sound on Instagram ${arrow('right')}</a>` : ''}
 </div>
-<div class="cine-links">
-${f.video ? '<button type="button" class="text-btn snd" aria-pressed="false">Sound off</button>' : ''}
-${f.instagram ? `<a href="${esc(f.instagram)}">Watch with sound on Instagram ${arrow('right')}</a>` : ''}
-<a href="#${next.slug}">Next film: ${esc(next.title)} ${arrow('right')}</a>
-</div>
-</div>
-</article>`;
+<nav class="pager" aria-label="More films">
+<a href="#${before.slug}">${arrow('left')}<span>${esc(before.title)}</span></a>
+<a href="#${after.slug}"><span>${esc(after.title)}</span>${arrow('right')}</a>
+</nav>
+${foot}
+</section>`;
   })
   .join('\n\n');
 
@@ -141,7 +147,7 @@ const ld = {
       name: `${f.title}: ${f.sub}`,
       description: `${f.description} Directed by ${site.name}.`,
       ...(f.frames[0] ? { image: `${site.url}/assets/img/${f.frames[0].src}` } : {}),
-      ...(f.video ? { contentUrl: `${site.url}/assets/video/${f.video}`, thumbnailUrl: `${site.url}/assets/img/${f.frames[0].src}` } : {}),
+      ...(f.video && f.frames[0] ? { contentUrl: `${site.url}/assets/video/${f.video}`, thumbnailUrl: `${site.url}/assets/img/${f.frames[0].src}` } : {}),
       dateCreated: f.year,
       ...(f.genre ? { genre: f.genre } : {}),
       ...(f.place ? { locationCreated: { '@type': 'Place', name: f.place } } : {}),
@@ -199,7 +205,7 @@ const html = `<!DOCTYPE html>
 
 <main id="main">
 
-<section class="view view-films" id="v-films" aria-label="Films">
+<section class="view view-films" data-view="films" aria-label="Films">
 <h1 class="sr-only">${esc(site.name)}, director and photographer</h1>
 <p class="sr-only">${esc(site.description)}</p>
 <div class="wheel" id="wheel">
@@ -217,20 +223,19 @@ ${rows}
 </div>
 </section>
 
-<section class="view view-stills" id="v-stills" aria-label="Stills" hidden>
+${projects}
+
+<section class="view view-stills" data-view="stills" aria-label="Stills" hidden>
 <div class="page-head">
 <h1 class="page-title">Stills</h1>
 </div>
 
 ${series}
 
-<footer class="foot">
-<span>All films and photographs © ${esc(site.name)}</span>
-<span>Based in London, working worldwide</span>
-</footer>
+${foot}
 </section>
 
-<section class="view view-about" id="v-about" aria-label="About" hidden>
+<section class="view view-about" data-view="about" aria-label="About" hidden>
 <div class="about-hero">
 <div class="portrait">${img(site.portrait, '', false)}</div>
 <div class="about-id">
@@ -255,22 +260,20 @@ ${site.bio.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 <a class="ig" href="${site.instagram}">Instagram ${esc(site.instagramHandle)}</a>
 </div>
 </div>
-<footer class="foot">
-<span>All films and photographs © ${esc(site.name)}</span>
-<span>Based in London, working worldwide</span>
-</footer>
+${foot}
 </section>
 
 </main>
 
-<div class="cinema" id="cinema" role="dialog" aria-modal="true" aria-label="Film" hidden>
+<div class="cinema" id="cinema" role="dialog" aria-modal="true" aria-label="Film player" hidden>
 <div class="cine-top">
-<a class="mark" href="#films">${esc(site.name)}</a>
-<a class="close" href="#films" id="close">Close</a>
+<span class="mark" id="cine-title"></span>
+<div class="cine-ctl">
+<button type="button" class="text-btn" id="snd" aria-pressed="false">Sound off</button>
+<button type="button" class="text-btn" id="close">Close</button>
 </div>
-
-${cines}
-
+</div>
+<div class="stage"><video id="film" playsinline loop></video></div>
 </div>
 </div>
 <script src="site.js"></script>

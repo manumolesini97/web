@@ -1,6 +1,7 @@
 :root {
   /* Layout: a gallery wall that turns like a wheel. One work at a time, with its strip of
-     frames; the works before and after tilt away, grey. Opening a work dims the room to a cinema. */
+     frames; the works before and after tilt away, grey. Opening a work gives it a light page of its
+     own: a title as wide as the screen and a tight mosaic. Only playing the film dims the room. */
   --paper: #F5F2EB;
   --ink: #141412;
   --muted: #6B665E;
@@ -63,7 +64,9 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .view { flex: 1 1 auto; min-height: 0; }
 .view[hidden] { display: none; }
 .view-films { display: flex; flex-direction: column; }
-.view-stills, .view-about { overflow-y: auto; }
+.view-stills, .view-about, .view-project { overflow-y: auto; }
+.view-project { animation: arrive 420ms ease both; }
+@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- Portada: la rueda ---------- */
 .wheel {
@@ -86,12 +89,12 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   flex: 0 1 400px; min-width: 0; padding: 0 var(--gutter);
   display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
 }
-.open, .cine-links a {
+.open, .more {
   display: inline-flex; align-items: center; gap: 9px; padding: 8px 0;
   font-size: 13px; font-weight: 500; text-decoration: none;
 }
 .open .ball { margin-right: 0; }
-.open:hover, .cine-links a:hover, .close:hover, .ig:hover, .mail:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.open:hover, .more:hover, .pager a:hover span, .text-btn:hover, .ig:hover, .mail:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .row-frames {
   flex: 1 1 460px; min-width: 0; display: flex; align-items: center; gap: 10px;
   overflow: hidden; text-decoration: none;
@@ -118,7 +121,60 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer;
 }
 
-/* ---------- La sala de cine ---------- */
+/* ---------- La página de cada film ---------- */
+.credits {
+  margin: 0; padding: clamp(4px, 1.4vh, 16px) var(--gutter) 0;
+  font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--muted);
+}
+.project-title {
+  margin: 0; padding: clamp(6px, 1.4vh, 14px) var(--gutter) clamp(16px, 3vh, 32px);
+  font-weight: 700; text-transform: uppercase; text-align: center;
+  font-size: clamp(46px, 12.5vw, 200px); line-height: 0.84; letter-spacing: -0.04em;
+  text-wrap: balance; overflow-wrap: break-word;
+}
+.play {
+  position: relative; display: block; overflow: hidden;
+  width: min(100%, calc(78vh * var(--r))); aspect-ratio: var(--r);
+  margin: 0 auto 4px; padding: 0; border: 0; background: var(--line); color: var(--ink); cursor: pointer;
+}
+.play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.play-label {
+  position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center;
+  min-height: 44px; padding: 0 18px 0 16px; border-radius: 999px; background: var(--paper);
+  font-family: var(--sans); font-size: 13px; font-weight: 600;
+}
+/* El mosaico: filas justificadas de borde a borde. Sin script ya queda armado; el script lo afina. */
+.mosaic {
+  --mh: clamp(118px, 22vw, 330px);
+  position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 4px;
+}
+.mosaic figure {
+  flex: var(--r) 1 calc(var(--r) * var(--mh)); min-width: 0; max-width: calc(var(--r) * 78vh);
+  margin: 0; background: var(--line);
+}
+.mosaic img { display: block; width: 100%; height: auto; }
+.mosaic.set { display: block; }
+.mosaic.set figure { position: absolute; max-width: none; overflow: hidden; }
+.mosaic.set img { height: 100%; object-fit: cover; }
+.project-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+  gap: 6px 40px; padding: 16px var(--gutter) 0;
+}
+.desc { margin: 0; max-width: 56ch; padding: 8px 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.pager {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: clamp(40px, 9vh, 96px) var(--gutter) clamp(30px, 6vh, 64px);
+}
+.pager a {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 44px; min-width: 0;
+  font-size: clamp(15px, 1.5vw, 21px); font-weight: 700; line-height: 1.05;
+  letter-spacing: -0.01em; text-transform: uppercase; text-decoration: none;
+}
+.pager a:last-child { text-align: right; }
+.pager svg { flex: none; }
+.pager a:hover span { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+/* ---------- La sala de cine: solo mientras corre el film ---------- */
 .cinema {
   position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column;
   background: var(--cinema); color: var(--cinema-ink); color-scheme: dark;
@@ -126,37 +182,21 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 }
 .cinema[hidden] { display: none; }
 @keyframes dim { from { opacity: 0; } to { opacity: 1; } }
-.cine-top { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 10px var(--gutter) 4px; }
-.close { padding: 10px 0; font-size: 13px; font-weight: 500; text-decoration: none; }
-.cine { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-.cine[hidden] { display: none; }
-.stage { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-.reel {
-  flex: 1 1 auto; min-height: 0; display: flex; overflow-x: auto;
-  scroll-snap-type: x mandatory; scrollbar-width: none;
+.cine-top {
+  flex: none; display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: 10px var(--gutter) 4px;
 }
-.reel::-webkit-scrollbar, .strip::-webkit-scrollbar { display: none; }
-.shot {
-  flex: none; width: 100%; min-width: 0; height: 100%; margin: 0; padding: 0 var(--gutter);
-  display: flex; align-items: center; justify-content: center; scroll-snap-align: center;
-}
-.shot img, .shot video { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-.reel-nav { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500; }
-.reel-nav[hidden] { display: none; }
-.reel-count { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
-.cine-info {
-  flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-  gap: 10px 40px; padding: 12px var(--gutter) 18px;
-}
-.cine-head { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-.cine .eyebrow { color: var(--cinema-muted); }
-.cine .title { font-size: clamp(30px, 4.4vw, 68px); }
-.desc { margin: 0; max-width: 54ch; font-size: 14px; line-height: 1.5; color: var(--cinema-muted); }
-.cine-links { display: flex; flex-direction: column; align-items: flex-end; }
+.cine-ctl { display: flex; align-items: center; gap: 28px; }
+.stage { flex: 1 1 auto; min-height: 0; padding: 4px var(--gutter) var(--gutter); }
+.stage video { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
 .text-btn {
   min-height: 44px; margin: 0; padding: 0; border: 0; background: transparent; color: inherit;
   font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
 }
+.reel-nav { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500; }
+.reel-nav[hidden] { display: none; }
+.reel-count { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
+.strip::-webkit-scrollbar { display: none; }
 
 /* ---------- Stills ---------- */
 .page-head { padding: clamp(14px, 3.6vh, 44px) var(--gutter) clamp(14px, 3vh, 28px); }
@@ -169,7 +209,7 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   padding: 26px 0 34px; border-top: 1px solid var(--line);
 }
 .series-text {
-  flex: 0 1 400px; min-width: 0; padding: 0 var(--gutter);
+  flex: 0 0 auto; width: min(400px, 100%); min-width: 0; padding: 0 var(--gutter);
   display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
 }
 .series .title { font-size: clamp(26px, 2.9vw, 42px); }
@@ -237,13 +277,15 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   .row[data-n="2"] .frame { height: clamp(170px, 23vh, 215px); }
   .row[data-n="1"] .frame { max-height: clamp(170px, 24vh, 220px); max-width: calc(100vw - 2 * var(--gutter)); }
   .strip img { height: clamp(240px, 46vh, 420px); }
-  .cine-links { align-items: flex-start; }
+  .credits { font-size: 11px; }
+  .pager { align-items: flex-start; }
+  .pager a { flex: 0 1 46%; }
   .page-title { font-size: clamp(52px, 17vw, 96px); }
   .about-name { font-size: clamp(52px, 17vw, 110px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .wheel.ready .row { transition: none; }
-  .cinema { animation: none; }
-  .reel, .strip { scroll-behavior: auto; }
+  .cinema, .view-project { animation: none; }
+  .strip { scroll-behavior: auto; }
 }

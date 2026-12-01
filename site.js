@@ -2,7 +2,6 @@
   'use strict';
 
   var d = document;
-  var root = d.documentElement;
   function $(s, r) { return (r || d).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -11,9 +10,11 @@
   var n = rows.length;
   var i = 0;
   var slugs = rows.map(function (r) { return r.dataset.slug; });
-  var views = { films: $('#v-films'), stills: $('#v-stills'), about: $('#v-about') };
+  var views = {};
+  $$('[data-view]').forEach(function (v) { views[v.dataset.view] = v; });
   var current = 'films';
   var cinema = $('#cinema');
+  var film = $('#film');
   var main = $('#main');
   var top = $('#top');
   var counter = $('#counter');
@@ -35,18 +36,13 @@
       r.style.pointerEvents = ad <= 1 ? 'auto' : 'none';
       r.dataset.d = String(dist);
       if (ad === 0) r.removeAttribute('aria-hidden'); else r.setAttribute('aria-hidden', 'true');
-      $$('a.open, .ghost', r).forEach(function (el) { el.tabIndex = ad === 0 && el.className !== 'ghost' ? 0 : -1; });
-      var v = $('video', r);
-      if (v) { if (ad === 0 && cinema.hidden) { tryPlay(v); } else { v.pause(); } }
+      $$('a.open', r).forEach(function (el) { el.tabIndex = ad === 0 ? 0 : -1; });
+      $$('.ghost', r).forEach(function (el) { el.tabIndex = -1; });
     });
     if (counter) counter.textContent = pad(i + 1);
   }
 
   function go(k) { i = ((k % n) + n) % n; place(); }
-
-  function tryPlay(v) {
-    try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
-  }
 
   var wheel = $('#wheel');
   var acc = 0, locked = false, lastWheel = 0, lastSpin = 0;
@@ -86,85 +82,172 @@
     b.addEventListener('click', function () { go(slugs.indexOf(b.parentNode.dataset.slug)); });
   });
 
-  /* ---------- Vistas y sala de cine ---------- */
+  /* ---------- Vistas ---------- */
   function show(name) {
     current = name;
-    Object.keys(views).forEach(function (k) { if (views[k]) views[k].hidden = k !== name; });
+    Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
+    var tab = slugs.indexOf(name) >= 0 ? 'films' : name;
     $$('[data-nav]').forEach(function (a) {
-      if (a.dataset.nav === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (a.dataset.nav === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
 
-  function openCine(slug) {
-    if (cinema.hidden) lastFocus = d.activeElement;
-    cinema.hidden = false;
-    main.inert = true; top.inert = true;
-    $$('.cine', cinema).forEach(function (a) {
-      var on = a.dataset.slug === slug;
-      a.hidden = !on;
-      var v = $('video', a);
-      if (on) {
-        var reel = $('.reel', a);
-        if (reel) { reel.scrollLeft = 0; updateCount(reel); }
-        if (v) { v.muted = true; setSound(a, false); tryPlay(v); }
-      } else if (v) { v.pause(); }
+  /* ---------- La página de cada film ---------- */
+  /* El título ocupa el ancho de la pantalla: en una línea si entra grande, si no, una palabra por línea. */
+  function fitTitle(view) {
+    var h = $('.project-title', view);
+    if (!h) return;
+    var text = h.dataset.text || (h.dataset.text = h.textContent.replace(/\s+/g, ' ').trim());
+    var cs = getComputedStyle(h);
+    var avail = h.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (!(avail > 0)) return;
+    var probe = d.createElement('span');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-size:100px;letter-spacing:-0.04em';
+    h.appendChild(probe);
+    function widthOf(t) { probe.textContent = t; return probe.getBoundingClientRect().width || 1; }
+    var narrow = window.innerWidth < 880;
+    var cap = Math.min(window.innerHeight * 0.3, 260);
+    var one = 100 * avail / widthOf(text);
+    var size, wrap = false;
+    if (one >= (narrow ? 58 : 84)) {
+      size = Math.min(one, cap);
+    } else {
+      var widest = Math.max.apply(null, text.split(' ').map(widthOf));
+      size = Math.min(100 * avail / widest, cap);
+      wrap = true;
+    }
+    h.removeChild(probe);
+    h.style.fontSize = Math.floor(size) + 'px';
+    h.style.whiteSpace = wrap ? 'normal' : 'nowrap';
+  }
+
+  /* El mosaico: filas justificadas de borde a borde. En pantallas angostas, de a dos. */
+  function layMosaic(view) {
+    var m = $('.mosaic', view);
+    if (!m) return;
+    var W = m.clientWidth;
+    var figs = $$('figure', m);
+    if (!W || !figs.length) return;
+    var gap = 4;
+    var ratios = figs.map(function (f) { return parseFloat(f.style.getPropertyValue('--r')) || 1.3333; });
+    var lines = [];
+    var k;
+    if (W < 700) {
+      for (k = 0; k < figs.length; k += 2) lines.push(k + 1 < figs.length ? [k, k + 1] : [k]);
+    } else {
+      var target = Math.max(230, Math.min(360, W * 0.235));
+      var line = [], sum = 0;
+      for (k = 0; k < figs.length; k++) {
+        var filled = sum * target + gap * Math.max(0, line.length - 1);
+        var withIt = (sum + ratios[k]) * target + gap * line.length;
+        if (line.length && withIt > W && (withIt - W) > (W - filled)) { lines.push(line); line = []; sum = 0; }
+        line.push(k); sum += ratios[k];
+        if (sum * target + gap * (line.length - 1) >= W) { lines.push(line); line = []; sum = 0; }
+      }
+      if (line.length) lines.push(line);
+    }
+    var maxH = Math.round(window.innerHeight * 0.78);
+    var y = 0;
+    lines.forEach(function (ln) {
+      var sum = 0;
+      ln.forEach(function (idx) { sum += ratios[idx]; });
+      var inner = W - gap * (ln.length - 1);
+      var h = Math.min(inner / sum, maxH);
+      var x = (W - (h * sum + gap * (ln.length - 1))) / 2;
+      ln.forEach(function (idx) {
+        var w = ratios[idx] * h;
+        var s = figs[idx].style;
+        s.left = x.toFixed(2) + 'px'; s.top = y.toFixed(2) + 'px';
+        s.width = w.toFixed(2) + 'px'; s.height = h.toFixed(2) + 'px';
+        x += w + gap;
+      });
+      y += h + gap;
     });
-    rows.forEach(function (r) { var v = $('video', r); if (v) v.pause(); });
-    var c = $('#close');
-    if (c) c.focus();
+    m.style.height = Math.max(0, y - gap).toFixed(2) + 'px';
+    m.classList.add('set');
   }
 
-  function closeCine() {
-    if (cinema.hidden) return;
-    cinema.hidden = true;
-    main.inert = false; top.inert = false;
-    $$('video', cinema).forEach(function (v) { v.pause(); });
-    place();
-    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  function dress() {
+    var v = views[current];
+    if (!v || slugs.indexOf(current) < 0) return;
+    fitTitle(v);
+    layMosaic(v);
   }
 
-  function setSound(article, on) {
-    var b = $('.snd', article);
+  /* ---------- La sala de cine: solo mientras corre el film ---------- */
+  function tryPlay(v) {
+    try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+  function setSound(on) {
+    var b = $('#snd');
     if (!b) return;
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.textContent = on ? 'Sound on' : 'Sound off';
   }
-  $$('.snd').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var a = b.closest('.cine');
-      var v = a && $('video', a);
-      if (!v) return;
-      v.muted = !v.muted;
-      setSound(a, !v.muted);
-      if (!v.muted) tryPlay(v);
-    });
+  function openCine(src, title) {
+    if (!cinema || !film) return;
+    lastFocus = d.activeElement;
+    cinema.hidden = false;
+    main.inert = true; top.inert = true;
+    var t = $('#cine-title');
+    if (t) t.textContent = title || '';
+    if (film.getAttribute('src') !== src) film.setAttribute('src', src);
+    film.muted = true; setSound(false);
+    tryPlay(film);
+    var c = $('#close');
+    if (c) c.focus();
+  }
+  function closeCine() {
+    if (!cinema || cinema.hidden) return;
+    cinema.hidden = true;
+    main.inert = false; top.inert = false;
+    if (film) film.pause();
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+  $$('.play').forEach(function (b) {
+    b.addEventListener('click', function () { openCine(b.dataset.video, b.dataset.title); });
   });
+  var closeBtn = $('#close'), sndBtn = $('#snd');
+  if (closeBtn) closeBtn.addEventListener('click', closeCine);
+  if (sndBtn) sndBtn.addEventListener('click', function () {
+    film.muted = !film.muted;
+    setSound(!film.muted);
+    if (!film.muted) tryPlay(film);
+  });
+  if (film) film.addEventListener('click', function () { if (film.paused) tryPlay(film); else film.pause(); });
 
+  /* ---------- Rutas ---------- */
   function route() {
     var h = (location.hash || '').slice(1);
-    var k = slugs.indexOf(h);
-    if (k >= 0) { show('films'); i = k; place(); openCine(h); return; }
     closeCine();
+    var k = slugs.indexOf(h);
+    if (k >= 0 && views[h]) {
+      i = k; place();
+      show(h);
+      views[h].scrollTop = 0;
+      dress();
+      return;
+    }
     if (h === 'contact') {
       show('about');
       var c = $('#contact');
       if (c && c.scrollIntoView) c.scrollIntoView();
       return;
     }
-    show(views[h] ? h : 'films');
+    show(views[h] && slugs.indexOf(h) < 0 ? h : 'films');
     if (views[current]) views[current].scrollTop = 0;
     fit();
   }
 
-  /* ---------- Tiras de imágenes (frames y stills) ---------- */
+  /* ---------- Tiras de fotos (stills) ---------- */
   function step(el) { var f = el.firstElementChild; return f ? f.getBoundingClientRect().width + 8 : el.clientWidth; }
   function updateCount(el) {
     var nav = $('.reel-nav[data-for="' + el.id + '"]');
     if (!nav) return;
     var total = el.children.length;
-    var isReel = el.classList.contains('reel');
-    var at = Math.round(el.scrollLeft / Math.max(1, isReel ? el.clientWidth : step(el)));
-    if (!isReel && el.scrollLeft > 0 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 2) at = total - 1;
+    var at = Math.round(el.scrollLeft / Math.max(1, step(el)));
+    if (el.scrollLeft > 0 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 2) at = total - 1;
     at = Math.min(total - 1, Math.max(0, at));
     var c = $('.reel-count', nav);
     if (c) c.textContent = (at + 1) + ' / ' + total;
@@ -176,16 +259,17 @@
       if (el && el.clientWidth) nav.hidden = el.scrollWidth <= el.clientWidth + 2;
     });
   }
-  window.addEventListener('resize', fit);
-  window.addEventListener('load', fit);
+  var again = null;
+  function settle() { fit(); dress(); }
+  window.addEventListener('resize', function () { clearTimeout(again); again = setTimeout(settle, 120); });
+  window.addEventListener('load', settle);
+  if (d.fonts && d.fonts.ready && d.fonts.ready.then) d.fonts.ready.then(dress);
   $$('.reel-nav').forEach(function (nav) {
     var el = d.getElementById(nav.dataset.for);
     if (!el) return;
     $$('button', nav).forEach(function (b) {
       b.addEventListener('click', function () {
-        var dir = Number(b.dataset.step) || 1;
-        var by = el.classList.contains('reel') ? el.clientWidth : step(el);
-        el.scrollBy({ left: dir * by, behavior: 'smooth' });
+        el.scrollBy({ left: (Number(b.dataset.step) || 1) * step(el), behavior: 'smooth' });
       });
     });
     var tick = null;
@@ -197,13 +281,15 @@
 
   /* ---------- Teclado ---------- */
   d.addEventListener('keydown', function (e) {
-    if (!cinema.hidden) {
-      if (e.key === 'Escape') { location.hash = 'films'; return; }
-      var reel = $('.cine:not([hidden]) .reel', cinema);
-      if (reel && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
-        reel.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * reel.clientWidth, behavior: 'smooth' });
-        e.preventDefault();
-      }
+    if (cinema && !cinema.hidden) {
+      if (e.key === 'Escape') closeCine();
+      return;
+    }
+    var k = slugs.indexOf(current);
+    if (k >= 0) {
+      if (e.key === 'Escape') location.hash = 'films';
+      if (e.key === 'ArrowRight') location.hash = slugs[(k + 1) % n];
+      if (e.key === 'ArrowLeft') location.hash = slugs[(k - 1 + n) % n];
       return;
     }
     if (current !== 'films') return;
