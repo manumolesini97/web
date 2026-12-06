@@ -6,11 +6,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const preview = process.argv.includes('--preview');
 const here = (p) => new URL(p, import.meta.url);
 const source = process.env.CONTENT || './content.json';
-const { site, films, stills } = JSON.parse(readFileSync(here(source), 'utf8'));
+const { site, films, stills, workOrder } = JSON.parse(readFileSync(here(source), 'utf8'));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pad = (n) => String(n).padStart(2, '0');
-const where = (x) => [x.place, x.year].filter(Boolean).join(' · ');
+// El año no se muestra en ninguna página (decisión de Manu, 04/12/2026): queda solo en los datos para AI.
 const img = (p, cls, eager) =>
   `<img${cls ? ` class="${cls}"` : ''} src="assets/img/${p.src}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" style="aspect-ratio:${p.w}/${p.h}"${eager ? '' : ' loading="lazy" decoding="async"'}>`;
 const arrow = (dir) => {
@@ -31,28 +31,87 @@ const reelNav = (target, count, label) =>
 </div>`
     : '';
 const videoRatio = (f) => f.videoRatio || '4/3';
+// Mi nombre: serif angosta en mayúsculas, con la inicial de cada palabra en itálica (las M M, que también son mi monograma).
+const wordmark = (name) => name.split(' ').map((w) => `<i>${esc(w.charAt(0))}</i>${esc(w.slice(1))}`).join(' ');
 
 const foot = `<footer class="foot">
 <span>All films and photographs © ${esc(site.name)}</span>
 <span>Based in London, working worldwide</span>
 </footer>`;
 
+// ---------- La cinta: quién soy, dónde trabajo y para qué estoy disponible ----------
+const tape = site.ticker
+  ? [...site.ticker.map((t) => `<span>${esc(t)}</span>`), site.status ? `<span><b>${esc(site.status)}</b></span>` : ''].join('')
+  : '';
+// La cinta es corta: se repite para que llene el ancho y gire sin cortes.
+const ticker = tape
+  ? `<div class="ticker" role="note" aria-label="${esc([...site.ticker, site.status].filter(Boolean).join('. '))}">
+<div class="ticker-run" aria-hidden="true"><div class="ticker-half">${tape.repeat(4)}</div><div class="ticker-half">${tape.repeat(4)}</div></div>
+</div>`
+  : '';
+
 // ---------- Portada: la rueda de films ----------
 // En la rueda entran hasta 8 frames por film; la página del proyecto los muestra todos.
-const rows = films
-  .map((f, k) => {
-    const strip = f.frames.slice(0, 8);
-    return `<article class="row" data-slug="${f.slug}" data-n="${Math.min(3, strip.length)}">
+const crops = ['4 / 5', '4 / 3'];
+// Los trabajos con home: false no entran en la rueda: viven en More work, con su página propia.
+const homeFilms = films.filter((f) => f.home !== false);
+// Series de fotos en la rueda (04/12/2026, en prueba): entran después del film que dice su homeAfter.
+const homeStills = stills.filter((x) => x.homeAfter);
+const wheelItems = [];
+homeFilms.forEach((f) => {
+  wheelItems.push({ kind: 'film', f });
+  homeStills.filter((x) => x.homeAfter === f.slug).forEach((x) => wheelItems.push({ kind: 'still', s: x }));
+});
+// El frame que se mueve en las variantes nuevas de la portada: el primer loop del film (si no hay, su primer frame).
+const heroOf = (f) => {
+  const keys = f.loops ? Object.keys(f.loops).map(Number).filter((k) => f.frames[k]).sort((a, b) => a - b) : [];
+  const k = keys.length ? keys[0] : 0;
+  return { loop: keys.length ? f.loops[String(k)] : null, poster: f.frames[k] };
+};
+const mediaOf = (p, loop) => (loop
+  ? `<video muted loop playsinline disablepictureinpicture preload="none" poster="assets/img/${p.src}" data-src="assets/video/${loop}" aria-label="${esc(p.alt)}"></video>`
+  : `<img src="assets/img/${p.src}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}">`);
+const rows = wheelItems
+  .map((it, k) => {
+    if (it.kind === 'still') {
+      // Una serie de fotos: en "Hoy", su tira; en las variantes nuevas, dos fotos 4:5 que ocupan lo mismo que un frame.
+      const x = it.s;
+      const strip = x.photos.slice(0, 8);
+      const tiles = strip.map((p, j) => `<span class="tile" style="aspect-ratio:${crops[j % 2]}">${mediaOf(p, null)}</span>`).join('\n');
+      const pair = x.photos.slice(0, 2).map((p) => `<span class="pair-cell">${mediaOf(p, null)}</span>`).join('');
+      return `<article class="row row-photos" data-slug="stills-${x.slug}" data-n="${Math.min(3, strip.length)}" data-label="View">
 <div class="row-text">
-<span class="eyebrow">${[pad(k + 1), where(f)].filter(Boolean).join(' · ')}</span>
-<h2 class="title">${esc(f.title)}</h2>
-<p class="sub">${esc(f.sub)}</p>
-<a class="open" href="#${f.slug}"><span class="ball" aria-hidden="true"></span>Open film ${arrow('right')}</a>
+<span class="eyebrow"><span class="num">${pad(k + 1)}</span>${[x.onFilm ? 'Photographs · Shot on film' : 'Photographs', x.place].filter(Boolean).map((t) => ` · ${esc(t)}`).join('')}</span>
+<h2 class="title"><a href="#stills-${x.slug}">${esc(x.title)}</a></h2>
+${x.sub ? `<p class="sub">${esc(x.sub)}</p>` : ''}
+</div>
+<a class="row-frames" href="#stills-${x.slug}" tabindex="-1" aria-hidden="true">
+${tiles}
+</a>
+<a class="row-hero" href="#stills-${x.slug}" tabindex="-1" aria-hidden="true"><span class="hero-pair">${pair}</span></a>
+<button type="button" class="ghost" aria-label="Show ${esc([x.title, x.sub].filter(Boolean).join(', '))}"></button>
+</article>`;
+    }
+    const f = it.f;
+    const strip = f.frames.slice(0, 8);
+    const tiles = strip
+      .map((p, j) => `<span class="tile" style="aspect-ratio:${crops[j % 2]}">${mediaOf(p, f.loops && f.loops[j])}</span>`)
+      .join('\n');
+    const hero = heroOf(f);
+    // Sin "Open film": el título es el link, y en la compu el punto que sigue al mouse dice "Watch".
+    // Arriba del título va qué es el proyecto: Film, Film + Photographs o Photographs.
+    // Las piezas personales lo dicen primero, como Samba (04/12/2026): "Personal · Film + Photographs".
+    return `<article class="row" data-slug="${f.slug}" data-n="${Math.min(3, strip.length)}" data-label="Watch">
+<div class="row-text">
+<span class="eyebrow"><span class="num">${pad(k + 1)}</span>${[f.personal ? 'Personal' : '', f.photos ? 'Film + Photographs' : 'Film', f.place].filter(Boolean).map((t) => ` · ${esc(t)}`).join('')}</span>
+<h2 class="title"><a href="#${f.slug}">${esc(f.title)}</a></h2>
+${f.sub ? `<p class="sub">${esc(f.sub)}</p>` : ''}
 </div>
 <a class="row-frames" href="#${f.slug}" tabindex="-1" aria-hidden="true">
-${strip.map((p) => img(p, 'frame', true)).join('\n')}
+${tiles}
 </a>
-<button type="button" class="ghost" aria-label="Show ${esc(f.title)}, ${esc(f.sub)}"></button>
+<a class="row-hero" href="#${f.slug}" tabindex="-1" aria-hidden="true"><span class="hero-one">${mediaOf(hero.poster, hero.loop)}</span></a>
+<button type="button" class="ghost" aria-label="Show ${esc([f.title, f.sub].filter(Boolean).join(', '))}"></button>
 </article>`;
   })
   .join('\n\n');
@@ -60,29 +119,64 @@ ${strip.map((p) => img(p, 'frame', true)).join('\n')}
 // ---------- La página de cada film: título gigante y mosaico ----------
 const projects = films
   .map((f, k) => {
-    const before = films[(k - 1 + films.length) % films.length];
-    const after = films[(k + 1) % films.length];
+    // El orden sigue la línea de la portada y vuelve a empezar (05/12/2026, pedido de Manu: que la rueda nunca pare).
+    // Los que van solo en More work siguen el orden de la lista.
+    const hk = homeFilms.indexOf(f);
+    const before = hk >= 0 ? homeFilms[(hk - 1 + homeFilms.length) % homeFilms.length] : films[(k - 1 + films.length) % films.length];
+    const after = hk >= 0 ? homeFilms[(hk + 1) % homeFilms.length] : films[(k + 1) % films.length];
+    const ahead = after.frames[0];
     const poster = f.frames[0];
     const hero = f.video
-      ? `<button type="button" class="play" data-video="assets/video/${f.video}" data-title="${esc(f.title)}" style="--r:${videoRatio(f).replace('/', ' / ')}" aria-label="Play ${esc(f.title)}, ${esc(f.sub)}">
+      ? `<button type="button" class="play" data-video="assets/video/${f.video}" data-title="${esc(f.title)}" style="--r:${videoRatio(f).replace('/', ' / ')}" aria-label="Play ${esc([f.title, f.sub].filter(Boolean).join(', '))}">
 ${poster ? img(poster, '', true) : ''}
-<span class="play-label"><span class="ball" aria-hidden="true"></span>Play film</span>
+<video class="p-auto" muted loop playsinline preload="none" data-src="assets/video/${f.video}" aria-hidden="true"></video>
+<span class="play-label"><span class="ball" aria-hidden="true"></span><span class="pl-play">Play film</span><span class="pl-sound">Sound off</span></span>
 </button>`
       : '';
     const tiles = f.frames
       .slice(f.video ? 1 : 0)
       .map((p) => `<figure style="--r:${(p.w / p.h).toFixed(4)}">${img(p, '', false)}</figure>`)
       .join('\n');
+    const shots = f.photos
+      ? `<div class="photos-head">
+<h2 class="title">Photographs</h2>
+${f.photosSub ? `<p class="sub">${esc(f.photosSub)}</p>` : ''}
+${f.photosOnFilm ? '<span class="tag">Shot on film</span>' : ''}
+</div>
+<div class="mosaic">
+${f.photos.map((p) => `<figure style="--r:${(p.w / p.h).toFixed(4)}">${img(p, '', false)}</figure>`).join('\n')}
+</div>`
+      : '';
+    // De costado (04/12/2026, mezcla de Henrik y Massek, ajustada por Manu): la tira de Massek con los films primero
+    // y después las fotos, todo junto; el título y la descripción abajo, como Henrik. En "Antes" se lee de arriba hacia abajo.
     return `<section class="view view-project" data-view="${f.slug}" aria-labelledby="p-${f.slug}" hidden>
-<p class="credits">${esc([f.sub, where(f)].filter(Boolean).join(' · '))}</p>
-<h1 class="project-title" id="p-${f.slug}">${esc(f.title)}</h1>
+<div class="p-stage">
+<div class="p-open">
+<p class="credits">${esc([f.sub, f.place].filter(Boolean).join(' · '))}</p>
+<h1 class="project-title" id="p-${f.slug}">${f.titleLines ? f.titleLines.map((t) => `<span class="line">${esc(t)}</span>`).join(' ') : esc(f.title)}</h1>
+</div>
+<div class="p-items">
 ${hero}
 <div class="mosaic">
 ${tiles}
 </div>
+${shots}
+<a class="p-ahead" href="#${after.slug}" style="--r:${ahead ? (ahead.w / ahead.h).toFixed(4) : '1.6'}" aria-label="Next project: ${esc(after.title)}">${ahead ? img(ahead, '', false) : ''}<span class="p-ahead-t">Next — ${esc(after.title)}</span></a>
+</div>
+</div>
 <div class="project-foot">
+<div class="p-info">
+<p class="p-title">${esc(f.title)}</p>
+${f.photosSub || f.sub ? `<p class="p-cred">${esc(f.photosSub || f.sub)}</p>` : ''}
+<p class="p-kind">${esc([f.type, f.photosOnFilm ? 'Shot on film' : '', f.place].filter(Boolean).join(' · '))}</p>
+</div>
 <p class="desc">${esc(f.description)}</p>
+<div class="p-side">
 ${f.instagram ? `<a class="more" href="${esc(f.instagram)}">Watch with sound on Instagram ${arrow('right')}</a>` : ''}
+<span class="p-count" aria-hidden="true"></span>
+<a class="p-nextlink" href="#${after.slug}"><span>Next — ${esc(after.title)}</span>${arrow('right')}</a>
+</div>
+<span class="p-progress" aria-hidden="true"><i></i></span>
 </div>
 <nav class="pager" aria-label="More films">
 <a href="#${before.slug}">${arrow('left')}<span>${esc(before.title)}</span></a>
@@ -99,7 +193,7 @@ const series = stills
     const id = `strip-${s.slug}`;
     return `<section class="series" aria-labelledby="s-${s.slug}">
 <div class="series-text">
-<span class="eyebrow">${where(s)}</span>
+<span class="eyebrow">${esc(s.place || '')}</span>
 <h2 class="title" id="s-${s.slug}">${esc(s.title)}</h2>
 <p class="sub">${esc(s.sub)}</p>
 ${s.onFilm ? '<span class="tag">Shot on film</span>' : ''}
@@ -112,6 +206,37 @@ ${s.photos.map((p) => `<figure>${img(p, '', false)}</figure>`).join('\n')}
   })
   .join('\n\n');
 
+// ---------- More work: la lista de todo, con el tipo de cada trabajo ----------
+// Work (04/12/2026): negra y numerada como el índice de Henrik. Con el año al final de cada fila y lo más nuevo primero
+// (05/12/2026, pedido de Manu: que se vea lo más nuevo; en la portada sigue sin año). Al pasar el mouse por un título,
+// su preview sigue al cursor (como Massek): un clip en loop si es video, una foto si es una serie de fotos.
+const clipOf = (f) => (f.loops && (f.loops['0'] || Object.values(f.loops)[0])) || f.video;
+const everything = [
+  ...films.map((f) => ({
+    slug: f.slug, href: `#${f.slug}`, title: f.title, sub: f.sub, type: f.type || f.genre || 'Film', pic: f.frames[0], year: f.year,
+    kind: clipOf(f) ? 'video' : 'photo', media: clipOf(f) ? `assets/video/${clipOf(f)}` : `assets/img/${f.frames[0].src}`,
+  })),
+  ...stills.map((x) => ({
+    slug: x.slug, href: `#stills-${x.slug}`, title: x.title, sub: x.sub, type: x.type || 'Photographs', pic: x.photos[0], year: x.year,
+    kind: 'photo', media: `assets/img/${x.photos[0].src}`,
+  })),
+];
+// Lo más nuevo primero, por el último año de cada trabajo ("2025 – 2026" cuenta como 2026); con el mismo año, queda el orden elegido.
+const latest = (e) => Math.max(0, ...(String(e.year || '').match(/\d{4}/g) || []).map(Number));
+const ordered = (workOrder || everything.map((e) => e.slug)).map((slug) => everything.find((e) => e.slug === slug)).filter(Boolean)
+  .sort((a, b) => latest(b) - latest(a));
+const workList = ordered
+  .map(
+    (e, k) => `<li><a class="work-item" href="${e.href}" data-kind="${e.kind}" data-media="${e.media}" data-poster="assets/img/${e.pic.src}">
+<span class="work-num" aria-hidden="true">${pad(k + 1)}</span>
+<span class="work-name">${esc(e.title)}</span>
+<span class="work-sub">${esc(e.sub || '')}</span>
+<span class="work-type">${esc(e.type)}</span>
+<span class="work-year">${esc(e.year || '')}</span>
+</a></li>`
+  )
+  .join('\n');
+
 // ---------- Datos para buscadores y AIs ----------
 const person = `${site.url}/#person`;
 const ld = {
@@ -123,7 +248,8 @@ const ld = {
       name: site.name,
       url: site.url,
       jobTitle: ['Director', 'Photographer'],
-      description: site.description,
+      // Para las AIs, la bio completa (04/12/2026): la visible es corta (menos es más) y lo demás vive acá.
+      description: site.aiAbout || site.description,
       image: `${site.url}/assets/img/${site.portrait.src}`,
       email: `mailto:${site.email}`,
       sameAs: [site.instagram],
@@ -144,11 +270,14 @@ const ld = {
       '@type': f.video ? 'VideoObject' : 'CreativeWork',
       '@id': `${site.url}/#${f.slug}`,
       url: `${site.url}/#${f.slug}`,
-      name: `${f.title}: ${f.sub}`,
-      description: `${f.description} Directed by ${site.name}.`,
+      name: [f.title, f.sub].filter(Boolean).join(': '),
+      // "Filmed by" cuando filmé pero no dirigí al talento (Serena, 04/12/2026).
+      description: `${f.description} ${f.creditVerb || 'Directed'} by ${site.name}.`,
       ...(f.frames[0] ? { image: `${site.url}/assets/img/${f.frames[0].src}` } : {}),
       ...(f.video && f.frames[0] ? { contentUrl: `${site.url}/assets/video/${f.video}`, thumbnailUrl: `${site.url}/assets/img/${f.frames[0].src}` } : {}),
-      dateCreated: f.year,
+      // El año que se ve es el de publicación; si se filmó antes, va aparte (Sevilla: filmado en 12/2025, publicado en 2026).
+      dateCreated: f.created || f.year || undefined,
+      ...(f.created && f.year ? { datePublished: f.year } : {}),
       ...(f.genre ? { genre: f.genre } : {}),
       ...(f.place ? { locationCreated: { '@type': 'Place', name: f.place } } : {}),
       about: f.about.map((name) => ({ '@type': 'Thing', name })),
@@ -160,7 +289,7 @@ const ld = {
       '@id': `${site.url}/#stills-${s.slug}`,
       url: `${site.url}/#stills`,
       name: `${s.title}: ${s.sub}`,
-      dateCreated: s.year,
+      dateCreated: s.year || undefined,
       ...(s.onFilm ? { description: 'Photographs shot on film.' } : {}),
       creator: { '@id': person },
     })),
@@ -171,7 +300,7 @@ const og = films[1] && films[1].frames[0] ? films[1].frames[0].src : site.portra
 const title = preview ? 'Manu Molesini Web' : site.title;
 
 const html = `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-home="a" data-titles="2" data-dens="b" data-comp="1" data-proj="h">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -184,22 +313,22 @@ const html = `<!DOCTYPE html>
 <meta property="og:url" content="${site.url}/">
 <meta property="og:image" content="${site.url}/assets/img/${og}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F5F2EB">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-400-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-serif-display-condensed-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
 <div class="app" id="app">
+<div class="intro" id="intro" aria-hidden="true" data-reel="${[...homeFilms.map((f) => f.frames[0]), ...homeFilms.slice(0, 5).map((f) => f.frames[1])].filter(Boolean).map((p) => `assets/img/${p.src}`).join(',')}"><div class="intro-name"><span class="mask"><span>${wordmark("Manu")}</span></span><span class="mask"><span>${wordmark("Molesini")}</span></span></div></div>
 <header class="top" id="top">
-<a class="mark" href="#films">${esc(site.name)}</a>
+<a class="mark" href="#films">${wordmark(site.name)}</a>
 <nav aria-label="Main">
-<a href="#films" data-nav="films" aria-current="page">Films</a>
-<a href="#stills" data-nav="stills">Stills</a>
+<!-- Menú como el de Henrik (04/12/2026): Work + abre la lista de todos mis trabajos; abierta, dice Work – y la cierra. -->
+<a href="#work" data-nav="work" class="nav-work">Work<span class="plus" aria-hidden="true"></span></a>
 <a href="#about" data-nav="about">About</a>
-<a href="#contact"><span class="ball" aria-hidden="true"></span>Contact</a>
+<a href="#contact" data-nav="contact">Contact</a>
 </nav>
 </header>
 
@@ -215,8 +344,9 @@ ${rows}
 </div>
 <div class="bar">
 <span class="hint"><span class="hint-mouse">Scroll to spin · Click to open</span><span class="hint-touch">Swipe to spin · Tap to open</span></span>
+${ticker}
 <div class="ctl">
-<span class="count" aria-live="polite">Films <span id="counter">01</span> / ${pad(films.length)}</span>
+<span class="count" aria-live="polite">${homeStills.length ? 'Work' : 'Films'} <span id="counter">01</span> / ${pad(wheelItems.length)}</span>
 <button type="button" class="icon-btn" id="prev" aria-label="Previous film">${arrow('up')}</button>
 <button type="button" class="icon-btn" id="next" aria-label="Next film">${arrow('down')}</button>
 </div>
@@ -235,29 +365,50 @@ ${series}
 ${foot}
 </section>
 
+<section class="view view-work" data-view="work" aria-label="Work" hidden>
+<h1 class="sr-only">Work</h1>
+<div class="work">
+<ul class="work-list">
+${workList}
+</ul>
+</div>
+<div class="work-hover" aria-hidden="true"><video muted loop playsinline disablepictureinpicture preload="none" hidden></video><img alt="" hidden></div>
+${foot}
+</section>
+
 <section class="view view-about" data-view="about" aria-label="About" hidden>
-<div class="about-hero">
-<div class="portrait">${img(site.portrait, '', false)}</div>
-<div class="about-id">
-<span class="eyebrow">About</span>
-<h1 class="about-name">Manu<br>Molesini</h1>
-<span class="about-role">${esc(site.role)} · ${esc(site.base)}</span>
+<div class="ab2${site.aboutStrip || site.aboutPolaroids || site.aboutPhotos ? ' no-photo' : ''}">
+${site.aboutStrip || site.aboutPolaroids || site.aboutPhotos ? '' : site.aboutPhoto ? `<!-- Una sola foto: el desierto (04/12/2026). Sin marco va limpia; con frame "polaroid", con el marco de Labbet. -->\n<figure class="ab2-photo ab2-${site.aboutPhoto.frame === 'polaroid' ? 'pola' : 'plain'}">${img(site.aboutPhoto, '', false)}</figure>` : site.portraitPrint ? `<figure class="ab2-photo ab2-print">${img(site.portraitPrint, '', false)}</figure>` : `<figure class="ab2-photo">${img(site.portrait, '', false)}</figure>`}
+<div class="ab2-text">
+<!-- Mi nombre grande salió del About (04/12/2026, pedido mío): ya estaba en el logo de arriba y al empezar la bio. Queda oculto, para Google y las AIs. -->
+<h1 class="sr-only">${esc(site.name)}</h1>
+${site.aboutPhotos ? `<!-- Mis fotos en una tirita horizontal, arriba de todo en el About (04/12/2026, pedido mío). -->\n<div class="ab2-row">${site.aboutPhotos.map((p) => `<figure class="ab2-row-photo">${img(p, '', false)}</figure>`).join('')}</div>` : site.aboutPolaroids ? `<!-- Mis polaroids reales (Labbet), chicas, derechas y en hilerita, como la tira de Henrik (04/12/2026). -->\n<div class="polas">${site.aboutPolaroids.map((p) => `<figure class="pola">${img(p, '', false)}</figure>`).join('')}</div>` : site.aboutStrip ? `<figure class="ab2-strip">${img(site.aboutStrip, '', false)}</figure>` : ''}
+<div class="ab2-head">
+<!-- Quién soy y dónde, claro y grande, arriba de la bio (04/12/2026, pedido mío, con la claridad del Info de Flo Pernet pero con mis palabras). -->
+<p class="ab2-claim"><span>Director &amp; Photographer.</span> <span><i>London</i> based. <i>Worldwide</i> reach.</span></p>
+</div>
+<div class="ab2-bio">
+${(site.bioAbout || site.bio).map((p) => `<p>${esc(p).replace(/(\w+)-(\w+)/g, '<span class="nb">$1-$2</span>').replace(/“([^”]*)”/g, '<em class="q">“$1”</em>')}</p>`).join('\n')}
 </div>
 </div>
-<div class="about-cols">
-<div class="col col-bio">
-<h2>Biography</h2>
-${site.bio.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 </div>
-<div class="col col-names">
-<h2>Selected work with</h2>
-<p class="names">${site.names.map(esc).join(' / ')}</p>
-</div>
-<div class="col col-contact" id="contact">
-<h2>Contact</h2>
-<a class="mail" href="mailto:${site.email}">${site.email}</a>
+${
+  site.clients
+    ? `<div class="ab3-block ab3-clients">
+<h2>Selected clients &amp; talent</h2>
+<!-- Los nombres corren solos en una tirita, como la cinta de la portada (04/12/2026). La lista oculta queda para lectores de pantalla y AIs. -->
+<ul class="sr-only">${[...site.clients, ...(site.talent || [])].map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+<div class="names-tape" aria-hidden="true"><div class="names-run">${'<div class="names-half">' + [...site.clients, ...(site.talent || [])].map((n) => `<span>${esc(n)}</span>`).join('').repeat(2) + '</div>'}${'<div class="names-half">' + [...site.clients, ...(site.talent || [])].map((n) => `<span>${esc(n)}</span>`).join('').repeat(2) + '</div>'}</div></div>
+</div>`
+    : ''
+}
+<div class="ab3-block ab3-contact" id="contact">
+<h2 class="sr-only">Contact</h2>
+<!-- El mail al medio, en Aspekta (la letra del mail de Samba), al 75 % del tamaño del de Massek. Sin frase ni etiqueta (04/12/2026). -->
+<a class="ab3-mail" href="mailto:${site.email}">${site.email}</a>
+<div class="ab3-actions">
 <button type="button" class="pill-btn" id="copy" data-copy="${site.email}">Copy address</button>
-<a class="ig" href="${site.instagram}">Instagram ${esc(site.instagramHandle)}</a>
+<a class="ig" href="${site.instagram}">Instagram</a>
 </div>
 </div>
 ${foot}
@@ -275,6 +426,7 @@ ${foot}
 </div>
 <div class="stage"><video id="film" playsinline loop></video></div>
 </div>
+<div class="dot" id="dot" aria-hidden="true"><span>Watch</span></div>
 </div>
 <script src="site.js"></script>
 </body>
@@ -282,4 +434,4 @@ ${foot}
 `;
 
 writeFileSync(here('./index.html'), html);
-console.log(`index.html listo (${preview ? 'vista previa' : 'para publicar'}): ${films.length} films, ${stills.length} series de stills`);
+console.log(`index.html listo (${preview ? 'vista previa' : 'para publicar'}): ${homeFilms.length} films en la portada, ${films.length - homeFilms.length} solo en More work, ${stills.length} series de stills`);

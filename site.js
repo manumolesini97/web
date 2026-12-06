@@ -10,6 +10,9 @@
   var n = rows.length;
   var i = 0;
   var slugs = rows.map(function (r) { return r.dataset.slug; });
+  /* Todas las páginas de proyecto, también las que no están en la rueda (solo en More work). */
+  var projects = $$('.view-project').map(function (v) { return v.dataset.view; });
+  function isProject(name) { return projects.indexOf(name) >= 0; }
   var views = {};
   $$('[data-view]').forEach(function (v) { views[v.dataset.view] = v; });
   var current = 'films';
@@ -19,18 +22,60 @@
   var top = $('#top');
   var counter = $('#counter');
   var lastFocus = null;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- La rueda ---------- */
+  /* Portada en prueba (04/12/2026): "hoy" es como está; A gira de a dos proyectos (solo en la compu);
+     B deja a color los proyectos de arriba y de abajo; C es una grilla, sin rueda. */
+  var root = d.documentElement;
+  function dens() { return root.getAttribute('data-dens') || ''; }
+  var wide = window.matchMedia ? window.matchMedia('(min-width: 880px)') : null;
+  function pairMode() { return dens() === 'a' && !!wide && wide.matches; }
+  function gridMode() { return dens() === 'c'; }
+  /* En la grilla corren los loops que están en pantalla. */
+  var io = null;
+  function gridVideos() {
+    if (!('IntersectionObserver' in window)) return;
+    if (!io) {
+      io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!gridMode()) return;
+          var v = e.target;
+          if (e.isIntersecting && current === 'films' && !calm && v.offsetParent !== null) {
+            if (!v.getAttribute('src')) v.setAttribute('src', v.dataset.src);
+            v.muted = true;
+            tryPlay(v);
+          } else {
+            v.pause();
+          }
+        });
+      }, { threshold: 0.15 });
+    }
+    rows.forEach(function (r) { $$('.row-hero video', r).forEach(function (v) { io.unobserve(v); io.observe(v); }); });
+  }
   function place() {
+    var grid = gridMode(), pairs = pairMode(), color = dens() === 'a' || dens() === 'b';
+    var np = Math.ceil(n / 2), cp = Math.floor(i / 2);
     rows.forEach(function (r, idx) {
-      var dist = idx - i;
-      if (dist > n / 2) dist -= n;
-      if (dist < -n / 2) dist += n;
+      var dist;
+      if (grid) {
+        dist = 0;
+      } else if (pairs) {
+        dist = Math.floor(idx / 2) - cp;
+        if (dist > np / 2) dist -= np;
+        if (dist < -np / 2) dist += np;
+      } else {
+        dist = idx - i;
+        if (dist > n / 2) dist -= n;
+        if (dist < -n / 2) dist += n;
+      }
       var ad = Math.abs(dist);
+      if (pairs) r.dataset.side = idx % 2 ? 'r' : (idx === n - 1 ? 'c' : 'l');
+      else r.removeAttribute('data-side');
       r.style.setProperty('--d', String(dist));
       r.style.setProperty('--sc', ad === 0 ? 1 : 0.92);
-      r.style.setProperty('--op', ad === 0 ? 1 : (ad === 1 ? 0.34 : 0));
-      r.style.setProperty('--gs', ad === 0 ? 0 : 1);
+      r.style.setProperty('--op', ad === 0 ? 1 : (ad === 1 ? (color ? 0.9 : 0.34) : 0));
+      r.style.setProperty('--gs', ad === 0 || color ? 0 : 1);
       r.style.visibility = ad <= 1 ? 'visible' : 'hidden';
       r.style.zIndex = String(10 - ad);
       r.style.pointerEvents = ad <= 1 ? 'auto' : 'none';
@@ -38,16 +83,62 @@
       if (ad === 0) r.removeAttribute('aria-hidden'); else r.setAttribute('aria-hidden', 'true');
       $$('a.open', r).forEach(function (el) { el.tabIndex = ad === 0 ? 0 : -1; });
       $$('.ghost', r).forEach(function (el) { el.tabIndex = -1; });
+      /* Los loops corren en la fila que está al frente (en A y B, también en las de al lado, que se ven a color). */
+      $$('video', r).forEach(function (v) {
+        if (grid) return; /* en la grilla los maneja gridVideos */
+        var on = ad === 0 || (color && ad === 1);
+        /* Solo el video que se ve: en cada variante de la portada hay frames escondidos. */
+        if (on && current === 'films' && !calm && v.offsetParent !== null) {
+          if (!v.getAttribute('src')) v.setAttribute('src', v.dataset.src);
+          v.muted = true;
+          tryPlay(v);
+        } else {
+          v.pause();
+        }
+      });
     });
-    if (counter) counter.textContent = pad(i + 1);
+    if (grid) gridVideos();
+    /* En el celu, el espacio entre filas sale del alto real de la fila más alta (05/12/2026: en pantallas bajas,
+       o con la barra de Safari, los títulos tocaban el frame del proyecto de al lado). */
+    if (wheel) {
+      if (!grid && !(wide && wide.matches)) {
+        var tallest = 0;
+        rows.forEach(function (r) { tallest = Math.max(tallest, r.offsetHeight); });
+        /* Punto medio (pedido de Manu, 05/12/2026): ni pegadas ni muy separadas, unos 25 a 40 px libres. */
+        if (tallest) wheel.style.setProperty('--turn', Math.round(tallest * 0.96 - 6) + 'px');
+      } else {
+        wheel.style.removeProperty('--turn');
+      }
+    }
+    if (counter) {
+      var a1 = cp * 2;
+      counter.textContent = pairs ? pad(a1 + 1) + (a1 + 1 < n ? '–' + pad(a1 + 2) : '') : pad(i + 1);
+    }
   }
 
   function go(k) { i = ((k % n) + n) % n; place(); }
+  /* Un paso de la rueda: en A, de a dos proyectos; en la grilla no gira. */
+  function spin(dir) {
+    if (gridMode()) return;
+    if (pairMode()) {
+      var np = Math.ceil(n / 2);
+      go((((Math.floor(i / 2) + dir) % np + np) % np) * 2);
+    } else {
+      go(i + dir);
+    }
+  }
+  /* La demo cambia de variante de portada y vuelve a acomodar la rueda. */
+  window.__wheelPlace = place;
+  var replace = null;
+  window.addEventListener('resize', function () { clearTimeout(replace); replace = setTimeout(place, 150); });
+  if (wide && wide.addEventListener) wide.addEventListener('change', place);
+  else if (wide && wide.addListener) wide.addListener(place);
 
   var wheel = $('#wheel');
   var acc = 0, locked = false, lastWheel = 0, lastSpin = 0;
   if (wheel) {
     wheel.addEventListener('wheel', function (e) {
+      if (gridMode()) return;
       var now = Date.now();
       var gap = now - lastWheel;
       lastWheel = now;
@@ -58,7 +149,7 @@
       if (Math.abs(acc) < 24) return;
       var dir = acc > 0 ? 1 : -1;
       acc = 0; locked = true; lastSpin = now;
-      go(i + dir);
+      spin(dir);
     }, { passive: true });
 
     var touchY = null;
@@ -71,25 +162,32 @@
       if (touchY == null || !t) return;
       var dy = touchY - t.clientY;
       touchY = null;
-      if (Math.abs(dy) > 40) go(i + (dy > 0 ? 1 : -1));
+      if (Math.abs(dy) > 40) spin(dy > 0 ? 1 : -1);
     }, { passive: true });
   }
 
   var prev = $('#prev'), next = $('#next');
-  if (prev) prev.addEventListener('click', function () { go(i - 1); });
-  if (next) next.addEventListener('click', function () { go(i + 1); });
+  if (prev) prev.addEventListener('click', function () { spin(-1); });
+  if (next) next.addEventListener('click', function () { spin(1); });
   $$('.ghost').forEach(function (b) {
     b.addEventListener('click', function () { go(slugs.indexOf(b.parentNode.dataset.slug)); });
   });
 
   /* ---------- Vistas ---------- */
+  var app = $('#app');
   function show(name) {
     current = name;
     Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
-    var tab = slugs.indexOf(name) >= 0 ? 'films' : name;
+    /* Menú de tres (04/12/2026): solo Work y About se marcan. Work abierta dice "Work –". */
+    var tab = name === 'work' || name === 'about' ? name : '';
     $$('[data-nav]').forEach(function (a) {
       if (a.dataset.nav === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    /* Work es negra: la cabecera se viste de negro con ella. */
+    if (app) app.setAttribute('data-view', isProject(name) ? 'project' : name);
+    if (typeof hideHover === 'function') hideHover();
+    place();
+    autoReel();
   }
 
   /* ---------- La página de cada film ---------- */
@@ -108,24 +206,31 @@
     function widthOf(t) { probe.textContent = t; return probe.getBoundingClientRect().width || 1; }
     var narrow = window.innerWidth < 880;
     var cap = Math.min(window.innerHeight * 0.3, 260);
+    var lines = $$('.line', h).map(function (el) { return el.textContent.replace(/\s+/g, ' ').trim(); });
     var one = 100 * avail / widthOf(text);
     var size, wrap = false;
-    if (one >= (narrow ? 58 : 84)) {
+    if (lines.length && !narrow) {
+      /* Líneas elegidas: la más ancha ocupa el ancho de la pantalla. */
+      size = Math.min(100 * avail / Math.max.apply(null, lines.map(widthOf)), cap);
+      h.classList.remove('words');
+    } else if (one >= (narrow ? 58 : 84)) {
       size = Math.min(one, cap);
     } else {
       var widest = Math.max.apply(null, text.split(' ').map(widthOf));
       size = Math.min(100 * avail / widest, cap);
       wrap = true;
+      if (lines.length) h.classList.add('words');
     }
     h.removeChild(probe);
     h.style.fontSize = Math.floor(size) + 'px';
-    h.style.whiteSpace = wrap ? 'normal' : 'nowrap';
+    h.style.whiteSpace = wrap || lines.length ? 'normal' : 'nowrap';
   }
 
   /* El mosaico: filas justificadas de borde a borde. En pantallas angostas, de a dos. */
   function layMosaic(view) {
-    var m = $('.mosaic', view);
-    if (!m) return;
+    $$('.mosaic', view).forEach(layOne);
+  }
+  function layOne(m) {
     var W = m.clientWidth;
     var figs = $$('figure', m);
     if (!W || !figs.length) return;
@@ -170,9 +275,121 @@
 
   function dress() {
     var v = views[current];
-    if (!v || slugs.indexOf(current) < 0) return;
+    if (!v || !isProject(current)) return;
+    if (projH()) { unlay(v); updateReel(v); autoReel(); return; }
+    autoReel();
     fitTitle(v);
     layMosaic(v);
+  }
+  /* En la página nueva, el film del proyecto abierto corre solo, en mudo y en loop, como el clip de Henrik.
+     Se frena al salir del proyecto, al volver a "Antes" y mientras el film se ve entero en la sala oscura. */
+  function autoReel() {
+    var v = views[current];
+    $$('.p-auto').forEach(function (a) {
+      var on = projH() && !calm && v && isProject(current) && v.contains(a) && (!cinema || cinema.hidden);
+      if (on) {
+        if (!a.getAttribute('src')) a.setAttribute('src', a.dataset.src);
+        if (!a.dataset.sound) a.muted = true;
+        tryPlay(a);
+      } else {
+        a.pause();
+        if (a.dataset.sound) soundOf(a.closest('.play'), false);
+      }
+    });
+  }
+
+  /* ---------- El proyecto de costado (04/12/2026): la tira se mueve con la ruedita, arrastrando o con las flechas ---------- */
+  function projH() { return root.getAttribute('data-proj') === 'h'; }
+  function scrollerOf(v) { return v ? (wide && wide.matches ? $('.p-stage', v) : $('.p-items', v)) : null; }
+  function itemsOf(v) { return $$('.p-items > .play, .p-items figure', v); }
+  /* Saca el armado del mosaico de arriba hacia abajo (posiciones y alturas puestas a mano). */
+  function unlay(v) {
+    $$('.mosaic', v).forEach(function (m) {
+      m.classList.remove('set'); m.style.height = '';
+      $$('figure', m).forEach(function (f) { f.style.left = ''; f.style.top = ''; f.style.width = ''; f.style.height = ''; });
+    });
+    var h = $('.project-title', v);
+    if (h) { h.style.fontSize = ''; h.style.whiteSpace = ''; }
+  }
+  function updateReel(v) {
+    if (!v || !projH()) return;
+    var sc = scrollerOf(v);
+    if (!sc) return;
+    var items = itemsOf(v), total = items.length;
+    var max = sc.scrollWidth - sc.clientWidth;
+    var p = max > 0 ? Math.min(1, Math.max(0, sc.scrollLeft / max)) : 0;
+    var foot = $('.project-foot', v);
+    if (foot) foot.style.setProperty('--p', p.toFixed(4));
+    /* La foto "actual" es la que pasa por una línea que va del borde izquierdo (al empezar) al derecho (al terminar). */
+    var box = sc.getBoundingClientRect(), focus = box.left + 40 + p * (box.width - 80), at = 0, best = Infinity;
+    items.forEach(function (it, k) {
+      var r = it.getBoundingClientRect();
+      var dist = focus < r.left ? r.left - focus : (focus > r.right ? focus - r.right : 0);
+      if (dist < best) { best = dist; at = k; }
+    });
+    var c = $('.p-count', v);
+    if (c && total) c.textContent = pad(at + 1) + ' / ' + pad(total);
+  }
+  function resetReel(v) {
+    if (!v) return;
+    [$('.p-stage', v), $('.p-items', v)].forEach(function (sc) { if (sc) sc.scrollLeft = 0; });
+  }
+  $$('.view-project').forEach(function (v) {
+    var st = $('.p-stage', v), it = $('.p-items', v);
+    [st, it].forEach(function (sc) { if (sc) sc.addEventListener('scroll', function () { updateReel(v); }, { passive: true }); });
+    if (!st) return;
+    /* La ruedita (de arriba hacia abajo) mueve la tira de costado, como en Massek. */
+    st.addEventListener('wheel', function (e) {
+      if (!projH() || !(wide && wide.matches)) return;
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      st.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 32 : 1);
+    }, { passive: false });
+    /* Arrastrar con el mouse. Si arrastró, el clic no abre el film. */
+    var down = false, sx = 0, sl = 0, moved = false;
+    st.addEventListener('pointerdown', function (e) {
+      if (!projH() || !(wide && wide.matches) || e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; sx = e.clientX; sl = st.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 5) { moved = true; st.classList.add('dragging'); }
+      if (moved) st.scrollLeft = sl - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return;
+      down = false; st.classList.remove('dragging');
+      if (moved) setTimeout(function () { moved = false; }, 0);
+    });
+    st.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    st.addEventListener('dragstart', function (e) { if (projH()) e.preventDefault(); });
+  });
+  /* La demo cambia entre "Antes" y "Nuevo" y vuelve a armar la página abierta. */
+  window.__projDress = function () {
+    var v = views[current];
+    if (v && isProject(current)) { resetReel(v); v.scrollTop = 0; }
+    dress();
+  };
+  if (wide && wide.addEventListener) wide.addEventListener('change', dress);
+  /* Al final de la tira asoma el próximo proyecto. Si se sigue, la rueda pasa sola a ese proyecto y nunca para
+     (pedido de Manu, 05/12/2026). Solo si se llegó moviendo la tira, para que no salte apenas se abre. */
+  var openedAt = 0, aheadTimer = null;
+  if ('IntersectionObserver' in window) {
+    var aheadIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var a = e.target, v = a.closest('.view-project');
+        if (!v || !projH() || views[current] !== v) return;
+        clearTimeout(aheadTimer);
+        if (e.intersectionRatio < 0.6) return;
+        var sc = scrollerOf(v);
+        if (!sc || sc.scrollLeft < 20 || Date.now() - openedAt < 900) return;
+        aheadTimer = setTimeout(function () {
+          if (views[current] === v) location.hash = a.getAttribute('href').slice(1);
+        }, 450);
+      });
+    }, { threshold: [0, 0.6] });
+    $$('.p-ahead').forEach(function (a) { aheadIO.observe(a); });
   }
 
   /* ---------- La sala de cine: solo mientras corre el film ---------- */
@@ -195,6 +412,7 @@
     if (film.getAttribute('src') !== src) film.setAttribute('src', src);
     film.muted = true; setSound(false);
     tryPlay(film);
+    autoReel();
     var c = $('#close');
     if (c) c.focus();
   }
@@ -203,10 +421,28 @@
     cinema.hidden = true;
     main.inert = false; top.inert = false;
     if (film) film.pause();
+    autoReel();
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
   }
+  /* En la página nueva, tocar el film prende o apaga el sonido; en "Antes", lo abre entero en la sala oscura.
+     La primera vez que se prende el sonido, el film arranca desde el principio. */
+  function soundOf(b, on) {
+    var a = b ? $('.p-auto', b) : null;
+    if (!a) return;
+    if (on && !a.getAttribute('src')) a.setAttribute('src', a.dataset.src);
+    if (on && !a.dataset.heard) { try { a.currentTime = 0; } catch (e) {} a.dataset.heard = '1'; }
+    a.muted = !on;
+    a.dataset.sound = on ? '1' : '';
+    if (on) tryPlay(a);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var l = $('.pl-sound', b);
+    if (l) l.textContent = on ? 'Sound on' : 'Sound off';
+  }
   $$('.play').forEach(function (b) {
-    b.addEventListener('click', function () { openCine(b.dataset.video, b.dataset.title); });
+    b.addEventListener('click', function () {
+      if (projH()) { var a = $('.p-auto', b); soundOf(b, !!(a && a.muted)); return; }
+      openCine(b.dataset.video, b.dataset.title);
+    });
   });
   var closeBtn = $('#close'), sndBtn = $('#snd');
   if (closeBtn) closeBtn.addEventListener('click', closeCine);
@@ -218,15 +454,27 @@
   if (film) film.addEventListener('click', function () { if (film.paused) tryPlay(film); else film.pause(); });
 
   /* ---------- Rutas ---------- */
+  var back = 'films'; /* adónde vuelve "Work –" */
   function route() {
     var h = (location.hash || '').slice(1);
+    if (h !== 'work') back = h || 'films';
     closeCine();
     var k = slugs.indexOf(h);
-    if (k >= 0 && views[h]) {
-      i = k; place();
+    if (isProject(h) && views[h]) {
+      if (k >= 0) { i = k; place(); }
       show(h);
       views[h].scrollTop = 0;
+      openedAt = Date.now();
+      resetReel(views[h]);
       dress();
+      return;
+    }
+    if (h.indexOf('stills-') === 0 && views.stills) {
+      show('stills');
+      views.stills.scrollTop = 0;
+      fit();
+      var target = d.getElementById('s-' + h.slice(7));
+      if (target && target.scrollIntoView) target.scrollIntoView();
       return;
     }
     if (h === 'contact') {
@@ -279,6 +527,61 @@
     }, { passive: true });
   });
 
+  /* ---------- Work: "Work +" abre la lista; "Work –" la cierra y vuelve adonde estabas ---------- */
+  $$('a[data-nav="work"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (current !== 'work') return;
+      e.preventDefault();
+      location.hash = back === 'work' ? 'films' : back;
+    });
+  });
+
+  /* ---------- Work: al pasar el mouse por un título, su preview sigue al cursor (como Massek) ----------
+     Clip en loop si el trabajo es video; foto si es una serie de fotos. Solo con mouse. */
+  var hov = $('.work-hover');
+  var hovV = hov ? $('video', hov) : null, hovI = hov ? $('img', hov) : null;
+  var px = 0, py = 0, qx = 0, qy = 0, glide = 0;
+  function hideHover() {
+    if (!hov) return;
+    hov.classList.remove('on');
+    if (hovV) { try { hovV.pause(); } catch (e) {} }
+  }
+  function slide() {
+    px += (qx - px) * 0.2; py += (qy - py) * 0.2;
+    hov.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0)';
+    glide = (Math.abs(qx - px) > 0.4 || Math.abs(qy - py) > 0.4) ? requestAnimationFrame(slide) : 0;
+  }
+  function aim(e) {
+    var w = hov.offsetWidth, h = hov.offsetHeight, gap = 32;
+    var x = e.clientX + gap, y = e.clientY - h / 2;
+    if (x + w > window.innerWidth - 12) x = e.clientX - gap - w;
+    y = Math.max(12, Math.min(window.innerHeight - h - 12, y));
+    qx = x; qy = y;
+    if (!hov.classList.contains('on')) { px = qx; py = qy; }
+    if (!glide) glide = requestAnimationFrame(slide);
+  }
+  if (hov && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.work-item').forEach(function (a) {
+      a.addEventListener('mouseenter', function (e) {
+        var src = a.dataset.media;
+        if (a.dataset.kind === 'video' && hovV) {
+          if (hovI) hovI.hidden = true;
+          hovV.hidden = false;
+          if (hovV.getAttribute('src') !== src) { hovV.setAttribute('poster', a.dataset.poster || ''); hovV.setAttribute('src', src); }
+          if (!calm) tryPlay(hovV);
+        } else if (hovI) {
+          if (hovV) { hovV.hidden = true; try { hovV.pause(); } catch (err) {} }
+          hovI.hidden = false;
+          if (hovI.getAttribute('src') !== src) hovI.setAttribute('src', src);
+        }
+        aim(e);
+        hov.classList.add('on');
+      });
+      a.addEventListener('mousemove', aim);
+      a.addEventListener('mouseleave', hideHover);
+    });
+  }
+
   /* ---------- Teclado ---------- */
   d.addEventListener('keydown', function (e) {
     if (cinema && !cinema.hidden) {
@@ -288,13 +591,28 @@
     var k = slugs.indexOf(current);
     if (k >= 0) {
       if (e.key === 'Escape') location.hash = 'films';
+      /* De costado, las flechas mueven la tira; al próximo proyecto se pasa con Next. */
+      if (projH() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        var sc = scrollerOf(views[current]);
+        if (sc) sc.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * sc.clientWidth * 0.6, behavior: calm ? 'auto' : 'smooth' });
+        e.preventDefault();
+        return;
+      }
       if (e.key === 'ArrowRight') location.hash = slugs[(k + 1) % n];
       if (e.key === 'ArrowLeft') location.hash = slugs[(k - 1 + n) % n];
       return;
     }
-    if (current !== 'films') return;
-    if (e.key === 'ArrowDown') { go(i + 1); e.preventDefault(); }
-    if (e.key === 'ArrowUp') { go(i - 1); e.preventDefault(); }
+    if (isProject(current)) {
+      if (e.key === 'Escape') location.hash = 'work';
+      return;
+    }
+    if (current === 'work') {
+      if (e.key === 'Escape') location.hash = back === 'work' ? 'films' : back;
+      return;
+    }
+    if (current !== 'films' || gridMode()) return;
+    if (e.key === 'ArrowDown') { spin(1); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { spin(-1); e.preventDefault(); }
   });
 
   /* ---------- Copiar el mail ---------- */
@@ -310,6 +628,115 @@
         }, function () {});
       } catch (e) {}
     });
+  }
+
+  /* ---------- Entrada: mi nombre sube, mis frames pasan por dentro de las letras y la página se abre ---------- */
+  var intro = $('#intro');
+  var reel = intro ? (intro.dataset.reel || '').split(',').filter(Boolean) : [];
+  var pics = [];
+  var waits = [];
+  function loadReel() {
+    if (pics.length) return;
+    reel.forEach(function (src) {
+      var im = new Image();
+      im.onload = function () { im.ok = true; };
+      im.src = src;
+      pics.push(im);
+    });
+  }
+  function playIntro() {
+    if (!intro || calm) return;
+    waits.forEach(clearTimeout); waits = [];
+    function later(fn, ms) { waits.push(setTimeout(fn, ms)); }
+    var name = $('.intro-name', intro);
+    var spans = $$('.mask > span', intro);
+    function clean() { intro.classList.remove('reel'); spans.forEach(function (sp) { sp.style.backgroundImage = ''; }); }
+    intro.hidden = false;
+    intro.classList.remove('in', 'out');
+    clean();
+    loadReel();
+    void intro.offsetWidth;
+    intro.classList.add('in');
+    later(function () {
+      var ready = pics.filter(function (p) { return p.ok && p.naturalWidth; });
+      if (ready.length < 3) return;
+      var n = 0;
+      intro.classList.add('reel');
+      var tick = function () {
+        /* Medidas del armado, sin contar el movimiento: así la imagen calza aunque el nombre siga subiendo. */
+        var bw = name.offsetWidth, bh = name.offsetHeight;
+        var im = ready[n % ready.length];
+        var w = bw, h = w * im.naturalHeight / im.naturalWidth;
+        if (h < bh) { h = bh; w = h * im.naturalWidth / im.naturalHeight; }
+        spans.forEach(function (sp) {
+          sp.style.backgroundImage = 'linear-gradient(rgba(20,20,18,.2),rgba(20,20,18,.2)),url("' + im.src + '")';
+          sp.style.backgroundSize = 'auto, ' + w.toFixed(0) + 'px ' + h.toFixed(0) + 'px';
+          sp.style.backgroundPosition = '0 0, ' + (name.offsetLeft - sp.offsetLeft + (bw - w) / 2).toFixed(0) + 'px ' + (name.offsetTop - sp.offsetTop + (bh - h) / 2).toFixed(0) + 'px';
+        });
+        n++;
+        if (n < 13) later(tick, n < 4 ? 160 : 100); else later(clean, 110);
+      };
+      tick();
+    }, 880);
+    later(function () { intro.classList.add('out'); }, 2700);
+    later(function () { intro.hidden = true; }, 3550);
+  }
+  if (intro) {
+    if (calm) {
+      intro.hidden = true;
+    } else {
+      loadReel();
+      var started = false;
+      var begin = function () {
+        if (started || d.visibilityState === 'hidden') return;
+        started = true;
+        playIntro();
+      };
+      if (d.fonts && d.fonts.ready && d.fonts.ready.then) d.fonts.ready.then(function () { setTimeout(begin, 250); });
+      setTimeout(begin, 1100);
+      d.addEventListener('visibilitychange', begin);
+    }
+    var replayBtn = $('#replay');
+    if (replayBtn) replayBtn.addEventListener('click', playIntro);
+  }
+
+  /* ---------- El punto que sigue al mouse ---------- */
+  var dot = $('#dot');
+  if (dot && window.matchMedia && window.matchMedia('(pointer: fine)').matches && !calm) {
+    var tx = 0, ty = 0, x = 0, y = 0, live = false;
+    var dotLabel = dot.querySelector('span');
+    var follow = function () {
+      x += (tx - x) * 0.22; y += (ty - y) * 0.22;
+      dot.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+      if (Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1) requestAnimationFrame(follow); else live = false;
+    };
+    d.addEventListener('mousemove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!dot.classList.contains('on')) { x = tx; y = ty; dot.classList.add('on'); }
+      var t = e.target && e.target.closest ? e.target : null;
+      /* Sobre las fotos de la fila del frente, el punto se agranda y dice "Watch": reemplaza al viejo "Open film".
+         Sobre el título (que también es link) queda el punto grande de siempre. */
+      var lab = t ? t.closest('.row[data-d="0"] .row-frames, .row[data-d="0"] .row-hero') : null;
+      var hit = t ? t.closest('a, button, .tile, figure, video') : null;
+      /* En Work, el que acompaña al cursor es el preview: el punto queda chiquito. */
+      if (hit && hit.closest('.work-item')) hit = null;
+      /* En el proyecto de costado, el punto dice "Play" sobre el film y "Drag" sobre la tira. */
+      var reel = t && projH() && wide && wide.matches ? t.closest('.view-project .p-stage') : null;
+      var over = reel ? (t.closest('.play') ? 'Sound' : (t.closest('.p-ahead') ? 'Next' : (t.closest('figure') ? 'Drag' : ''))) : '';
+      if (over) {
+        if (dotLabel) dotLabel.textContent = over;
+        dot.classList.add('label'); dot.classList.remove('big');
+      } else if (lab) {
+        var row = lab.closest('.row');
+        if (dotLabel && row) dotLabel.textContent = row.dataset.label || 'Watch';
+        dot.classList.add('label'); dot.classList.remove('big');
+      } else {
+        dot.classList.remove('label');
+        if (hit) dot.classList.add('big'); else dot.classList.remove('big');
+      }
+      if (!live) { live = true; requestAnimationFrame(follow); }
+    }, { passive: true });
+    d.documentElement.addEventListener('mouseleave', function () { dot.classList.remove('on'); });
   }
 
   place();

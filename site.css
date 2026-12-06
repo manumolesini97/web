@@ -1,16 +1,41 @@
+/* ---------- Fuentes propias (06/12/2026) ----------
+   Servidas desde la web, sin llamar a Google. Bajadas del repositorio oficial de Google Fonts
+   (Aspekta, del repositorio de su autor, sin modificar). Licencia SIL OFL 1.1: assets/fonts/licenses. */
+@font-face {
+  font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("assets/fonts/schibsted-grotesk-400-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Serif Display"; font-style: normal; font-weight: 400; font-stretch: 62.5%; font-display: swap;
+  src: url("assets/fonts/noto-serif-display-condensed-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Serif Display"; font-style: italic; font-weight: 400; font-stretch: 100%; font-display: swap;
+  src: url("assets/fonts/noto-serif-display-italic-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-italic-500.woff2") format("woff2");
+}
+
 :root {
   /* Layout: a gallery wall that turns like a wheel. One work at a time, with its strip of
      frames; the works before and after tilt away, grey. Opening a work gives it a light page of its
      own: a title as wide as the screen and a tight mosaic. Only playing the film dims the room. */
-  --paper: #F5F2EB;
-  --ink: #141412;
-  --muted: #6B665E;
-  --line: #DCD6CA;
+  --paper: #FFFFFF;
+  --ink: #141414;
+  --muted: #6F6F6F;
+  --line: #E4E4E4;
   --ball: #F2C230;
-  --cinema: #0C0C0B;
-  --cinema-ink: #EFECE4;
-  --cinema-muted: #A19C92;
+  --cinema: #0C0C0C;
+  --cinema-ink: #F4F4F4;
+  --cinema-muted: #9C9C9C;
   --sans: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "Noto Serif Display", Georgia, "Times New Roman", serif;
   --gutter: clamp(16px, 2.4vw, 34px);
   --frame-h: clamp(180px, 31vh, 300px);
   --turn: 39vh;
@@ -78,7 +103,7 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   --d: 0;
   position: absolute; left: 0; right: 0; top: 50%;
   display: flex; flex-wrap: wrap; align-items: center; row-gap: 14px;
-  transform: translateY(calc(-50% + var(--d) * var(--turn))) rotateX(calc(var(--d) * -46deg)) scale(var(--sc, 1));
+  transform: translateY(calc(-50% + var(--d) * var(--turn))) rotateX(calc(var(--d) * var(--tilt, -46deg))) scale(var(--sc, 1));
   opacity: var(--op, 1); filter: grayscale(var(--gs, 0));
 }
 /* El giro se anima recién cuando la rueda ya está acomodada. */
@@ -288,4 +313,757 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   .wheel.ready .row { transition: none; }
   .cinema, .view-project { animation: none; }
   .strip { scroll-behavior: auto; }
+}
+
+/* ---------- Portada: cada frame es un recorte (4:5 y 4:3) y algunos se mueven ---------- */
+.tile { flex: none; display: block; height: var(--frame-h); overflow: hidden; background: var(--line); }
+.tile img, .tile video { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+/* ---------- Proyecto híbrido: las fotos van adentro, después del film ---------- */
+.photos-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px;
+  padding: clamp(40px, 9vh, 96px) var(--gutter) 18px;
+}
+.photos-head .title { font-size: clamp(26px, 2.9vw, 42px); }
+
+/* ---------- Sin la pelotita amarilla (03/12): más seca ---------- */
+.ball { display: none; }
+.portrait { margin: 0; }
+.portrait::before { content: none; }
+/* Título largo: va en las líneas que elijo, no una palabra por línea */
+.project-title .line { display: block; white-space: nowrap; }
+.project-title.words .line { display: inline; white-space: normal; }
+
+/* ---------- More work: la lista de todo. El nombre muestra un preview al pasar el mouse ---------- */
+.view-work { overflow-y: auto; }
+.work { position: relative; display: flex; align-items: flex-start; border-top: 1px solid var(--line); }
+.work-list { flex: 1 1 auto; min-width: 0; list-style: none; margin: 0; padding: 0; }
+.work-item {
+  display: flex; align-items: center; gap: 12px 26px; padding: 15px var(--gutter);
+  border-bottom: 1px solid var(--line); text-decoration: none; color: var(--muted);
+  transition: color 160ms ease;
+}
+.work-item.on, .work-item:hover, .work-item:focus-visible { color: var(--ink); }
+.work-name {
+  flex: 1 1 auto; min-width: 0; font-weight: 700; text-transform: uppercase;
+  font-size: clamp(22px, 3vw, 44px); line-height: 1; letter-spacing: -0.02em; overflow-wrap: break-word;
+}
+.work-sub {
+  display: block; margin-top: 7px; font-size: 13px; font-weight: 500; line-height: 1.3;
+  letter-spacing: 0; text-transform: none; color: var(--muted);
+}
+.work-type { flex: none; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-align: right; }
+.work-thumb { display: none; flex: none; width: 58px; height: 72px; background: var(--line); overflow: hidden; }
+.work-thumb img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.work-peek {
+  position: sticky; top: 0; flex: none; display: flex; align-items: center; justify-content: center;
+  width: min(36vw, 520px); height: min(74vh, 620px); padding: var(--gutter); pointer-events: none;
+}
+.work-peek img { display: block; max-width: 100%; max-height: 100%; }
+@media (max-width: 879px) {
+  .top nav { gap: 0 20px; }
+  .work-peek { display: none; }
+  .work-thumb { display: block; }
+  .work-item { align-items: center; flex-wrap: wrap; padding: 12px var(--gutter); gap: 6px 14px; }
+  .work-name { flex: 1 1 0; font-size: clamp(19px, 5.6vw, 26px); }
+  .work-type { flex: 1 0 100%; padding-left: 72px; text-align: left; }
+}
+
+/* ---------- Entrada: mi nombre sube y la página se abre ---------- */
+.intro {
+  position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+  background: var(--paper); transition: transform 750ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+.intro[hidden] { display: none; }
+.intro.out { transform: translateY(-101%); }
+.intro-name {
+  font-weight: 700; text-transform: uppercase; text-align: center;
+  font-size: clamp(54px, 13vw, 210px); line-height: 0.9; letter-spacing: -0.04em;
+}
+.intro .mask { display: block; overflow: hidden; padding: 0.06em 0.08em 0; }
+.intro .mask > span { display: block; transform: translateY(108%); transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.intro .mask + .mask > span { transition-delay: 110ms; }
+.intro.in .mask > span { transform: none; }
+
+/* ---------- El punto que sigue al mouse (solo en compu) ---------- */
+.dot {
+  display: none; position: fixed; left: 0; top: 0; z-index: 90; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 50%; background: #fff; mix-blend-mode: difference; pointer-events: none; opacity: 0;
+  transition: opacity 220ms ease, width 280ms ease, height 280ms ease, margin 280ms ease;
+}
+@media (pointer: fine) { .dot { display: block; } }
+.dot.on { opacity: 1; }
+.dot.big { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+/* Sobre la fila del frente, el punto se agranda y dice "Watch" (en lugar de "Open film"). */
+.dot span {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper);
+  opacity: 0; transition: opacity 140ms ease;
+}
+.dot.label { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--ink); mix-blend-mode: normal; }
+.dot.label span { opacity: 1; transition-delay: 120ms; }
+.row .title a { color: inherit; text-decoration: none; }
+
+/* ---------- Las imágenes se acercan un poco al pasar el mouse ---------- */
+.mosaic figure, .strip figure { overflow: hidden; }
+@media (hover: hover) {
+  .tile img, .tile video, .mosaic img, .strip img { transition: transform 1200ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .row[data-d="0"] .tile:hover img, .row[data-d="0"] .tile:hover video,
+  .mosaic figure:hover img, .strip figure:hover img { transform: scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .dot { display: none; }
+  .tile img, .tile video, .mosaic img, .strip img { transition: none; }
+}
+
+/* La entrada, parte dos: mis frames pasan rápido por dentro de las letras de mi nombre */
+.intro.reel .mask > span {
+  color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text; background-clip: text; background-repeat: no-repeat;
+}
+
+/* ---------- La cinta: corre sola, abajo, en la portada ---------- */
+.ticker {
+  flex: 1 1 320px; min-width: 0; overflow: hidden; white-space: nowrap;
+  font-size: 12px; font-weight: 500; color: var(--muted);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.ticker-run { display: inline-flex; animation: tape 34s linear infinite; }
+.ticker:hover .ticker-run { animation-play-state: paused; }
+.ticker-half { display: inline-flex; flex: none; }
+.ticker-half span { padding-right: 18px; }
+.ticker-half span::after { content: "•"; padding-left: 18px; }
+.ticker b { font-weight: 600; color: var(--ink); }
+@keyframes tape { to { transform: translateX(-50%); } }
+@media (max-width: 879px) {
+  .ticker { order: -1; flex: 1 0 100%; padding: 2px 0 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .ticker-run { animation: none; } }
+
+/* ---------- About (03/12): una frase grande, nombres que corren y datos ---------- */
+.ab-hero {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px;
+  padding: clamp(18px, 4vh, 44px) var(--gutter) clamp(22px, 4vh, 40px);
+}
+.ab-say { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(12px, 2vh, 20px); }
+.ab-statement {
+  margin: 0; font-weight: 700; text-transform: uppercase; text-wrap: balance;
+  font-size: clamp(42px, 7.6vw, 128px); line-height: 0.88; letter-spacing: -0.035em;
+}
+.ab-portrait { flex: 0 1 clamp(210px, 25vw, 380px); aspect-ratio: 4 / 5; margin: 0; overflow: hidden; background: var(--line); }
+.ab-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1200ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) { .ab-portrait:hover img { transform: scale(1.07); } }
+.ab-names { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(14px, 3vh, 26px) 0; display: flex; flex-direction: column; gap: clamp(12px, 2.4vh, 22px); }
+.ab-row { display: flex; flex-direction: column; gap: 6px; }
+.ab-row .eyebrow { padding: 0 var(--gutter); }
+.big-tape { overflow: hidden; white-space: nowrap; }
+.big-run { display: inline-flex; animation: tape 46s linear infinite; }
+.big-tape.rev .big-run { animation-direction: reverse; animation-duration: 54s; }
+.big-tape:hover .big-run { animation-play-state: paused; }
+.big-half { display: inline-flex; flex: none; }
+.big-half span {
+  padding-right: 0.5em; font-weight: 700; text-transform: uppercase;
+  font-size: clamp(34px, 6.2vw, 96px); line-height: 1; letter-spacing: -0.03em;
+}
+.big-half span::after { content: "/"; padding-left: 0.5em; font-weight: 400; color: var(--muted); }
+.big-tape.rev .big-half span { color: transparent; -webkit-text-stroke: 1px var(--ink); }
+.big-tape.rev .big-half span::after { -webkit-text-stroke: 0; color: var(--muted); }
+.col-facts { flex: 1 1 260px; }
+.fact { display: flex; align-items: baseline; gap: 14px; }
+.fact b { flex: none; min-width: 1.6em; font-size: clamp(40px, 4.4vw, 64px); font-weight: 700; line-height: 0.9; letter-spacing: -0.03em; }
+.fact span { font-size: 14px; line-height: 1.4; color: var(--muted); max-width: 22ch; }
+.col h2.gap { margin-top: 10px; }
+.press { font-size: 15px; line-height: 1.45; max-width: 30ch; }
+@media (prefers-reduced-motion: reduce) { .big-run { animation: none; } }
+
+/* ---------- About discreto (04/12): foto, nombre, bio corta y tres listas chicas ---------- */
+.ab2 {
+  display: grid; grid-template-columns: minmax(220px, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(28px, 5vw, 84px); align-items: start;
+  max-width: 1280px; margin: 0 auto;
+  padding: clamp(28px, 8vh, 88px) var(--gutter) clamp(44px, 9vh, 96px);
+}
+.ab2-photo { margin: 0; width: 100%; max-width: 430px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--line); }
+.ab2-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1200ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) { .ab2-photo:hover img { transform: scale(1.05); } }
+.ab2-text { min-width: 0; display: flex; flex-direction: column; gap: clamp(24px, 4.4vh, 40px); padding-top: 4px; }
+.ab2-name { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+.ab2-role { margin: 7px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.ab2-bio p { margin: 0 0 0.85em; max-width: 44ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; }
+.ab2-bio p:last-child { margin-bottom: 0; }
+.ab2-lists { display: flex; flex-wrap: wrap; gap: 30px clamp(36px, 4.6vw, 72px); padding-top: clamp(20px, 3.4vh, 30px); border-top: 1px solid var(--line); }
+.ab2-list { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.ab2-list h2 { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.ab2-list ul { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.65; }
+.ab2-contact .mail { font-size: 15px; line-height: 1.65; }
+.ab2-contact .pill-btn { margin: 8px 0 4px; }
+.ab2-contact .ig { font-size: 15px; padding: 2px 0; }
+@media (max-width: 879px) {
+  .ab2 { grid-template-columns: 1fr; padding-top: 22px; }
+  .ab2-photo { width: 68%; max-width: 300px; }
+  .ab2-lists { gap: 26px 40px; }
+}
+
+/* Una sola lista: Selected clients & talent (04/12) */
+.ab2-names { flex: 1 1 360px; }
+.ab2-line { margin: 0; max-width: 46ch; font-size: 16px; line-height: 1.75; }
+.ab2-line span { white-space: nowrap; }
+.ab2-line .sep { margin: 0 0.15em; color: var(--muted); }
+
+/* ---------- About (04/12): foto y bio, después los nombres en un bloque y el contacto en grande ---------- */
+.ab2 { padding-bottom: clamp(36px, 7vh, 72px); }
+.ab3-block {
+  max-width: 1280px; margin: 0 auto;
+  padding: clamp(28px, 6vh, 58px) var(--gutter);
+  border-top: 1px solid var(--line);
+}
+.ab3-block h2 {
+  margin: 0 0 clamp(14px, 2.4vh, 22px);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+.ab3-line { margin: 0; max-width: 34em; font-size: clamp(21px, 2.4vw, 34px); font-weight: 500; line-height: 1.38; letter-spacing: -0.01em; }
+.ab3-line span { white-space: nowrap; }
+.ab3-line .sep { margin: 0 0.12em 0 0.36em; font-weight: 400; color: var(--muted); }
+.ab3-contact { padding-bottom: clamp(40px, 9vh, 96px); }
+.ab3-mail {
+  display: inline-block; font-size: clamp(24px, 6.2vw, 84px); font-weight: 600; line-height: 1;
+  letter-spacing: -0.03em; text-decoration: none; white-space: nowrap;
+}
+.ab3-mail:hover { text-decoration: underline; text-underline-offset: 0.12em; text-decoration-thickness: 2px; }
+.ab3-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: clamp(18px, 3vh, 28px); }
+.ab3-actions .ig { font-size: 15px; }
+
+/* ---------- Mi nombre (opción 1, elegida el 04/12/2026) ----------
+   Serif angosta en mayúsculas; la inicial de cada palabra, en itálica: las M M de Manu Molesini. */
+.top .mark {
+  padding: 8px 0; font-family: var(--serif); font-stretch: 62.5%; font-size: 27px; font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.top .mark i, .intro-name i { font-style: italic; font-stretch: 100%; }
+.intro-name { font-family: var(--serif); font-stretch: 62.5%; font-weight: 400; letter-spacing: 0.01em; font-size: clamp(70px, 16vw, 250px); }
+@media (max-width: 879px) {
+  .top .mark { padding: 6px 0 2px; font-size: 22px; }
+}
+
+/* En el About, mi nombre va como logo: el mismo diseño de arriba, grande (pedido de Manu, 04/12/2026). */
+.ab2-name {
+  font-family: var(--serif); font-stretch: 62.5%; font-weight: 400; text-transform: uppercase;
+  font-size: clamp(44px, 5.2vw, 80px); line-height: 0.95; letter-spacing: 0.02em;
+}
+.ab2-name i { font-style: italic; font-stretch: 100%; }
+.ab2-name + .ab2-role { margin-top: 14px; }
+
+/* ---------- Contacto del About (04/12/2026) ----------
+   El mail al medio de la sección, en Aspekta (la letra del mail de Samba; gratis, licencia OFL),
+   al 75 % del tamaño del mail de Massek (el suyo mide 5,4vw). Ya no es el mail gigante de Massek. */
+@font-face {
+  font-family: "Aspekta"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/aspekta-400.woff2") format("woff2");
+}
+.ab3-contact {
+  position: relative; /* el título oculto queda adentro y la página no se corre */
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding-top: clamp(64px, 13vh, 140px); padding-bottom: clamp(64px, 13vh, 140px);
+}
+.ab3-contact .ab3-mail {
+  font-family: "Aspekta", var(--sans); font-weight: 400; font-size: clamp(24px, 4.05vw, 62px);
+  line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap;
+}
+.ab3-contact .ab3-actions { justify-content: center; margin-top: clamp(16px, 2.6vh, 26px); gap: 10px 24px; }
+.ab3-contact .pill-btn {
+  min-height: 0; padding: 0; border: 0; background: none; color: var(--ink);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+}
+.ab3-contact .ig { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ---------- Clients & talent: una tirita de nombres que corre sola (04/12/2026) ----------
+   Como la cinta de la portada. Reemplaza la lista fija con barras, que era el armado de Massek. */
+.ab3-block { position: relative; } /* así los textos ocultos (lista de nombres, títulos) quedan adentro y la página no se corre */
+.names-tape {
+  overflow: hidden; white-space: nowrap; margin-top: 4px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.names-run { display: inline-flex; animation: tape 48s linear infinite; }
+.names-tape:hover .names-run { animation-play-state: paused; }
+.names-half { display: inline-flex; flex: none; }
+.names-half span { padding-right: 0.75em; font-size: clamp(20px, 2.2vw, 30px); font-weight: 500; letter-spacing: -0.01em; }
+.names-half span::after { content: "•"; padding-left: 0.75em; color: var(--muted); font-weight: 400; }
+@media (prefers-reduced-motion: reduce) {
+  .names-tape { white-space: normal; -webkit-mask-image: none; mask-image: none; }
+  .names-run { display: block; animation: none; }
+  .names-half { display: flex; flex-wrap: wrap; gap: 4px 0; }
+  .names-half + .names-half { display: none; }
+}
+
+/* ---------- Mi foto del About como copia en papel (04/12/2026, en prueba) ----------
+   Color neutro, grano, textura de papel y borde: se ve como una copia impresa apoyada en la página. */
+.ab2-photo.ab2-print { aspect-ratio: auto; background: none; overflow: visible; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 28px rgba(0, 0, 0, 0.07); }
+.ab2-photo.ab2-print img { height: auto; object-fit: contain; }
+@media (hover: hover) { .ab2-photo.ab2-print:hover img { transform: none; } }
+
+/* ---------- About sin foto grande: 4 fotos chicas en una tira de película (04/12/2026) ---------- */
+.ab2.no-photo { grid-template-columns: minmax(0, 1fr); }
+.ab2.no-photo .ab2-text { max-width: 900px; }
+/* Sin foto, la bio crece y ocupa el ancho, como el Info de Henrik. */
+.ab2.no-photo .ab2-bio p { max-width: 34em; font-size: clamp(19px, 1.75vw, 25px); line-height: 1.45; }
+.ab2-strip { margin: clamp(26px, 4vh, 40px) 0 0; max-width: 720px; }
+.ab2-strip img { display: block; width: 100%; height: auto; }
+
+/* ---------- Mis polaroids, después de la bio (04/12/2026) ----------
+   Como la tira de Henrik: derechas y en hilerita (pedido mío, 04/12/2026), del mismo ancho que la bio.
+   Son mis fotos reales de Labbet: el marco ya viene en la foto (4:5), así que la tarjeta no lleva marco propio.
+   En el celular, la hilerita se desliza de costado. */
+.polas {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(10px, 1.1vw, 16px);
+  font-size: clamp(19px, 1.75vw, 25px); max-width: 34em; /* 34em con la letra de la bio = el ancho de la bio */
+  margin: clamp(30px, 5vh, 50px) 0 0; padding: 0 0 14px;
+}
+.pola {
+  position: relative; margin: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07), 0 6px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 320ms ease;
+}
+.pola img { display: block; width: 100%; height: auto; }
+@media (hover: hover) { .pola:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 12px 26px rgba(0, 0, 0, 0.12); } }
+@media (max-width: 879px) {
+  .polas {
+    display: flex; gap: 10px; max-width: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter));
+    padding: 4px var(--gutter) 18px; scroll-padding-left: var(--gutter);
+  }
+  .polas::-webkit-scrollbar { display: none; }
+  .pola { flex: 0 0 31vw; max-width: 150px; scroll-snap-align: start; }
+}
+
+/* ---------- Una sola foto en el About: el desierto (04/12/2026, decidido por mí) ----------
+   Mi foto al costado de la bio, en su formato, sin recortarla. Sin marco va limpia, como una foto editorial;
+   con marco polaroid (.ab2-pola), el marco de Labbet con sombra suave. */
+.ab2-photo.ab2-plain, .ab2-photo.ab2-pola { aspect-ratio: auto; background: none; }
+.ab2-photo.ab2-plain img, .ab2-photo.ab2-pola img { height: auto; }
+.ab2-photo.ab2-pola { overflow: visible; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07), 0 10px 26px rgba(0, 0, 0, 0.09); }
+@media (hover: hover) { .ab2-photo.ab2-pola:hover img { transform: none; } }
+
+/* ---------- Mis fotos en hilerita, sin marco (04/12/2026, pedido mío) ----------
+   La cámara y el tenis, una al lado de la otra, para que mis fotos no se vean tan grandes,
+   sobre todo en el celular (ahí van mitad y mitad).
+   La tirita va abajo de la bio, pegadita al texto (en el celular, sin tanto blanco entre la bio y las fotos). */
+.ab2-row {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(10px, 1.1vw, 16px);
+  font-size: clamp(19px, 1.75vw, 25px); max-width: 34em; /* 34em con la letra de la bio = el ancho de la bio */
+  margin: 0;
+}
+.ab2.no-photo { padding-bottom: clamp(28px, 5vh, 52px); }
+/* Cambio (04/12/2026, pedido mío): las fotos en 4:3, como mis films, para que la tirita sea horizontal y cubra el ancho de la bio. */
+.ab2-row-photo { margin: 0; overflow: hidden; }
+.ab2-row-photo img { display: block; width: 100%; height: auto; transition: transform 1200ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) { .ab2-row-photo:hover img { transform: scale(1.05); } }
+@media (max-width: 879px) { .ab2-row { max-width: none; gap: 8px; } }
+
+/* ---------- About alineado al centro (04/12/2026, pedido mío) ----------
+   Antes todo iba a la izquierda y el contacto al medio. Ahora todo comparte el mismo eje:
+   mi nombre, mi rol, la columna de la bio, las fotos, el título de clientes y el contacto, al centro.
+   El texto de la bio queda alineado a la izquierda dentro de su columna centrada, porque un párrafo largo centrado se lee peor. */
+.ab2.no-photo { justify-items: center; }
+.ab2.no-photo .ab2-text { width: 100%; max-width: 900px; align-items: center; }
+.ab2.no-photo .ab2-head { text-align: center; }
+.ab2.no-photo .ab2-bio, .ab2.no-photo .ab2-row { width: 100%; font-size: clamp(19px, 1.75vw, 25px); max-width: 34em; }
+.ab3-clients h2 { text-align: center; }
+@media (max-width: 879px) {
+  .ab2.no-photo .ab2-text { gap: 22px; } /* menos blanco entre el rol, la bio y las fotos */
+}
+
+/* ---------- About sin líneas y sin espacio muerto (04/12/2026, pedido mío) ----------
+   Sin las líneas que separaban clientes, contacto y el pie. Menos blanco entre la tirita de clientes y mi mail,
+   porque el contacto es importante y tiene que aparecer enseguida. */
+.ab3-block { border-top: 0; }
+.view-about .foot { border-top: 0; justify-content: center; text-align: center; } /* el pie también al centro, como todo el About */
+.ab3-clients { padding-top: clamp(24px, 4vh, 40px); padding-bottom: clamp(24px, 4vh, 40px); }
+.ab3-contact { padding-top: clamp(28px, 5vh, 52px); padding-bottom: clamp(48px, 9vh, 88px); }
+
+/* ---------- Menú como el de Henrik (04/12/2026, decidido por mí) ----------
+   Tres palabras: Work +, About y Contact. "Work +" abre la lista de todos mis trabajos; abierta, dice "Work –".
+   En el celu, el menú va en la misma línea que mi nombre (antes eran dos filas). */
+.top nav a[data-nav="contact"][aria-current] { text-decoration: none; }
+.nav-work .plus { display: inline-block; min-width: 0.9em; margin-left: 0.3em; text-align: left; }
+.nav-work .plus::before { content: "+"; }
+.nav-work[aria-current="page"] { text-decoration: none !important; }
+.nav-work[aria-current="page"] .plus::before { content: "–"; }
+@media (max-width: 879px) {
+  .top { flex-wrap: nowrap; align-items: center; gap: 0 14px; padding: 10px var(--gutter) 6px; }
+  .top .mark { flex: 0 1 auto; min-width: 0; padding: 6px 0; font-size: 21px; }
+  .top nav { flex-wrap: nowrap; gap: 0 15px; font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .top .mark { font-size: 18px; }
+  .top nav { gap: 0 11px; font-size: 12px; }
+}
+
+/* ---------- Work: negra, como el índice de Henrik, sin años (04/12/2026, pedido mío) ----------
+   Número, título grande, talento o cliente y tipo de trabajo. Sin líneas entre filas.
+   Al pasar el mouse por un título, los demás se apagan y su preview sigue al cursor (como Massek). */
+.app[data-view="work"] { background: var(--cinema); color: var(--cinema-ink); }
+.app[data-view="work"] .top { color: var(--cinema-ink); }
+.view-work { background: var(--cinema); color: var(--cinema-ink); }
+.view-work .work { display: block; border: 0; padding: clamp(20px, 5vh, 56px) 0 clamp(40px, 8vh, 88px); }
+.view-work .work-list { list-style: none; margin: 0; padding: 0; }
+.view-work .work-item {
+  display: grid; grid-template-columns: 3em minmax(0, 1fr) minmax(0, 16em) minmax(0, 11em) minmax(0, 7em);
+  align-items: baseline; gap: 0 clamp(14px, 2.2vw, 34px);
+  padding: clamp(5px, 0.8vh, 9px) var(--gutter); border: 0;
+  color: var(--cinema-ink); text-decoration: none; transition: opacity 220ms ease;
+}
+.view-work .work-num { font-size: 12px; font-weight: 500; color: var(--cinema-muted); font-variant-numeric: tabular-nums; }
+.view-work .work-name {
+  display: block; min-width: 0; font-family: var(--sans); font-weight: 500; text-transform: uppercase;
+  font-size: clamp(24px, 2.6vw, 40px); line-height: 1.06; letter-spacing: -0.01em; overflow-wrap: break-word;
+}
+.view-work .work-sub, .view-work .work-type {
+  display: block; margin: 0; font-size: 13px; font-weight: 400; line-height: 1.35; letter-spacing: 0;
+  text-transform: none; color: var(--cinema-muted);
+}
+.view-work .work-type { text-align: right; }
+/* El año al final de cada fila (05/12/2026, pedido de Manu). */
+.work-year { display: none; }
+.view-work .work-year { display: block; font-size: 13px; color: var(--cinema-muted); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .view-work .work-list:hover .work-item { opacity: 0.3; }
+  .view-work .work-list .work-item:hover { opacity: 1; }
+}
+.view-work .work-item:focus-visible { outline: 1px solid var(--cinema-ink); outline-offset: -1px; }
+.view-work .foot { border-top: 0; color: var(--cinema-muted); }
+
+/* El preview que sigue al cursor: 4:3, como mis films. Solo en compu (con mouse). */
+.work-hover {
+  position: fixed; left: 0; top: 0; z-index: 40; width: clamp(240px, 25vw, 380px); aspect-ratio: 4 / 3;
+  overflow: hidden; background: #000; pointer-events: none; opacity: 0;
+  transform: translate3d(-9999px, -9999px, 0); transition: opacity 200ms ease;
+}
+.work-hover.on { opacity: 1; }
+.work-hover video, .work-hover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.work-hover [hidden] { display: none; }
+@media (hover: none), (pointer: coarse), (max-width: 879px) { .work-hover { display: none; } }
+
+/* En el celu, como Henrik: número, título y abajo el talento o cliente. */
+@media (max-width: 879px) {
+  .view-work .work-item { grid-template-columns: 2.4em minmax(0, 1fr) auto; row-gap: 3px; padding: 9px var(--gutter); }
+  .view-work .work-name { grid-column: 2 / -1; font-size: clamp(22px, 6.6vw, 30px); }
+  .view-work .work-sub { grid-column: 2; grid-row: 2; }
+  .view-work .work-year { grid-column: 3; grid-row: 2; font-size: 12px; }
+  .view-work .work-sub:empty { display: none; }
+  .view-work .work-type { display: none; }
+}
+
+/* ---------- El pie sin línea en toda la web (04/12/2026, pedido mío) ---------- */
+.foot { border-top: 0; }
+
+/* ---------- Mi naranja como acento (04/12/2026, a prueba) ----------
+   El mismo naranja de mi foto de perfil de Instagram (#D5834B), usado poco, como el color rico de Almodóvar:
+   la marca del menú y el texto seleccionado. Nada de puntos ni círculos (eso es de Massek).
+   Los números de los proyectos se probaron en naranja y volvieron a gris (pedido mío, 04/12/2026). */
+:root { --accent: #D5834B; }
+.top nav a[aria-current="page"] { text-decoration-color: var(--accent); }
+.nav-work[aria-current="page"] .plus { color: var(--accent); }
+::selection { background: var(--accent); color: var(--ink); }
+
+/* ---------- La bio del About en Cormorant Garamond (04/12/2026, decidido por mí) ----------
+   Serif de moda, de trazo fino, que va con la letra de mi nombre. Va en peso 500 y un poco más grande,
+   porque es más chica y más finita que las demás. Gratis (licencia OFL, de Google Fonts). */
+.ab2.no-photo .ab2-bio p {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; font-weight: 500;
+  font-size: clamp(21px, 1.95vw, 28px); line-height: 1.36; letter-spacing: 0;
+}
+
+/* ---------- Sin mi nombre grande en el About (04/12/2026, pedido mío) ----------
+   En el celu mi nombre se repetía tres veces seguidas: el logo de arriba, el título y el comienzo de la bio.
+   El título queda oculto (para Google y las AIs) y el About arranca con mi rol y la bio. */
+.ab2-head { position: relative; }
+.ab2.no-photo .ab2-role { margin-top: 0; }
+
+/* ---------- La cabecera (04/12/2026) ----------
+   Probamos mi nombre al centro, y después el menú a los dos lados (Work + a la izquierda, como las casas de moda).
+   Decidido por mí, el mismo día: mi nombre vuelve a la izquierda y Work +, About y Contact van juntos a la derecha,
+   en la compu y en el celu. */
+
+/* ---------- Quién soy y dónde, arriba del About (04/12/2026, pedido mío) ----------
+   Claro y grande, como el "Paris based. Worldwide reach." de Flo Pernet, pero con mis palabras
+   y en la letra de mi bio, con dos palabras en itálica. */
+.ab2-claim {
+  margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500;
+  font-size: clamp(30px, 3.3vw, 48px); line-height: 1.12; letter-spacing: -0.005em; text-wrap: balance;
+}
+.ab2-claim i { font-style: italic; }
+
+.ab2-claim > span { display: block; text-wrap: balance; }
+
+/* ---------- "London based. Worldwide reach." más chico que mi rol (04/12/2026, pedido mío) ----------
+   "Director & Photographer." manda; la segunda línea queda como bajada, a unos dos tercios de su tamaño. */
+.ab2-claim > span:last-child { font-size: clamp(22px, 2.15vw, 31px); line-height: 1.2; margin-top: 0.3em; }
+/* La bajada, toda en itálica (04/12/2026, pedido mío). */
+.ab2-claim > span:last-child { font-style: italic; }
+/* La cita de The Athletic, en itálica y siguiendo el texto (04/12/2026, pedido mío).
+   "bite-size" no se corta en el guion, y "Italian cinema" va junto, para que ninguna palabra quede sola abajo. */
+.ab2-bio .q { font-style: italic; }
+.ab2-bio .nb { white-space: nowrap; }
+/* La bio reparte mejor las últimas líneas: sin una palabra sola abajo ni líneas muy cortas (04/12/2026). */
+.ab2.no-photo .ab2-bio p { text-wrap: pretty; }
+
+/* ---------- Menos espacio muerto abajo de la bio y antes del contacto (04/12/2026, pedido mío) ----------
+   Antes había unos 76 px en el celu entre la cita de prensa y "Selected clients & talent", y otros 77 entre la tirita y mi mail.
+   Ahora, unos 40 en el celu y unos 56 en la compu, así el contacto sube. */
+.ab2.no-photo { padding-bottom: clamp(12px, 1.4vw, 22px); }
+.ab3-clients { padding-top: clamp(28px, 2.5vw, 36px); padding-bottom: clamp(18px, 1.8vw, 28px); }
+.ab3-contact { padding-top: clamp(20px, 2vw, 30px); }
+
+/* ---------- Portada en prueba: que no sea igual a la de Massek (04/12/2026, idea mía) ----------
+   "Hoy" es el título con una tira de frames (el armado de Massek). En A, B y C cada proyecto muestra un solo frame
+   que se mueve, en 16:10; si el proyecto es de fotos, dos fotos 4:5 que ocupan exactamente el mismo lugar.
+   La rueda que gira se queda en todas. */
+.row-hero { display: none; }
+html[data-home="a"] .row-frames, html[data-home="b"] .row-frames, html[data-home="c"] .row-frames { display: none; }
+html[data-home="a"] .row-hero, html[data-home="b"] .row-hero, html[data-home="c"] .row-hero {
+  display: block; flex: none; position: relative; height: var(--hero-h); aspect-ratio: 16 / 10; text-decoration: none;
+  overflow: hidden; min-height: 0; /* que el 16:10 no se estire con el tamaño del video */
+}
+.hero-one { display: block; width: 100%; height: 100%; overflow: hidden; background: var(--line); }
+.hero-one video, .hero-one img, .pair-cell img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.hero-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; height: 100%; }
+.pair-cell { display: block; min-width: 0; overflow: hidden; background: var(--line); }
+@media (hover: hover) {
+  .hero-one img, .hero-one video, .pair-cell img { transition: transform 1200ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .row[data-d="0"] .row-hero:hover .hero-one img, .row[data-d="0"] .row-hero:hover .hero-one video,
+  .row[data-d="0"] .pair-cell:hover img { transform: scale(1.04); }
+}
+
+/* A · Índice: el título a la izquierda y el frame a la derecha. */
+html[data-home="a"] { --hero-h: clamp(240px, 46vh, 440px); --turn: 47vh; }
+html[data-home="a"] .row { flex-wrap: nowrap; justify-content: center; column-gap: clamp(28px, 4.5vw, 80px); }
+html[data-home="a"] .row-text { flex: 0 1 380px; padding: 0; }
+@media (min-width: 880px) { html[data-home="a"] .row .title { font-size: clamp(28px, 3vw, 44px); } }
+
+/* B · Cine: el frame al centro y el título abajo, centrado. */
+html[data-home="b"] { --hero-h: clamp(240px, 44vh, 430px); --turn: 46vh; }
+html[data-home="b"] .row { flex-direction: column; flex-wrap: nowrap; align-items: center; row-gap: clamp(14px, 2.2vh, 24px); }
+html[data-home="b"] .row-hero { order: -1; }
+html[data-home="b"] .row-text { flex: none; align-items: center; text-align: center; padding: 0 var(--gutter); }
+
+/* C · Póster: el frame grande y el título encima, en blanco. */
+html[data-home="c"] { --hero-h: clamp(240px, 40vh, 400px); --turn: 40vh; } /* más chica (04/12/2026): antes 50vh */
+@media (min-width: 880px) { html[data-home="c"] .row-text .title { font-size: clamp(26px, 2.8vw, 42px); } }
+html[data-home="c"] .row { display: grid; justify-items: center; align-items: center; }
+html[data-home="c"] .row > .row-hero, html[data-home="c"] .row > .row-text { grid-area: 1 / 1; }
+html[data-home="c"] .row-hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 55%);
+}
+html[data-home="c"] .row-text {
+  position: relative; z-index: 2; align-self: end; width: calc(var(--hero-h) * 1.6); max-width: calc(100% - 2 * var(--gutter));
+  padding: 0 clamp(16px, 2vw, 30px) clamp(16px, 2.6vh, 30px); color: #fff; pointer-events: none;
+}
+html[data-home="c"] .row-text a { pointer-events: auto; }
+html[data-home="c"] .row-text .eyebrow { color: rgba(255, 255, 255, 0.84); }
+
+@media (max-width: 879px) {
+  html[data-home="a"] { --turn: 45vh; }
+  html[data-home="b"] { --turn: 46vh; }
+  html[data-home="c"] { --turn: 31vh; }
+  html[data-home="a"] .row, html[data-home="b"] .row { flex-direction: column; flex-wrap: nowrap; align-items: stretch; row-gap: 12px; }
+  html[data-home="a"] .row-text { flex: none; padding: 0 var(--gutter); }
+  html[data-home="a"] .row-hero, html[data-home="b"] .row-hero { height: auto; width: auto; margin: 0 var(--gutter); }
+  html[data-home="c"] .row-hero { height: auto; width: calc(100% - 2 * var(--gutter)); }
+  html[data-home="c"] .row-text { width: calc(100% - 2 * var(--gutter)); max-width: none; padding: 0 14px 14px; }
+  html[data-home="c"] .row-text .title { font-size: clamp(22px, 6.6vw, 30px); }
+}
+/* En las variantes nuevas, el gris de las filas de atrás va solo en el frame: con el filtro en toda la fila,
+   el navegador dibujaba un escalón raro en las filas inclinadas (04/12/2026). */
+html[data-home="a"] .row, html[data-home="b"] .row, html[data-home="c"] .row { filter: none; }
+html[data-home="a"] .row-hero, html[data-home="b"] .row-hero, html[data-home="c"] .row-hero { filter: grayscale(var(--gs, 0)); transition: filter 850ms ease; }
+
+/* ---------- Títulos de la portada A: tres arreglos en prueba (04/12/2026, pedido mío) ----------
+   En todos, las palabras ya no se cortan por la mitad (en mi navegador quedaba la S de CHAMPIONSHIPS sola):
+   si una palabra no entra, la letra se achica. 1: pegado al frame. 2: arriba del frame. 3: como antes, más cerca. */
+html[data-home="a"] .row .title { overflow-wrap: normal; word-break: normal; hyphens: manual; text-wrap: balance; }
+@media (min-width: 880px) {
+  html[data-home="a"][data-titles="1"] .row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
+    column-gap: clamp(24px, 3vw, 48px); padding: 0 var(--gutter);
+  }
+  html[data-home="a"][data-titles="1"] .row-text { grid-column: 1; justify-self: stretch; align-items: flex-end; text-align: right; padding: 0; container-type: inline-size; }
+  html[data-home="a"][data-titles="1"] .row-hero { grid-column: 2; }
+  html[data-home="a"][data-titles="1"] .row .title { font-size: min(clamp(26px, 2.6vw, 40px), 11cqi); }
+
+  html[data-home="a"][data-titles="2"] { --hero-h: clamp(220px, 42vh, 400px); --turn: 50vh; }
+  html[data-home="a"][data-titles="2"] .row { flex-direction: column; align-items: center; row-gap: 14px; }
+  html[data-home="a"][data-titles="2"] .row-text { flex: none; width: calc(var(--hero-h) * 1.6); padding: 0; container-type: inline-size; }
+  html[data-home="a"][data-titles="2"] .row .title { font-size: min(clamp(28px, 2.8vw, 42px), 11cqi); }
+
+  html[data-home="a"][data-titles="3"] .row { column-gap: clamp(24px, 3vw, 44px); }
+  html[data-home="a"][data-titles="3"] .row-text { flex: 0 0 300px; container-type: inline-size; }
+  html[data-home="a"][data-titles="3"] .row .title { font-size: min(clamp(26px, 2.4vw, 36px), 11cqi); }
+}
+
+/* ---------- Portada: que se vea más trabajo (04/12/2026, pedido de Manu: en las homes de Bruni, Danny,
+   Henrik y Massek se ve más trabajo que en la mía) ----------
+   Elegida: la B (04/12/2026). A y C quedan en el código solo como referencia.
+   Hoy: un proyecto por pantalla. A: la rueda gira de a dos proyectos (en el celu, de a uno). B: la misma rueda,
+   más chica, con los proyectos de arriba y de abajo a color. C: grilla de dos columnas, sin rueda.
+   En A y B la rueda se inclina menos y el borde que se esfuma es más fino, para que los de al lado se vean. */
+html[data-home="a"][data-dens="a"] .wheel, html[data-home="a"][data-dens="b"] .wheel {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+html[data-home="a"][data-dens="a"], html[data-home="a"][data-dens="b"] { --tilt: -16deg; }
+@media (min-width: 880px) {
+  /* A: dos por vuelta, cada uno con su título arriba. */
+  html[data-home="a"][data-dens="a"] { --hero-h: clamp(200px, 31vh, 300px); --turn: 42vh; }
+  html[data-home="a"][data-dens="a"] .row[data-side="l"] { right: 50%; align-items: flex-end; padding-right: clamp(14px, 1.4vw, 22px); }
+  html[data-home="a"][data-dens="a"] .row[data-side="r"] { left: 50%; align-items: flex-start; padding-left: clamp(14px, 1.4vw, 22px); }
+  html[data-home="a"][data-dens="a"] .row .title { font-size: min(clamp(22px, 2.1vw, 32px), 11cqi); }
+  /* Los dos frames de cada vuelta quedan a la misma altura aunque un título ocupe dos líneas. */
+  html[data-home="a"][data-dens="a"] .row[data-side] .row-text { min-height: calc(54px + 1.92 * clamp(22px, 2.1vw, 32px)); justify-content: flex-end; }
+
+  /* B: uno por vuelta, el título pegado a la izquierda del frame para que entren tres a la vista. */
+  html[data-home="a"][data-dens="b"] { --hero-h: clamp(190px, 29vh, 280px); --turn: 31vh; }
+  html[data-home="a"][data-dens="b"] .row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
+    column-gap: clamp(24px, 3vw, 48px); padding: 0 var(--gutter);
+  }
+  html[data-home="a"][data-dens="b"] .row-text { grid-column: 1; width: auto; justify-self: stretch; align-items: flex-end; text-align: right; padding: 0; container-type: inline-size; }
+  html[data-home="a"][data-dens="b"] .row-hero { grid-column: 2; }
+  html[data-home="a"][data-dens="b"] .row .title { font-size: min(clamp(24px, 2.3vw, 34px), 11cqi); }
+}
+@media (max-width: 879px) {
+  html[data-home="a"][data-dens="a"], html[data-home="a"][data-dens="b"] { --turn: 37vh; }
+}
+
+/* C: grilla de dos columnas (una en el celu), el frame arriba y el título abajo, en una línea. */
+html[data-home="a"][data-dens="c"] .view-films { display: block; overflow-y: auto; }
+html[data-home="a"][data-dens="c"] .wheel {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 1.9vw, 28px) clamp(16px, 1.4vw, 22px);
+  max-width: 860px; margin: 0 auto; padding: clamp(12px, 1.2vw, 18px) var(--gutter) clamp(48px, 5vw, 80px);
+  overflow: visible; perspective: none; -webkit-mask-image: none; mask-image: none;
+}
+html[data-home="a"][data-dens="c"] .row {
+  position: static; display: flex; flex-direction: column; align-items: stretch; row-gap: 8px; padding: 0;
+  transform: none !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;
+  z-index: auto !important; filter: none !important; transition: none !important;
+}
+html[data-home="a"][data-dens="c"] .row-hero { order: -1; width: 100%; height: auto; margin: 0; filter: none !important; }
+html[data-home="a"][data-dens="c"] .row-text { flex: none; width: auto; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 0; container-type: normal; }
+html[data-home="a"][data-dens="c"] .row-text .eyebrow { display: none; }
+html[data-home="a"][data-dens="c"] .row .title { font-size: 16px; line-height: 1.2; letter-spacing: 0.01em; }
+html[data-home="a"][data-dens="c"] .row .sub { font-size: 13px; color: var(--muted); }
+html[data-home="a"][data-dens="c"] .hint, html[data-home="a"][data-dens="c"] .ctl { display: none; }
+@media (max-width: 879px) {
+  html[data-home="a"][data-dens="c"] .wheel { grid-template-columns: 1fr; }
+}
+
+/* ---------- Portada B: el espacio vacío a la derecha (04/12/2026, pedido de Manu) ----------
+   Hoy: el título a la izquierda, el frame al centro y la derecha vacía.
+   1: los datos chicos (número, tipo, lugar y la línea de abajo) pasan a la derecha del frame,
+      como la cabecera (Work + | mi nombre | About · Contact).
+   2: título y frame juntos, centrados como un bloque.
+   3: zigzag: el título cambia de lado en cada proyecto. */
+@media (min-width: 880px) {
+  /* Elegida la 1, con un ajuste de Manu (04/12/2026): a la derecha va solo el número y el tipo (Film, Photographs...);
+     la línea chica (ATP, WTA, el talento) vuelve abajo del título grande, como antes. */
+  html[data-home="a"][data-dens="b"][data-comp="1"] .row { grid-template-rows: 1fr auto auto 1fr; row-gap: 0; }
+  html[data-home="a"][data-dens="b"][data-comp="1"] .row-text { display: contents; }
+  html[data-home="a"][data-dens="b"][data-comp="1"] .row-hero { grid-column: 2; grid-row: 1 / -1; }
+  html[data-home="a"][data-dens="b"][data-comp="1"] .row .title { grid-column: 1; grid-row: 2; align-self: end; justify-self: end; text-align: right; }
+  html[data-home="a"][data-dens="b"][data-comp="1"] .row .sub { grid-column: 1; grid-row: 3; align-self: start; justify-self: end; text-align: right; margin-top: 9px; }
+  html[data-home="a"][data-dens="b"][data-comp="1"] .row .eyebrow { grid-column: 3; grid-row: 2; align-self: end; justify-self: start; margin-bottom: 0.3em; }
+
+  html[data-home="a"][data-dens="b"][data-comp="2"] .row { grid-template-columns: clamp(260px, 25vw, 380px) auto; justify-content: center; }
+
+  html[data-home="a"][data-dens="b"][data-comp="3"] .row:nth-of-type(even) .row-text { grid-column: 3; grid-row: 1; align-items: flex-start; text-align: left; }
+  html[data-home="a"][data-dens="b"][data-comp="3"] .row:nth-of-type(even) .row-hero { grid-column: 2; grid-row: 1; }
+}
+
+/* ---------- La página de cada proyecto, de costado (04/12/2026, pedido de Manu: una mezcla de Henrik y Massek) ----------
+   Ajuste de Manu (04/12/2026): la ruedita de Massek y el título como Henrik, y nada más. La tira va sola, con los films
+   primero y las fotos después, todo junto, sin carteles. Abajo, como Henrik: el título con su línea chica y el tipo,
+   la descripción completa, el contador y "Next". Una línea finita en mi naranja muestra cuánto falta.
+   "Antes" es la página de arriba hacia abajo. */
+.p-info, .p-count, .p-nextlink, .p-progress { display: none; }
+/* El film arranca solo, en mudo y en loop, como el clip de Henrik (04/12/2026, pedido de Manu). Al tocarlo, se abre entero. */
+.p-auto { display: none; }
+html[data-proj="h"] .p-auto { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* El film vive siempre en la página (pedido de Manu, 05/12/2026): sin sala oscura; donde decía "Play film" va el sonido. */
+.pl-sound { display: none; }
+/* Al final de la tira asoma el próximo proyecto, apagado; si se sigue, la rueda pasa sola a ese proyecto (05/12/2026). */
+.p-ahead { display: none; }
+html[data-proj="h"] .p-ahead { display: block; position: relative; flex: none; aspect-ratio: var(--r); overflow: hidden; text-decoration: none; color: var(--ink); background: var(--line); }
+html[data-proj="h"] .p-ahead img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; -webkit-user-drag: none; user-select: none; }
+html[data-proj="h"] .p-ahead-t { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--paper); font-size: 13px; font-weight: 600; white-space: nowrap; }
+@media (min-width: 880px) { html[data-proj="h"] .p-ahead { height: clamp(280px, 58vh, 640px); } }
+
+html[data-proj="h"] .pl-play { display: none; }
+html[data-proj="h"] .pl-sound { display: inline; }
+.p-side { display: contents; }
+html[data-proj="h"] .view-project:not([hidden]) { display: flex; flex-direction: column; overflow: hidden; }
+html[data-proj="h"] .p-open { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+html[data-proj="h"] .photos-head { display: none; }
+html[data-proj="h"] .p-items, html[data-proj="h"] .p-items .mosaic { display: contents; }
+html[data-proj="h"] .p-items figure, html[data-proj="h"] .p-items .play {
+  flex: none; position: relative !important; left: auto !important; top: auto !important; margin: 0;
+  aspect-ratio: var(--r); overflow: hidden;
+}
+html[data-proj="h"] .p-items figure img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; }
+html[data-proj="h"] .p-items .play img { -webkit-user-drag: none; user-select: none; }
+html[data-proj="h"] .project-foot { flex: none; position: relative; margin: 0; }
+html[data-proj="h"] .p-info { display: block; }
+html[data-proj="h"] .p-info p { margin: 0; }
+html[data-proj="h"] .p-title { font-size: 15px; font-weight: 700; text-transform: uppercase; line-height: 1.25; letter-spacing: 0.01em; }
+html[data-proj="h"] .p-cred { margin-top: 4px !important; font-size: 13px; font-weight: 500; line-height: 1.4; }
+html[data-proj="h"] .p-kind { margin-top: 4px !important; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--muted); }
+html[data-proj="h"] .project-foot .desc { margin: 0; padding: 0; max-width: 70ch; font-size: 13px; line-height: 1.5; }
+html[data-proj="h"] .p-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+html[data-proj="h"] .p-count { display: inline-flex; font-size: 12px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+html[data-proj="h"] .p-nextlink { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; text-decoration: none; color: inherit; white-space: nowrap; }
+html[data-proj="h"] .p-nextlink:hover span { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+html[data-proj="h"] .p-progress { display: block; position: absolute; left: var(--gutter); right: var(--gutter); top: 0; height: 1px; background: var(--line); }
+html[data-proj="h"] .p-progress i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--accent); }
+html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foot { display: none; }
+@media (min-width: 880px) {
+  /* El título y la info van pegados abajo de la tira, y los dos juntos al medio de la página, para que respire
+     (pedido de Manu, 05/12/2026: en la barra de abajo, como Henrik, quedaban muy bajos y perdidos). */
+  html[data-proj="h"] .view-project:not([hidden]) { justify-content: center; }
+  html[data-proj="h"] .p-stage {
+    flex: none; display: flex; align-items: center; gap: 12px;
+    overflow-x: auto; overflow-y: hidden; padding: 12px var(--gutter);
+    scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab;
+  }
+  html[data-proj="h"] .p-stage::-webkit-scrollbar { display: none; }
+  html[data-proj="h"] .p-stage.dragging { cursor: grabbing; }
+  /* Más chico que la pantalla entera (pedido de Manu): unos dos tercios del alto. */
+  html[data-proj="h"] .p-items figure, html[data-proj="h"] .p-items .play { height: clamp(280px, 58vh, 640px) !important; width: auto !important; }
+  html[data-proj="h"] .project-foot {
+    display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 1.7fr) auto; align-items: start;
+    gap: 8px clamp(24px, 3vw, 48px); margin-top: clamp(14px, 2.6vh, 28px); padding: 18px var(--gutter) 0;
+  }
+}
+/* En el celu, como Henrik (05/12/2026, pedido de Manu: de costado se veía mini y no funcionaba): de arriba hacia abajo.
+   Ajuste de Manu: abajo del primer video, poca letra (el título y su línea chica); después los frames y las fotos;
+   al final, el tipo, la descripción y "Next", para que no se vea cortado. */
+@media (max-width: 879px) {
+  html[data-proj="h"] .view-project:not([hidden]) { overflow-y: auto; padding-bottom: 88px; } /* que "Next" no quede tapado por la pastilla de la demo */
+  html[data-proj="h"] .p-stage, html[data-proj="h"] .p-items, html[data-proj="h"] .project-foot,
+  html[data-proj="h"] .p-info, html[data-proj="h"] .p-side { display: contents; }
+  html[data-proj="h"] .p-items figure, html[data-proj="h"] .p-items .play {
+    flex: none; align-self: center; width: calc(100% - 2 * var(--gutter)) !important; height: auto !important; max-width: none;
+    margin: 0 0 10px;
+  }
+  html[data-proj="h"] .p-items .play { order: 1; margin-top: 14px; }
+  html[data-proj="h"] .p-title { order: 2; margin: 6px var(--gutter) 0 !important; font-size: 17px; }
+  html[data-proj="h"] .p-cred { order: 2; margin: 4px var(--gutter) 20px !important; }
+  html[data-proj="h"] .p-items figure { order: 3; }
+  html[data-proj="h"] .p-kind { order: 4; margin: 16px var(--gutter) 0 !important; }
+  html[data-proj="h"] .project-foot .desc { order: 4; margin: 6px var(--gutter) 0; max-width: none; }
+  html[data-proj="h"] .p-side .more { order: 4; margin: 8px var(--gutter) 0; }
+  html[data-proj="h"] .p-nextlink { order: 5; align-self: flex-start; margin: 18px var(--gutter) 0; font-size: 14px; }
+  html[data-proj="h"] .p-count, html[data-proj="h"] .p-progress, html[data-proj="h"] .p-ahead { display: none; }
 }

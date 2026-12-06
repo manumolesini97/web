@@ -44,9 +44,179 @@
       "w": 1100,
       "h": 1100,
       "alt": "Manu Molesini with her camera in the desert."
-    }
+    },
+    "ticker": [
+      "Director, Filmmaker & Photographer",
+      "London",
+      "Worldwide"
+    ],
+    "status": "",
+    "roleLine": "Director, Filmmaker & Photographer · London · Worldwide",
+    "bioAbout": [
+      "Manu Molesini is an Italian director and former tennis player. Her fashion, lifestyle and event films blend the soul of a city, the talent living it and the product into one story. She works in English, Spanish, Italian and Portuguese.",
+      "The Athletic (The New York Times) called her WTA series in Rome “bite-size pieces of Italian cinema.”"
+    ],
+    "aiAbout": "Manu Molesini is an Italian director and photographer based in London, and a former tennis player. Her fashion, lifestyle and event films blend the soul of a city, the talent living it and the product into one story. She directs, shoots and edits with a cinematographer's eye, often leading small, trusted crews, and photographs on both digital and film. She has worked with Lacoste, Stella Artois, the WTA and the ATP. The Athletic (The New York Times) called her WTA series in Rome “bite-size pieces of Italian cinema.” She works in English, Spanish, Italian and Portuguese.",
+    "clients": [
+      "Lacoste",
+      "Stella Artois",
+      "WTA",
+      "ATP",
+      "Radisson Collection",
+      "Oakberry"
+    ],
+    "talent": [
+      "Marina Ruy Barbosa",
+      "Chico Lachowski",
+      "Rodrigo Santoro",
+      "Stefanos Tsitsipas"
+    ],
+    "portraitPrint": {
+      "src": "manu-molesini-portrait-print.jpg",
+      "w": 1080,
+      "h": 1080,
+      "alt": "Manu Molesini with her camera in the desert."
+    },
+    "aboutPhotos": [
+      {
+        "src": "manu-molesini-on-set.jpg",
+        "w": 960,
+        "h": 720,
+        "alt": "Manu Molesini behind the camera on set."
+      },
+      {
+        "src": "manu-molesini-tennis-portrait.jpg",
+        "w": 960,
+        "h": 720,
+        "alt": "Manu Molesini with a wooden tennis racket."
+      }
+    ]
   },
   "films": [
+    {
+      "slug": "serena-williams",
+      "title": "Serena Williams",
+      "sub": "The Comeback · WTA",
+      "place": "London",
+      "year": "2026",
+      "genre": "Sport film",
+      "description": "Serena Williams' first match back on tour, after almost four years away. Filmed for the WTA at the HSBC Championships, Queen's Club, London.",
+      "about": [
+        "WTA",
+        "Serena Williams",
+        "HSBC Championships"
+      ],
+      "videoRatio": "4/3",
+      "frames": [
+        {
+          "src": "serena-williams-01.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-02.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-03.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-04.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-05.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-06.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-07.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-08.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-09.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-10.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        }
+      ],
+      "video": "serena-williams.mp4",
+      "instagram": "",
+      "loops": {
+        "0": "serena-williams-loop-1.mp4",
+        "2": "serena-williams-loop-3.mp4",
+        "4": "serena-williams-loop-5.mp4"
+      },
+      "type": "Talent Film + Photographs",
+      "photos": [
+        {
+          "src": "serena-williams-01.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-02.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-03.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-04.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-05.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "serena-williams-06.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        }
+      ],
+      "creditVerb": "Filmed"
+    },
     {
       "slug": "stella-artois",
       "title": "Stella Artois",
@@ -60,96 +230,548 @@
         "Marina Ruy Barbosa",
         "Chico Lachowski"
       ],
-      "video": "",
-      "instagram": "",
+      "videoRatio": "16/9",
       "frames": [
         {
           "src": "stella-artois-01.jpg",
-          "w": 1800,
-          "h": 1323,
-          "alt": "Chico Lachowski raises a glass of Stella Artois on a rooftop at dusk."
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stella-artois-02.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stella-artois-03.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stella-artois-04.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stella-artois-05.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stella-artois-06.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stella-artois-07.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stella-artois-08.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stella-artois-09.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
         }
+      ],
+      "video": "stella-artois.mp4",
+      "instagram": "",
+      "loops": {
+        "0": "stella-artois-loop-1.mp4",
+        "2": "stella-artois-loop-3.mp4",
+        "4": "stella-artois-loop-5.mp4"
+      },
+      "photos": [
+        {
+          "src": "stills-stella-artois-gq-01.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-stella-artois-gq-02.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-stella-artois-gq-03.jpg",
+          "w": 840,
+          "h": 1260,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-stella-artois-gq-04.jpg",
+          "w": 1260,
+          "h": 840,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-stella-artois-gq-05.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-stella-artois-gq-06.jpg",
+          "w": 840,
+          "h": 1260,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-stella-artois-gq-07.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-stella-artois-gq-08.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-stella-artois-gq-09.jpg",
+          "w": 1260,
+          "h": 840,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-stella-artois-gq-10.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        }
+      ],
+      "photosSub": "Marina Ruy Barbosa, Chico Lachowski & Rodrigo Santoro",
+      "photosOnFilm": true,
+      "type": "Commercial + Photographs"
+    },
+    {
+      "slug": "cobolli",
+      "title": "Flavio Cobolli × Brunello Cucinelli",
+      "sub": "ATP",
+      "place": "",
+      "year": "2026",
+      "genre": "Fashion and sport film",
+      "description": "Flavio Cobolli for Brunello Cucinelli.",
+      "about": [
+        "ATP",
+        "Flavio Cobolli",
+        "Brunello Cucinelli"
+      ],
+      "videoRatio": "9/16",
+      "frames": [
+        {
+          "src": "cobolli-01.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "cobolli-02.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "cobolli-03.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "cobolli-04.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "cobolli-05.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "cobolli-06.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "cobolli-07.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "cobolli-08.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        }
+      ],
+      "video": "cobolli.mp4",
+      "instagram": "",
+      "loops": {
+        "0": "cobolli-loop-1.mp4",
+        "2": "cobolli-loop-3.mp4",
+        "4": "cobolli-loop-5.mp4"
+      },
+      "titleLines": [
+        "Flavio Cobolli",
+        "× Brunello Cucinelli"
+      ],
+      "type": "Fashion Film"
+    },
+    {
+      "slug": "zeynep-in-rome",
+      "title": "Zeynep in Rome",
+      "sub": "WTA · Zeynep Sönmez",
+      "place": "Rome",
+      "year": "2026",
+      "genre": "Lifestyle film",
+      "description": "Zeynep Sönmez living Rome: the atmosphere of the city, its culture and her personality. A lifestyle film for the WTA. The Athletic called the series “bite-size pieces of Italian cinema.”",
+      "about": [
+        "WTA",
+        "Zeynep Sönmez",
+        "Rome"
+      ],
+      "videoRatio": "16/9",
+      "frames": [
+        {
+          "src": "zeynep-in-rome-01.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "zeynep-in-rome-02.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "zeynep-in-rome-03.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "zeynep-in-rome-04.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "zeynep-in-rome-05.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "zeynep-in-rome-06.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "zeynep-in-rome-07.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "zeynep-in-rome-08.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "zeynep-in-rome-09.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        }
+      ],
+      "video": "zeynep-in-rome.mp4",
+      "instagram": "",
+      "loops": {
+        "0": "zeynep-in-rome-loop-1.mp4",
+        "2": "zeynep-in-rome-loop-3.mp4",
+        "4": "zeynep-in-rome-loop-5.mp4"
+      },
+      "type": "Lifestyle Film"
+    },
+    {
+      "slug": "falconeri",
+      "title": "Falconeri × Olivia Elliot",
+      "sub": "",
+      "place": "",
+      "year": "2026",
+      "genre": "Fashion film",
+      "description": "A fashion film for Olivia Elliot's collaboration with Falconeri.",
+      "about": [
+        "Falconeri",
+        "Olivia Elliot"
+      ],
+      "videoRatio": "16/9",
+      "frames": [
+        {
+          "src": "falconeri-01.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "falconeri-02.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "falconeri-03.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "falconeri-04.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "falconeri-05.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "falconeri-06.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "falconeri-07.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "falconeri-08.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "falconeri-09.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        }
+      ],
+      "video": "falconeri.mp4",
+      "instagram": "",
+      "loops": {
+        "0": "falconeri-loop-1.mp4",
+        "2": "falconeri-loop-3.mp4",
+        "4": "falconeri-loop-5.mp4"
+      },
+      "type": "Fashion Film",
+      "titleLines": [
+        "Falconeri",
+        "× Olivia Elliot"
       ]
     },
     {
       "slug": "lacoste",
       "title": "Lacoste",
-      "sub": "SS26 · Grigor Dimitrov & Arthur Fils",
+      "sub": "Grigor Dimitrov & Arthur Fils",
       "place": "Paris",
       "year": "2025",
-      "genre": "Campaign",
-      "description": "Lacoste SS26 with Grigor Dimitrov and Arthur Fils, directed and shot in Paris.",
+      "genre": "Fashion film",
+      "description": "Lacoste with Grigor Dimitrov and Arthur Fils, directed and shot in Paris.",
       "about": [
         "Lacoste",
         "Grigor Dimitrov",
         "Arthur Fils"
       ],
-      "video": "",
-      "instagram": "",
+      "videoRatio": "16/9",
       "frames": [
         {
-          "src": "lacoste-ss26-01.jpg",
-          "w": 1800,
-          "h": 1013,
-          "alt": "A tennis player in a white Lacoste polo reads a tennis magazine on the grass, surrounded by tennis balls."
+          "src": "lacoste-01.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "lacoste-02.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "lacoste-03.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "lacoste-04.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "lacoste-05.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "lacoste-06.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "lacoste-07.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "lacoste-08.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
         }
-      ]
-    },
-    {
-      "slug": "serena-williams",
-      "title": "WTA",
-      "sub": "Serena Williams",
-      "place": "London",
-      "year": "2026",
-      "genre": "Sport film",
-      "description": "Serena Williams returns to the court in London. Published with the WTA.",
-      "about": [
-        "WTA",
-        "Serena Williams"
       ],
-      "video": "",
+      "video": "lacoste.mp4",
       "instagram": "",
-      "frames": [
-        {
-          "src": "serena-williams-01.jpg",
-          "w": 1200,
-          "h": 1800,
-          "alt": "Serena Williams serves on grass in front of a full stand in London."
-        },
-        {
-          "src": "serena-williams-02.jpg",
-          "w": 1200,
-          "h": 1800,
-          "alt": "Serena Williams follows through on a serve on grass."
-        },
-        {
-          "src": "hsbc-championships-03.jpg",
-          "w": 1200,
-          "h": 1500,
-          "alt": "Grass courts seen from above, with London townhouses behind."
-        }
-      ]
+      "loops": {
+        "0": "lacoste-loop-1.mp4",
+        "2": "lacoste-loop-3.mp4",
+        "4": "lacoste-loop-5.mp4"
+      },
+      "type": "Fashion Film"
     },
     {
       "slug": "tsitsipas",
       "title": "Stefanos Tsitsipas",
       "sub": "Postcards from London",
-      "place": "Wimbledon",
+      "place": "",
       "year": "2025",
-      "genre": "Sport and destination film",
-      "description": "Postcards from London, a film with Stefanos Tsitsipas at Wimbledon.",
+      "genre": "Lifestyle film",
+      "description": "Postcards from London, a film and photographs with Stefanos Tsitsipas.",
       "about": [
         "Stefanos Tsitsipas",
-        "Wimbledon"
+        "London"
       ],
-      "video": "",
-      "instagram": "",
+      "videoRatio": "16/9",
       "frames": [
         {
-          "src": "tsitsipas-postcards-01.jpg",
-          "w": 1127,
-          "h": 1500,
-          "alt": "Stefanos Tsitsipas in motion blur on a grass court at Wimbledon."
+          "src": "tsitsipas-01.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "tsitsipas-02.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "tsitsipas-03.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "tsitsipas-04.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "tsitsipas-05.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "tsitsipas-06.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "tsitsipas-07.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        }
+      ],
+      "video": "tsitsipas.mp4",
+      "instagram": "",
+      "loops": {
+        "0": "tsitsipas-loop-1.mp4",
+        "2": "tsitsipas-loop-3.mp4",
+        "4": "tsitsipas-loop-5.mp4"
+      },
+      "type": "Lifestyle Film + Photographs",
+      "photos": [
+        {
+          "src": "tsitsipas-01.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "tsitsipas-02.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "tsitsipas-03.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "tsitsipas-04.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "tsitsipas-05.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "tsitsipas-06.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
         }
       ]
     },
@@ -157,54 +779,391 @@
       "slug": "us-open",
       "title": "US Open",
       "sub": "The Energy of NYC",
-      "place": "New York",
+      "place": "",
       "year": "2025",
-      "genre": "Sport and destination film",
-      "description": "The Energy of NYC, a film from the US Open in New York.",
+      "genre": "Personal film",
+      "description": "The Energy of NYC, a personal film and photographs from the US Open.",
       "about": [
-        "US Open",
-        "New York"
+        "US Open"
       ],
-      "video": "",
-      "instagram": "",
+      "videoRatio": "16/9",
       "frames": [
         {
-          "src": "us-open-energy-01.jpg",
-          "w": 1290,
-          "h": 943,
-          "alt": "The US Open sign and clock against a summer sky in New York."
+          "src": "us-open-01.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "us-open-02.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "us-open-03.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "us-open-04.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "us-open-05.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "us-open-06.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "us-open-07.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "us-open-08.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        }
+      ],
+      "video": "us-open.mp4",
+      "instagram": "",
+      "loops": {
+        "0": "us-open-loop-1.mp4",
+        "2": "us-open-loop-3.mp4",
+        "4": "us-open-loop-5.mp4"
+      },
+      "type": "Personal Film + Photographs",
+      "personal": true,
+      "photos": [
+        {
+          "src": "us-open-01.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "us-open-02.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "us-open-03.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "us-open-04.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "us-open-05.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "us-open-06.jpg",
+          "w": 1280,
+          "h": 720,
+          "alt": "Demo frame, not a real photograph."
         }
       ]
+    },
+    {
+      "slug": "radisson-collection",
+      "title": "Radisson Collection",
+      "sub": "Riyadh",
+      "place": "",
+      "year": "2025",
+      "genre": "Luxury hospitality film",
+      "type": "Luxury Hospitality",
+      "home": false,
+      "description": "A luxury hospitality film for Radisson Collection in Riyadh.",
+      "about": [
+        "Radisson Collection",
+        "Riyadh"
+      ],
+      "videoRatio": "4/3",
+      "frames": [
+        {
+          "src": "radisson-collection-01.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "radisson-collection-02.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "radisson-collection-03.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "radisson-collection-04.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "radisson-collection-05.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "radisson-collection-06.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "radisson-collection-07.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "radisson-collection-08.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Demo frame, not a real photograph."
+        }
+      ],
+      "video": "radisson-collection.mp4",
+      "instagram": ""
+    },
+    {
+      "slug": "sevilla",
+      "title": "Sevilla",
+      "sub": "",
+      "place": "",
+      "year": "2026",
+      "genre": "Destination film",
+      "type": "Destination Film",
+      "home": false,
+      "description": "Authentic moments from Sevilla. A personal destination film.",
+      "about": [
+        "Sevilla"
+      ],
+      "videoRatio": "9/16",
+      "frames": [
+        {
+          "src": "sevilla-01.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "sevilla-02.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "sevilla-03.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "sevilla-04.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "sevilla-05.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "sevilla-06.jpg",
+          "w": 720,
+          "h": 1280,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "sevilla-07.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "sevilla-08.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        }
+      ],
+      "video": "sevilla.mp4",
+      "instagram": "",
+      "created": "2025-12"
     }
   ],
   "stills": [
     {
+      "slug": "tennis",
+      "title": "Tennis",
+      "sub": "ATP & WTA",
+      "place": "",
+      "year": "2025 – 2026",
+      "onFilm": false,
+      "photos": [
+        {
+          "src": "stills-tennis-01.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-tennis-02.jpg",
+          "w": 840,
+          "h": 1260,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-tennis-03.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-tennis-04.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-tennis-05.jpg",
+          "w": 1260,
+          "h": 840,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-tennis-06.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-tennis-07.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-tennis-08.jpg",
+          "w": 840,
+          "h": 1260,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-tennis-09.jpg",
+          "w": 1260,
+          "h": 840,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-tennis-10.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-tennis-11.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-tennis-12.jpg",
+          "w": 840,
+          "h": 1260,
+          "alt": "Demo frame, not a real photograph."
+        }
+      ],
+      "type": "Photographs"
+    },
+    {
       "slug": "hsbc-championships",
       "title": "HSBC Championships",
-      "sub": "ATP & WTA",
+      "sub": "ATP",
       "place": "London",
       "year": "2026",
       "onFilm": false,
       "photos": [
         {
-          "src": "hsbc-championships-01.jpg",
-          "w": 1200,
-          "h": 1500,
-          "alt": "Seen from above, a player and her long shadow on the grass court, racquet in hand."
+          "src": "stills-hsbc-championships-01.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
         },
         {
-          "src": "hsbc-championships-02.jpg",
-          "w": 1201,
-          "h": 1500,
-          "alt": "A player kisses her racquet strings in close-up, a pink wristband on her wrist."
+          "src": "stills-hsbc-championships-02.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
         },
         {
-          "src": "hsbc-championships-03.jpg",
-          "w": 1200,
-          "h": 1500,
-          "alt": "Grass courts seen from above, with London townhouses behind."
+          "src": "stills-hsbc-championships-03.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-hsbc-championships-04.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-hsbc-championships-05.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-hsbc-championships-06.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-hsbc-championships-07.jpg",
+          "w": 1260,
+          "h": 840,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-hsbc-championships-08.jpg",
+          "w": 960,
+          "h": 1200,
+          "alt": "Demo frame, not a real photograph."
         }
-      ]
+      ],
+      "type": "Photographs"
     },
     {
       "slug": "adidas-event",
@@ -215,12 +1174,70 @@
       "onFilm": true,
       "photos": [
         {
-          "src": "adidas-event-01.jpg",
-          "w": 1125,
-          "h": 1500,
-          "alt": "Alexander Zverev smiles and holds up a tennis ball with the Adidas logo."
+          "src": "stills-adidas-event-01.jpg",
+          "w": 840,
+          "h": 1260,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-adidas-event-02.jpg",
+          "w": 840,
+          "h": 1260,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-adidas-event-03.jpg",
+          "w": 840,
+          "h": 1260,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-adidas-event-04.jpg",
+          "w": 1260,
+          "h": 840,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-adidas-event-05.jpg",
+          "w": 840,
+          "h": 1260,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-adidas-event-06.jpg",
+          "w": 840,
+          "h": 1260,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-adidas-event-07.jpg",
+          "w": 1260,
+          "h": 840,
+          "alt": "Demo frame, not a real photograph."
+        },
+        {
+          "src": "stills-adidas-event-08.jpg",
+          "w": 840,
+          "h": 1260,
+          "alt": "Demo frame, not a real photograph."
         }
-      ]
+      ],
+      "type": "Photographs · Shot on film"
     }
+  ],
+  "workOrder": [
+    "serena-williams",
+    "stella-artois",
+    "tennis",
+    "cobolli",
+    "zeynep-in-rome",
+    "adidas-event",
+    "falconeri",
+    "lacoste",
+    "hsbc-championships",
+    "tsitsipas",
+    "us-open",
+    "radisson-collection",
+    "sevilla"
   ]
 }
