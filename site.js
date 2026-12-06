@@ -288,14 +288,86 @@
     $$('.p-auto').forEach(function (a) {
       var on = projH() && !calm && v && isProject(current) && v.contains(a) && (!cinema || cinema.hidden);
       if (on) {
-        if (!a.getAttribute('src')) a.setAttribute('src', a.dataset.src);
-        if (!a.dataset.sound) a.muted = true;
-        tryPlay(a);
+        a.dataset.want = '1';
+        loadVideo(a, function () {
+          if (!a.dataset.want) return;
+          if (!a.dataset.sound) a.muted = true;
+          tryPlay(a);
+        });
       } else {
+        a.dataset.want = '';
         a.pause();
         if (a.dataset.sound) soundOf(a.closest('.play'), false);
       }
     });
+    /* Los clips de un proyecto con varios videos (Stella): se frenan al salir; adentro, los maneja clipIO. */
+    $$('.clip video').forEach(function (c) {
+      if (!(projH() && v && isProject(current) && v.contains(c))) { c.dataset.want = ''; c.pause(); }
+    });
+  }
+
+  /* ---------- De dónde sale cada video (06/12/2026) ----------
+     Los films vienen de Mux (data-mux), como en la web de Henrik: la calidad se adapta a la conexión de cada uno.
+     Safari los lee solo; los demás navegadores usan hls.js, que se baja recién cuando hace falta.
+     Los loops y los clips cortos vienen de la propia web (data-src). */
+  var muxBase = root.getAttribute('data-mux-base') || 'https://stream.mux.com/';
+  var muxQuery = root.getAttribute('data-mux-query') || '';
+  var hlsWaiting = [];
+  function withHls(cb) {
+    if (window.Hls) { cb(window.Hls); return; }
+    hlsWaiting.push(cb);
+    if (hlsWaiting.length > 1) return;
+    var s = d.createElement('script');
+    s.src = 'assets/js/hls.light.min.js';
+    s.async = true;
+    function done() { var q = hlsWaiting; hlsWaiting = []; q.forEach(function (f) { f(window.Hls || null); }); }
+    s.onload = done; s.onerror = done;
+    d.head.appendChild(s);
+  }
+  function loadVideo(el, then) {
+    if (el.dataset.loaded) { if (then) then(); return; }
+    el.dataset.loaded = '1';
+    var id = el.dataset.mux;
+    if (!id) {
+      if (el.dataset.src && !el.getAttribute('src')) el.setAttribute('src', el.dataset.src);
+      if (then) then();
+      return;
+    }
+    var url = muxBase + id + '.m3u8' + (muxQuery ? '?' + muxQuery : '');
+    var nativeHls = !!el.canPlayType('application/vnd.apple.mpegurl');
+    /* Safari (y todo en el iPhone) lo lee solo y arranca en la mejor calidad. En los demás va hls.js aunque el navegador
+       sepa leerlo, porque el lector propio de Chrome arranca en la calidad más baja. */
+    var apple = /Apple/.test(navigator.vendor || '');
+    var mse = !!(window.MediaSource || window.ManagedMediaSource);
+    if (nativeHls && (apple || !mse)) { el.src = url; if (then) then(); return; }
+    withHls(function (Hls) {
+      if (Hls && Hls.isSupported()) {
+        /* Arranca pensando en una buena conexión (4 Mbps) para no empezar borroso; si no da, baja sola. */
+        var h = new Hls({ abrEwmaDefaultEstimate: 4000000, capLevelToPlayerSize: true });
+        el._hls = h;
+        h.on(Hls.Events.MANIFEST_PARSED, function () { if (then) then(); });
+        h.loadSource(url);
+        h.attachMedia(el);
+      } else {
+        if (nativeHls) el.src = url;
+        else if (el.dataset.src) el.setAttribute('src', el.dataset.src);
+        if (then) then();
+      }
+    });
+  }
+  /* Cada clip arranca cuando aparece en la tira y se frena cuando sale. */
+  if ('IntersectionObserver' in window) {
+    var clipIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var c = e.target, v = c.closest('.view-project');
+        var on = e.isIntersecting && projH() && v && views[current] === v;
+        if (on) {
+          c.dataset.want = '1';
+          loadVideo(c, function () { if (c.dataset.want) { c.muted = true; tryPlay(c); } });
+        } else { c.dataset.want = ''; c.pause(); }
+      });
+    }, { threshold: 0.25 });
+    $$('.clip video').forEach(function (c) { clipIO.observe(c); });
   }
 
   /* ---------- El proyecto de costado (04/12/2026): la tira se mueve con la ruedita, arrastrando o con las flechas ---------- */
@@ -402,16 +474,22 @@
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.textContent = on ? 'Sound on' : 'Sound off';
   }
-  function openCine(src, title) {
+  function openCine(src, title, mux) {
     if (!cinema || !film) return;
     lastFocus = d.activeElement;
     cinema.hidden = false;
     main.inert = true; top.inert = true;
     var t = $('#cine-title');
     if (t) t.textContent = title || '';
-    if (film.getAttribute('src') !== src) film.setAttribute('src', src);
+    if ((film.dataset.mux || '') !== (mux || '') || (!mux && film.getAttribute('src') !== src)) {
+      if (film._hls) { film._hls.destroy(); film._hls = null; }
+      film.removeAttribute('src');
+      film.dataset.loaded = '';
+      film.dataset.mux = mux || '';
+      film.dataset.src = src || '';
+    }
     film.muted = true; setSound(false);
-    tryPlay(film);
+    loadVideo(film, function () { tryPlay(film); });
     autoReel();
     var c = $('#close');
     if (c) c.focus();
@@ -429,7 +507,7 @@
   function soundOf(b, on) {
     var a = b ? $('.p-auto', b) : null;
     if (!a) return;
-    if (on && !a.getAttribute('src')) a.setAttribute('src', a.dataset.src);
+    if (on) loadVideo(a);
     if (on && !a.dataset.heard) { try { a.currentTime = 0; } catch (e) {} a.dataset.heard = '1'; }
     a.muted = !on;
     a.dataset.sound = on ? '1' : '';
@@ -438,10 +516,10 @@
     var l = $('.pl-sound', b);
     if (l) l.textContent = on ? 'Sound on' : 'Sound off';
   }
-  $$('.play').forEach(function (b) {
+  $$('button.play').forEach(function (b) {
     b.addEventListener('click', function () {
       if (projH()) { var a = $('.p-auto', b); soundOf(b, !!(a && a.muted)); return; }
-      openCine(b.dataset.video, b.dataset.title);
+      openCine(b.dataset.video, b.dataset.title, b.dataset.mux);
     });
   });
   var closeBtn = $('#close'), sndBtn = $('#snd');

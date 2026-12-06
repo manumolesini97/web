@@ -163,6 +163,11 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   margin: 0 auto 4px; padding: 0; border: 0; background: var(--line); color: var(--ink); cursor: pointer;
 }
 .play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Un film sin sonido (Stella Artois, 06/12/2026): no es un botón, no lleva "Sound off". */
+.play.is-silent { cursor: default; }
+/* Varios videos en un proyecto: cada clip va en la tira como una foto más, y se mueve solo. */
+.clip { position: relative; overflow: hidden; margin: 0; background: var(--line); }
+.clip video { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; pointer-events: none; }
 .play-label {
   position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center;
   min-height: 44px; padding: 0 18px 0 16px; border-radius: 999px; background: var(--paper);

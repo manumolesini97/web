@@ -31,6 +31,8 @@ const reelNav = (target, count, label) =>
 </div>`
     : '';
 const videoRatio = (f) => f.videoRatio || '4/3';
+// Un video puede venir de Mux (data-mux, los films) o de acá (data-src, los loops y los clips cortos).
+const vidAttrs = (v) => [v.mux ? `data-mux="${esc(v.mux)}"` : '', v.video ? `data-src="assets/video/${v.video}"` : ''].filter(Boolean).join(' ');
 // Mi nombre: serif angosta en mayúsculas, con la inicial de cada palabra en itálica (las M M, que también son mi monograma).
 const wordmark = (name) => name.split(' ').map((w) => `<i>${esc(w.charAt(0))}</i>${esc(w.slice(1))}`).join(' ');
 
@@ -126,15 +128,30 @@ const projects = films
     const after = hk >= 0 ? homeFilms[(hk + 1) % homeFilms.length] : films[(k + 1) % films.length];
     const ahead = after.frames[0];
     const poster = f.frames[0];
-    const hero = f.video
-      ? `<button type="button" class="play" data-video="assets/video/${f.video}" data-title="${esc(f.title)}" style="--r:${videoRatio(f).replace('/', ' / ')}" aria-label="Play ${esc([f.title, f.sub].filter(Boolean).join(', '))}">
+    const hasFilm = Boolean(f.video || f.mux);
+    const label = esc([f.title, f.sub].filter(Boolean).join(', '));
+    // Sin sonido (Stella Artois, 06/12/2026: los videos no tienen audio): el film no es un botón y no lleva "Sound off".
+    const hero = !hasFilm
+      ? ''
+      : f.silent
+        ? `<figure class="play is-silent" style="--r:${videoRatio(f).replace('/', ' / ')}" aria-label="${label}">
 ${poster ? img(poster, '', true) : ''}
-<video class="p-auto" muted loop playsinline preload="none" data-src="assets/video/${f.video}" aria-hidden="true"></video>
+<video class="p-auto" muted loop playsinline preload="none" ${vidAttrs(f)} aria-hidden="true"></video>
+</figure>`
+        : `<button type="button" class="play"${f.video ? ` data-video="assets/video/${f.video}"` : ''}${f.mux ? ` data-mux="${esc(f.mux)}"` : ''} data-title="${esc(f.title)}" style="--r:${videoRatio(f).replace('/', ' / ')}" aria-label="Play ${label}">
+${poster ? img(poster, '', true) : ''}
+<video class="p-auto" muted loop playsinline preload="none" ${vidAttrs(f)} aria-hidden="true"></video>
 <span class="play-label"><span class="ball" aria-hidden="true"></span><span class="pl-play">Play film</span><span class="pl-sound">Sound off</span></span>
-</button>`
-      : '';
+</button>`;
+    // Varios videos en un mismo proyecto (Stella Artois: 4 clips cortos, 06/12/2026): van en la tira, uno atrás del otro,
+    // y cada uno arranca solo, en mudo, cuando aparece.
+    const clips = (f.clips || [])
+      .map((c) => `<figure class="clip" style="--r:${(c.w / c.h).toFixed(4)}">
+<video muted loop playsinline disablepictureinpicture preload="none"${c.poster ? ` poster="assets/img/${c.poster}"` : ''} ${vidAttrs(c)} aria-label="${esc(c.alt || f.title)}"></video>
+</figure>`)
+      .join('\n');
     const tiles = f.frames
-      .slice(f.video ? 1 : 0)
+      .slice(hasFilm ? 1 : 0)
       .map((p) => `<figure style="--r:${(p.w / p.h).toFixed(4)}">${img(p, '', false)}</figure>`)
       .join('\n');
     const shots = f.photos
@@ -157,6 +174,7 @@ ${f.photos.map((p) => `<figure style="--r:${(p.w / p.h).toFixed(4)}">${img(p, ''
 </div>
 <div class="p-items">
 ${hero}
+${clips}
 <div class="mosaic">
 ${tiles}
 </div>
@@ -267,14 +285,19 @@ const ld = {
       about: { '@id': person },
     },
     ...films.map((f) => ({
-      '@type': f.video ? 'VideoObject' : 'CreativeWork',
+      '@type': f.video || f.mux ? 'VideoObject' : 'CreativeWork',
       '@id': `${site.url}/#${f.slug}`,
       url: `${site.url}/#${f.slug}`,
       name: [f.title, f.sub].filter(Boolean).join(': '),
       // "Filmed by" cuando filmé pero no dirigí al talento (Serena, 04/12/2026).
       description: `${f.description} ${f.creditVerb || 'Directed'} by ${site.name}.`,
       ...(f.frames[0] ? { image: `${site.url}/assets/img/${f.frames[0].src}` } : {}),
-      ...(f.video && f.frames[0] ? { contentUrl: `${site.url}/assets/video/${f.video}`, thumbnailUrl: `${site.url}/assets/img/${f.frames[0].src}` } : {}),
+      ...((f.video || f.mux) && f.frames[0]
+        ? {
+          contentUrl: f.mux ? `https://stream.mux.com/${f.mux}.m3u8` : `${site.url}/assets/video/${f.video}`,
+          thumbnailUrl: `${site.url}/assets/img/${f.frames[0].src}`,
+        }
+        : {}),
       // El año que se ve es el de publicación; si se filmó antes, va aparte (Sevilla: filmado en 12/2025, publicado en 2026).
       dateCreated: f.created || f.year || undefined,
       ...(f.created && f.year ? { datePublished: f.year } : {}),
@@ -298,9 +321,13 @@ const ld = {
 
 const og = films[1] && films[1].frames[0] ? films[1].frames[0].src : site.portrait.src;
 const title = preview ? 'Manu Molesini Web' : site.title;
+// Dónde están los films de Mux. rendition_order=desc: arranca en la mejor calidad (la calidad manda, Manu, 06/12/2026).
+const muxAttrs = films.some((f) => f.mux || (f.clips || []).some((c) => c.mux))
+  ? ` data-mux-base="${esc(site.muxBase || 'https://stream.mux.com/')}" data-mux-query="${esc(site.muxQuery ?? 'rendition_order=desc')}"`
+  : '';
 
 const html = `<!DOCTYPE html>
-<html lang="en" data-home="a" data-titles="2" data-dens="b" data-comp="1" data-proj="h">
+<html lang="en" data-home="a" data-titles="2" data-dens="b" data-comp="1" data-proj="h"${muxAttrs}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
