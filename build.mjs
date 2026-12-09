@@ -150,8 +150,9 @@ ${poster ? img(poster, '', true) : ''}
 <video muted loop playsinline disablepictureinpicture preload="none"${c.poster ? ` poster="assets/img/${c.poster}"` : ''} ${vidAttrs(c)} aria-label="${esc(c.alt || f.title)}"></video>
 </figure>`)
       .join('\n');
+    // Con clips (Stella), el primer frame es solo el póster para "Next" y la entrada: no se repite en la tira.
     const tiles = f.frames
-      .slice(hasFilm ? 1 : 0)
+      .slice(hasFilm || (f.clips || []).length ? 1 : 0)
       .map((p) => `<figure style="--r:${(p.w / p.h).toFixed(4)}">${img(p, '', false)}</figure>`)
       .join('\n');
     const shots = f.photos
