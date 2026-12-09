@@ -575,6 +575,84 @@
       "mux": "F8E52mgCpWag65xXXViozsRLNuk8bM8EYSixTH6o100E"
     },
     {
+      "slug": "aleena",
+      "title": "Aleena",
+      "sub": "Portofino",
+      "place": "",
+      "year": "2026",
+      "genre": "Fashion film",
+      "type": "Fashion Film",
+      "home": false,
+      "description": "A fashion film for Aleena's summer collection, shot in Portofino.",
+      "about": [
+        "Aleena",
+        "Portofino"
+      ],
+      "videoRatio": "16/9",
+      "frames": [
+        {
+          "src": "aleena-01.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "A woman at a shuttered window in Portofino."
+        },
+        {
+          "src": "aleena-02.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Two women choosing dresses in a dressing room."
+        },
+        {
+          "src": "aleena-03.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women laughing with gelato in Portofino."
+        },
+        {
+          "src": "aleena-04.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Two women in a red vintage convertible by the sea."
+        },
+        {
+          "src": "aleena-05.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women looking up at the sky in Portofino."
+        },
+        {
+          "src": "aleena-06.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women walking across the piazzetta of Portofino."
+        },
+        {
+          "src": "aleena-07.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Lunch by the harbour in Portofino."
+        },
+        {
+          "src": "aleena-08.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women walking down a narrow street in Portofino."
+        },
+        {
+          "src": "aleena-09.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women on a wooden boat in the harbour of Portofino."
+        }
+      ],
+      "instagram": "",
+      "loops": {
+        "0": "aleena-loop.mp4"
+      },
+      "mux": "ymFdSTudevLTLDVpL5x9i4vpuVk7zMRSHAo4NFKzpko",
+      "silent": true
+    },
+    {
       "slug": "lacoste",
       "title": "Lacoste",
       "sub": "Grigor Dimitrov & Arthur Fils",
@@ -1190,6 +1268,7 @@
     "zeynep-in-rome",
     "adidas-event",
     "falconeri",
+    "aleena",
     "lacoste",
     "tsitsipas",
     "us-open",
