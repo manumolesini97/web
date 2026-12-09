@@ -133,7 +133,8 @@ const projects = films
     const before = hk >= 0 ? homeFilms[(hk - 1 + homeFilms.length) % homeFilms.length] : films[(k - 1 + films.length) % films.length];
     const after = hk >= 0 ? homeFilms[(hk + 1) % homeFilms.length] : films[(k + 1) % films.length];
     const ahead = after.frames[0];
-    const poster = f.frames[0];
+    // poster (opcional): el primer frame real del film, para que no salte al arrancar. Si está, todos los frames son stills.
+    const poster = f.poster || f.frames[0];
     const hasFilm = Boolean(f.video || f.mux);
     const label = esc([f.title, f.sub].filter(Boolean).join(', '));
     // Sin sonido (Stella Artois, 06/12/2026: los videos no tienen audio): el film no es un botón y no lleva "Sound off".
@@ -158,7 +159,7 @@ ${poster ? img(poster, '', true) : ''}
       .join('\n');
     // Con clips (Stella), el primer frame es solo el póster para "Next" y la entrada: no se repite en la tira.
     const tiles = f.frames
-      .slice(hasFilm || (f.clips || []).length ? 1 : 0)
+      .slice(!f.poster && (hasFilm || (f.clips || []).length) ? 1 : 0)
       .map((p) => `<figure style="--r:${(p.w / p.h).toFixed(4)}">${img(p, '', false)}</figure>`)
       .join('\n');
     const shots = f.photos

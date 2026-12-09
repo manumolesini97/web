@@ -105,64 +105,22 @@
       "videoRatio": "4/3",
       "frames": [
         {
-          "src": "serena-williams-01.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
+          "src": "serena-williams-still-01.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Serena Williams in profile, backlit, at Queen's Club."
         },
         {
-          "src": "serena-williams-02.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
+          "src": "serena-williams-still-02.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Serena Williams and Victoria Mboko touch hands between points."
         },
         {
-          "src": "serena-williams-03.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "serena-williams-04.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "serena-williams-05.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "serena-williams-06.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "serena-williams-07.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "serena-williams-08.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "serena-williams-09.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "serena-williams-10.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
+          "src": "serena-williams-still-03.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Serena Williams clenches her fist on the grass."
         }
       ],
       "instagram": "",
@@ -179,7 +137,13 @@
         }
       ],
       "creditVerb": "Filmed",
-      "mux": "Es00O3HqmO00muGOwTew8auZaHfC6N7VqKagF2TvOeB02U"
+      "mux": "Es00O3HqmO00muGOwTew8auZaHfC6N7VqKagF2TvOeB02U",
+      "poster": {
+        "src": "serena-williams-still-01.jpg",
+        "w": 2000,
+        "h": 1500,
+        "alt": "Serena Williams in profile, backlit, at Queen's Club."
+      }
     },
     {
       "slug": "stella-artois",
@@ -334,58 +298,28 @@
       "videoRatio": "4/3",
       "frames": [
         {
-          "src": "zeynep-in-rome-01.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "src": "zeynep-in-rome-still-01.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Zeynep Sönmez with a city map in a Roman piazza."
         },
         {
-          "src": "zeynep-in-rome-02.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "src": "zeynep-in-rome-still-02.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "The Trevi Fountain, Rome."
         },
         {
-          "src": "zeynep-in-rome-03.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "src": "zeynep-in-rome-still-03.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Zeynep Sönmez taking a photo by a fountain in Rome."
         },
         {
-          "src": "zeynep-in-rome-04.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "zeynep-in-rome-05.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "zeynep-in-rome-06.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "zeynep-in-rome-07.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "zeynep-in-rome-08.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "zeynep-in-rome-09.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
+          "src": "zeynep-in-rome-still-04.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Zeynep Sönmez having a coffee at a café terrace in Rome."
         }
       ],
       "instagram": "",
@@ -413,7 +347,13 @@
           "h": 1350,
           "alt": "Zeynep Sönmez before the serve on the clay at the Foro Italico, Rome."
         }
-      ]
+      ],
+      "poster": {
+        "src": "zeynep-in-rome-poster.jpg",
+        "w": 2000,
+        "h": 1500,
+        "alt": "Zeynep Sönmez about to serve on a clay court in Rome."
+      }
     },
     {
       "slug": "falconeri",
@@ -430,58 +370,28 @@
       "videoRatio": "4/3",
       "frames": [
         {
-          "src": "falconeri-01.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "src": "falconeri-still-01.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Olivia Elliot in a silk scarf and a brown knit, in front of a dark façade."
         },
         {
-          "src": "falconeri-02.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "src": "falconeri-still-02.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Olivia Elliot crossing the street in a white silk dress."
         },
         {
-          "src": "falconeri-03.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "src": "falconeri-still-03.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Olivia Elliot walking past the Falconeri store window."
         },
         {
-          "src": "falconeri-04.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "falconeri-05.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "falconeri-06.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "falconeri-07.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "falconeri-08.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "falconeri-09.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
+          "src": "falconeri-still-04.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Olivia Elliot smiling on a cobbled street, in a brown knit and a silk scarf."
         }
       ],
       "instagram": "",
@@ -493,7 +403,13 @@
         "Falconeri",
         "× Olivia Elliot"
       ],
-      "mux": "F8E52mgCpWag65xXXViozsRLNuk8bM8EYSixTH6o100E"
+      "mux": "F8E52mgCpWag65xXXViozsRLNuk8bM8EYSixTH6o100E",
+      "poster": {
+        "src": "falconeri-poster.jpg",
+        "w": 2000,
+        "h": 1500,
+        "alt": "A city skyline."
+      }
     },
     {
       "slug": "aleena",
@@ -794,52 +710,34 @@
       "videoRatio": "4/3",
       "frames": [
         {
-          "src": "us-open-01.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "src": "us-open-still-01.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "The US Open scoreboard against a summer sky."
         },
         {
-          "src": "us-open-02.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "src": "us-open-still-02.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "A player stretching for a forehand, seen from above."
         },
         {
-          "src": "us-open-03.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "src": "us-open-still-03.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "A player in red at the top of her serve."
         },
         {
-          "src": "us-open-04.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "src": "us-open-still-04.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "A point seen from behind the umpire's chair, with the crowd above."
         },
         {
-          "src": "us-open-05.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "us-open-06.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "us-open-07.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "us-open-08.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "src": "us-open-still-05.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "A player in red clenching her fist between points."
         }
       ],
       "instagram": "",
@@ -887,7 +785,13 @@
         }
       ],
       "mux": "Qb1EJRCiwxi3PxCJy1u02ftCHRPOSahCTFY7cnhf00VT8",
-      "silent": true
+      "silent": true,
+      "poster": {
+        "src": "us-open-poster.jpg",
+        "w": 2000,
+        "h": 1500,
+        "alt": "A stadium scoreboard against a summer sky."
+      }
     },
     {
       "slug": "radisson-collection",
