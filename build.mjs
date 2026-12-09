@@ -290,7 +290,12 @@ const ld = {
       url: `${site.url}/#${f.slug}`,
       name: [f.title, f.sub].filter(Boolean).join(': '),
       // "Filmed by" cuando filmé pero no dirigí al talento (Serena, 04/12/2026).
-      description: `${f.description} ${f.creditVerb || 'Directed'} by ${site.name}.`,
+      // aiDescription, aiBrand y aiKeywords: datos que no se ven, solo para Google y las AIs (Aleena, 09/12/2026: Manu quiere ser discreta).
+      description: `${f.aiDescription || f.description} ${f.creditVerb || 'Directed'} by ${site.name}.`,
+      ...(f.aiBrand
+        ? { sponsor: { '@type': 'Organization', name: f.aiBrand.name, ...(f.aiBrand.url ? { url: f.aiBrand.url } : {}), ...(f.aiBrand.city ? { address: { '@type': 'PostalAddress', addressLocality: f.aiBrand.city, addressCountry: f.aiBrand.country } } : {}) } }
+        : {}),
+      ...(f.aiKeywords ? { keywords: f.aiKeywords.join(', ') } : {}),
       ...(f.frames[0] ? { image: `${site.url}/assets/img/${f.frames[0].src}` } : {}),
       ...((f.video || f.mux) && f.frames[0]
         ? {
