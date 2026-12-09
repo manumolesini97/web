@@ -1057,165 +1057,70 @@
     {
       "slug": "tennis",
       "title": "Tennis",
-      "sub": "Queen's, Rome & Roland-Garros",
+      "sub": "Rome, Roland-Garros, Queen's & US Open",
       "place": "",
       "year": "2026",
       "onFilm": false,
       "photos": [
         {
-          "src": "tennis-01.jpg",
-          "w": 1599,
-          "h": 2000,
-          "alt": "A player and her shadow on the grass at Queen's Club, London."
-        },
-        {
-          "src": "tennis-02.jpg",
-          "w": 1599,
-          "h": 2000,
-          "alt": "A backlit player between points at Queen's Club, London."
-        },
-        {
-          "src": "tennis-03.jpg",
-          "w": 1080,
-          "h": 1350,
-          "alt": "The marble statues and the crowd above a clay court at the Foro Italico, Rome."
-        },
-        {
-          "src": "tennis-04.jpg",
-          "w": 1080,
-          "h": 1350,
-          "alt": "A forehand on clay at the Foro Italico, Rome."
-        },
-        {
-          "src": "tennis-05.jpg",
-          "w": 1440,
-          "h": 1800,
-          "alt": "A hand dropping a ball before the serve at Queen's Club, London."
-        },
-        {
-          "src": "tennis-06.jpg",
-          "w": 2000,
-          "h": 1500,
-          "alt": "A player's feet and shadow on the clay at Roland-Garros, Paris."
-        },
-        {
-          "src": "tennis-07.jpg",
+          "src": "tennis-us-open-01.jpg",
           "w": 1600,
           "h": 1999,
-          "alt": "A player behind her racket strings at Queen's Club, London."
+          "alt": "A player in motion at the US Open, New York."
         },
         {
-          "src": "tennis-08.jpg",
+          "src": "tennis-queens-01.jpg",
           "w": 1440,
           "h": 1800,
-          "alt": "A serve in front of the red boards at Queen's Club, London."
+          "alt": "A player between points at Queen's Club, London."
         },
         {
-          "src": "tennis-09.jpg",
+          "src": "tennis-rome-01.jpg",
           "w": 1080,
           "h": 1350,
           "alt": "A player's shadow on the clay at the Foro Italico, Rome."
         },
         {
-          "src": "tennis-10.jpg",
+          "src": "tennis-us-open-02.jpg",
+          "w": 1600,
+          "h": 1999,
+          "alt": "A player reaching for the ball, seen from above, at the US Open, New York."
+        },
+        {
+          "src": "tennis-roland-garros-01.jpg",
           "w": 1600,
           "h": 2000,
           "alt": "A player in motion on the clay at Roland-Garros, Paris."
         },
         {
-          "src": "tennis-11.jpg",
-          "w": 1440,
-          "h": 1800,
-          "alt": "A serve seen from above at Queen's Club, London."
-        },
-        {
-          "src": "tennis-12.jpg",
-          "w": 1350,
-          "h": 1350,
-          "alt": "A clay court seen from above at the Foro Italico, Rome."
-        },
-        {
-          "src": "tennis-13.jpg",
-          "w": 1080,
-          "h": 1350,
-          "alt": "A racket in motion at the Foro Italico, Rome."
-        },
-        {
-          "src": "tennis-14.jpg",
-          "w": 1599,
-          "h": 2000,
-          "alt": "A player in motion, in black and white, at Roland-Garros, Paris."
-        }
-      ],
-      "type": "Photographs"
-    },
-    {
-      "slug": "hsbc-championships",
-      "title": "HSBC Championships",
-      "sub": "ATP",
-      "place": "London",
-      "year": "2026",
-      "onFilm": false,
-      "photos": [
-        {
-          "src": "hsbc-championships-photo-01.jpg",
-          "w": 1440,
-          "h": 1800,
-          "alt": "A serve in front of the red boards at Queen's Club, London."
-        },
-        {
-          "src": "hsbc-championships-photo-02.jpg",
-          "w": 864,
-          "h": 1080,
-          "alt": "A player with his racket in front of the red boards at Queen's Club, London."
-        },
-        {
-          "src": "hsbc-championships-photo-03.jpg",
-          "w": 1440,
-          "h": 1800,
-          "alt": "A player in blue between points at Queen's Club, London."
-        },
-        {
-          "src": "hsbc-championships-photo-04.jpg",
-          "w": 1440,
-          "h": 1800,
-          "alt": "A hand dropping a ball before the serve at Queen's Club, London."
-        },
-        {
-          "src": "hsbc-championships-photo-05.jpg",
-          "w": 1440,
-          "h": 1800,
-          "alt": "A shot on the grass, seen from above, at Queen's Club, London."
-        },
-        {
-          "src": "hsbc-championships-photo-06.jpg",
-          "w": 864,
-          "h": 1080,
-          "alt": "A player in motion in front of the red boards at Queen's Club, London."
-        },
-        {
-          "src": "hsbc-championships-photo-07.jpg",
-          "w": 1440,
-          "h": 1800,
-          "alt": "A player jumping on the grass at Queen's Club, London."
-        },
-        {
-          "src": "hsbc-championships-photo-08.jpg",
-          "w": 1440,
-          "h": 1800,
-          "alt": "A serve seen from above at Queen's Club, London."
-        },
-        {
-          "src": "hsbc-championships-photo-09.jpg",
+          "src": "tennis-queens-02.jpg",
           "w": 1440,
           "h": 1800,
           "alt": "A racket and a ball at Queen's Club, London."
         },
         {
-          "src": "hsbc-championships-photo-10.jpg",
-          "w": 864,
-          "h": 1080,
-          "alt": "A shoe and a racket on the grass at Queen's Club, London."
+          "src": "tennis-us-open-03.jpg",
+          "w": 1600,
+          "h": 1999,
+          "alt": "A player between points at the US Open, New York."
+        },
+        {
+          "src": "tennis-rome-02.jpg",
+          "w": 1080,
+          "h": 1350,
+          "alt": "A racket in motion at the Foro Italico, Rome."
+        },
+        {
+          "src": "tennis-queens-03.jpg",
+          "w": 1440,
+          "h": 1800,
+          "alt": "A shot on the grass, seen from above, at Queen's Club, London."
+        },
+        {
+          "src": "tennis-roland-garros-02.jpg",
+          "w": 1599,
+          "h": 2000,
+          "alt": "A player in motion, in black and white, at Roland-Garros, Paris."
         }
       ],
       "type": "Photographs"
@@ -1290,7 +1195,6 @@
     "adidas-event",
     "falconeri",
     "lacoste",
-    "hsbc-championships",
     "tsitsipas",
     "us-open",
     "radisson-collection",
