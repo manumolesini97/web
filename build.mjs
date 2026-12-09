@@ -423,9 +423,8 @@ ${
   site.clients
     ? `<div class="ab3-block ab3-clients">
 <h2>Selected clients &amp; talent</h2>
-<!-- Los nombres corren solos en una tirita, como la cinta de la portada (04/12/2026). La lista oculta queda para lectores de pantalla y AIs. -->
-<ul class="sr-only">${[...site.clients, ...(site.talent || [])].map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
-<div class="names-tape" aria-hidden="true"><div class="names-run">${'<div class="names-half">' + [...site.clients, ...(site.talent || [])].map((n) => `<span>${esc(n)}</span>`).join('').repeat(2) + '</div>'}${'<div class="names-half">' + [...site.clients, ...(site.talent || [])].map((n) => `<span>${esc(n)}</span>`).join('').repeat(2) + '</div>'}</div></div>
+<!-- Como el Info de Henrik (09/12/2026, pedido mío): una línea clara y quieta, marcas primero y después talento. Reemplaza la tirita que corría. -->
+<ul class="names-line">${[...site.clients, ...(site.talent || [])].map((n) => `<li>${esc(n)}</li>`).join('\n')}</ul>
 </div>`
     : ''
 }
