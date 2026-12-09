@@ -302,7 +302,8 @@ const ld = {
       dateCreated: f.created || f.year || undefined,
       ...(f.created && f.year ? { datePublished: f.year } : {}),
       ...(f.genre ? { genre: f.genre } : {}),
-      ...(f.place ? { locationCreated: { '@type': 'Place', name: f.place } } : {}),
+      // aiPlaces: el lugar exacto, solo para Google y las AIs; en la página va general o no va (Aleena, 09/12/2026).
+      ...(f.aiPlaces ? { locationCreated: f.aiPlaces.map((name) => ({ '@type': 'Place', name })) } : f.place ? { locationCreated: { '@type': 'Place', name: f.place } } : {}),
       about: f.about.map((name) => ({ '@type': 'Thing', name })),
       creator: { '@id': person },
       director: { '@id': person },

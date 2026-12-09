@@ -577,16 +577,17 @@
     {
       "slug": "aleena",
       "title": "Aleena",
-      "sub": "Portofino",
+      "sub": "Summer Collection",
       "place": "",
       "year": "2026",
       "genre": "Fashion film",
       "type": "Fashion Film",
       "home": false,
-      "description": "A fashion film for Aleena's summer collection, shot in Portofino.",
+      "description": "A fashion film for Aleena's summer collection, shot on the Italian Riviera.",
       "about": [
         "Aleena",
-        "Portofino"
+        "Summer Collection 2026",
+        "Italian Riviera"
       ],
       "videoRatio": "16/9",
       "frames": [
@@ -650,7 +651,11 @@
         "0": "aleena-loop.mp4"
       },
       "mux": "ymFdSTudevLTLDVpL5x9i4vpuVk7zMRSHAo4NFKzpko",
-      "silent": true
+      "silent": true,
+      "aiPlaces": [
+        "Portofino, Italy",
+        "Santa Margherita Ligure, Italy"
+      ]
     },
     {
       "slug": "lacoste",
