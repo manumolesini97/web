@@ -169,7 +169,6 @@
           "alt": "Demo frame, not a real photograph."
         }
       ],
-      "video": "serena-williams.mp4",
       "instagram": "",
       "loops": {
         "0": "serena-williams-loop-1.mp4",
@@ -215,7 +214,8 @@
           "alt": "Demo frame, not a real photograph."
         }
       ],
-      "creditVerb": "Filmed"
+      "creditVerb": "Filmed",
+      "mux": "Es00O3HqmO00muGOwTew8auZaHfC6N7VqKagF2TvOeB02U"
     },
     {
       "slug": "stella-artois",
@@ -424,7 +424,6 @@
           "alt": "Demo frame, not a real photograph."
         }
       ],
-      "video": "cobolli.mp4",
       "instagram": "",
       "loops": {
         "0": "cobolli-loop-1.mp4",
@@ -435,7 +434,8 @@
         "Flavio Cobolli",
         "× Brunello Cucinelli"
       ],
-      "type": "Fashion Film"
+      "type": "Fashion Film",
+      "mux": "IQ9jVJBEo01WcDDo32lndVwnmB2K5aR01BrET4802lai1E"
     },
     {
       "slug": "zeynep-in-rome",
@@ -450,7 +450,7 @@
         "Zeynep Sönmez",
         "Rome"
       ],
-      "videoRatio": "16/9",
+      "videoRatio": "4/3",
       "frames": [
         {
           "src": "zeynep-in-rome-01.jpg",
@@ -507,14 +507,14 @@
           "alt": "Demo frame, not a real photograph."
         }
       ],
-      "video": "zeynep-in-rome.mp4",
       "instagram": "",
       "loops": {
         "0": "zeynep-in-rome-loop-1.mp4",
         "2": "zeynep-in-rome-loop-3.mp4",
         "4": "zeynep-in-rome-loop-5.mp4"
       },
-      "type": "Lifestyle Film"
+      "type": "Lifestyle Film",
+      "mux": "q5LuvxY4pF9AwdSEYuJv1oN69Totzu2qKLTS6L5t3gk"
     },
     {
       "slug": "falconeri",
@@ -528,7 +528,7 @@
         "Falconeri",
         "Olivia Elliot"
       ],
-      "videoRatio": "16/9",
+      "videoRatio": "4/3",
       "frames": [
         {
           "src": "falconeri-01.jpg",
@@ -585,7 +585,6 @@
           "alt": "Demo frame, not a real photograph."
         }
       ],
-      "video": "falconeri.mp4",
       "instagram": "",
       "loops": {
         "0": "falconeri-loop-1.mp4",
@@ -596,7 +595,8 @@
       "titleLines": [
         "Falconeri",
         "× Olivia Elliot"
-      ]
+      ],
+      "mux": "F8E52mgCpWag65xXXViozsRLNuk8bM8EYSixTH6o100E"
     },
     {
       "slug": "lacoste",
@@ -786,7 +786,7 @@
       "about": [
         "US Open"
       ],
-      "videoRatio": "16/9",
+      "videoRatio": "4/3",
       "frames": [
         {
           "src": "us-open-01.jpg",
@@ -837,7 +837,6 @@
           "alt": "Demo frame, not a real photograph."
         }
       ],
-      "video": "us-open.mp4",
       "instagram": "",
       "loops": {
         "0": "us-open-loop-1.mp4",
@@ -883,7 +882,9 @@
           "h": 720,
           "alt": "Demo frame, not a real photograph."
         }
-      ]
+      ],
+      "mux": "Qb1EJRCiwxi3PxCJy1u02ftCHRPOSahCTFY7cnhf00VT8",
+      "silent": true
     },
     {
       "slug": "radisson-collection",
