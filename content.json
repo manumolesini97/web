@@ -171,9 +171,7 @@
       ],
       "instagram": "",
       "loops": {
-        "0": "serena-williams-loop-1.mp4",
-        "2": "serena-williams-loop-3.mp4",
-        "4": "serena-williams-loop-5.mp4"
+        "0": "serena-williams-loop.mp4"
       },
       "type": "Talent Film + Photographs",
       "photos": [
@@ -290,9 +288,7 @@
       "video": "stella-artois.mp4",
       "instagram": "",
       "loops": {
-        "0": "stella-artois-loop-1.mp4",
-        "2": "stella-artois-loop-3.mp4",
-        "4": "stella-artois-loop-5.mp4"
+        "0": "stella-artois-loop.mp4"
       },
       "photos": [
         {
@@ -426,9 +422,7 @@
       ],
       "instagram": "",
       "loops": {
-        "0": "cobolli-loop-1.mp4",
-        "2": "cobolli-loop-3.mp4",
-        "4": "cobolli-loop-5.mp4"
+        "0": "cobolli-loop.mp4"
       },
       "titleLines": [
         "Flavio Cobolli",
@@ -509,9 +503,7 @@
       ],
       "instagram": "",
       "loops": {
-        "0": "zeynep-in-rome-loop-1.mp4",
-        "2": "zeynep-in-rome-loop-3.mp4",
-        "4": "zeynep-in-rome-loop-5.mp4"
+        "0": "zeynep-in-rome-loop.mp4"
       },
       "type": "Lifestyle Film",
       "mux": "q5LuvxY4pF9AwdSEYuJv1oN69Totzu2qKLTS6L5t3gk"
@@ -587,9 +579,7 @@
       ],
       "instagram": "",
       "loops": {
-        "0": "falconeri-loop-1.mp4",
-        "2": "falconeri-loop-3.mp4",
-        "4": "falconeri-loop-5.mp4"
+        "0": "falconeri-loop.mp4"
       },
       "type": "Fashion Film",
       "titleLines": [
@@ -731,9 +721,7 @@
       "video": "tsitsipas.mp4",
       "instagram": "",
       "loops": {
-        "0": "tsitsipas-loop-1.mp4",
-        "2": "tsitsipas-loop-3.mp4",
-        "4": "tsitsipas-loop-5.mp4"
+        "0": "tsitsipas-loop.mp4"
       },
       "type": "Lifestyle Film + Photographs",
       "photos": [
@@ -839,9 +827,7 @@
       ],
       "instagram": "",
       "loops": {
-        "0": "us-open-loop-1.mp4",
-        "2": "us-open-loop-3.mp4",
-        "4": "us-open-loop-5.mp4"
+        "0": "us-open-loop.mp4"
       },
       "type": "Personal Film + Photographs",
       "personal": true,
