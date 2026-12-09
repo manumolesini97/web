@@ -1057,16 +1057,16 @@
     {
       "slug": "tennis",
       "title": "Tennis",
-      "sub": "Rome, Roland-Garros, Queen's & US Open",
+      "sub": "Rome, Roland-Garros & Queen's",
       "place": "",
       "year": "2026",
       "onFilm": false,
       "photos": [
         {
-          "src": "tennis-us-open-01.jpg",
+          "src": "tennis-hard-court-01.jpg",
           "w": 1600,
           "h": 1999,
-          "alt": "A player in motion at the US Open, New York."
+          "alt": "A player in motion on a hard court."
         },
         {
           "src": "tennis-queens-01.jpg",
@@ -1081,10 +1081,10 @@
           "alt": "A player's shadow on the clay at the Foro Italico, Rome."
         },
         {
-          "src": "tennis-us-open-02.jpg",
+          "src": "tennis-hard-court-02.jpg",
           "w": 1600,
           "h": 1999,
-          "alt": "A player reaching for the ball, seen from above, at the US Open, New York."
+          "alt": "A player reaching for the ball, seen from above, on a hard court."
         },
         {
           "src": "tennis-roland-garros-01.jpg",
@@ -1099,10 +1099,10 @@
           "alt": "A racket and a ball at Queen's Club, London."
         },
         {
-          "src": "tennis-us-open-03.jpg",
+          "src": "tennis-hard-court-03.jpg",
           "w": 1600,
           "h": 1999,
-          "alt": "A player between points at the US Open, New York."
+          "alt": "A player between points, racket raised."
         },
         {
           "src": "tennis-rome-02.jpg",
