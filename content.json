@@ -1153,6 +1153,12 @@
           "alt": "Stefanos Tsitsipas in conversation in a lounge, shot on 35mm film."
         },
         {
+          "src": "35mm-08.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Daria Kasatkina beside a DJ booth on a tennis court, shot on 35mm film."
+        },
+        {
           "src": "35mm-07.jpg",
           "w": 1600,
           "h": 2000,
@@ -1230,65 +1236,6 @@
         }
       ],
       "type": "Photographs"
-    },
-    {
-      "slug": "adidas-event",
-      "title": "Adidas event",
-      "sub": "Alexander Zverev, Stefanos Tsitsipas & Daria Kasatkina",
-      "place": "",
-      "year": "2025",
-      "onFilm": true,
-      "photos": [
-        {
-          "src": "stills-adidas-event-01.jpg",
-          "w": 840,
-          "h": 1260,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "stills-adidas-event-02.jpg",
-          "w": 840,
-          "h": 1260,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "stills-adidas-event-03.jpg",
-          "w": 840,
-          "h": 1260,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "stills-adidas-event-04.jpg",
-          "w": 1260,
-          "h": 840,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "stills-adidas-event-05.jpg",
-          "w": 840,
-          "h": 1260,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "stills-adidas-event-06.jpg",
-          "w": 840,
-          "h": 1260,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "stills-adidas-event-07.jpg",
-          "w": 1260,
-          "h": 840,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "stills-adidas-event-08.jpg",
-          "w": 840,
-          "h": 1260,
-          "alt": "Demo frame, not a real photograph."
-        }
-      ],
-      "type": "Photographs · Shot on film"
     }
   ],
   "workOrder": [
@@ -1298,7 +1245,6 @@
     "tennis",
     "cobolli",
     "zeynep-in-rome",
-    "adidas-event",
     "falconeri",
     "aleena",
     "lacoste",
