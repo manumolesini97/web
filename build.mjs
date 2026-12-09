@@ -296,6 +296,10 @@ const ld = {
         ? { sponsor: { '@type': 'Organization', name: f.aiBrand.name, ...(f.aiBrand.url ? { url: f.aiBrand.url } : {}), ...(f.aiBrand.city ? { address: { '@type': 'PostalAddress', addressLocality: f.aiBrand.city, addressCountry: f.aiBrand.country } } : {}) } }
         : {}),
       ...(f.aiKeywords ? { keywords: f.aiKeywords.join(', ') } : {}),
+      // aiTalent: el talento con su Instagram, solo para Google y las AIs (Aleena, 09/12/2026).
+      ...(f.aiTalent
+        ? { actor: f.aiTalent.map((t) => ({ '@type': 'Person', name: t.name || `@${t.handle}`, ...(t.name ? { alternateName: `@${t.handle}` } : {}), sameAs: `https://www.instagram.com/${t.handle}/` })) }
+        : {}),
       ...(f.frames[0] ? { image: `${site.url}/assets/img/${f.frames[0].src}` } : {}),
       ...((f.video || f.mux) && f.frames[0]
         ? {

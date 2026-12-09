@@ -656,7 +656,7 @@
         "Portofino, Italy",
         "Santa Margherita Ligure, Italy"
       ],
-      "aiDescription": "A fashion film for Aleena, a fashion label from Riyadh, Saudi Arabia, shot on the Italian Riviera for its summer collection.",
+      "aiDescription": "A fashion film for Aleena, a fashion label from Riyadh, Saudi Arabia, shot on the Italian Riviera for its summer collection, starring Saudi creators @officialttot, @daimgaw and @alanoudalfallaj.",
       "aiBrand": {
         "name": "Aleena",
         "url": "https://shopaleena.com",
@@ -667,7 +667,19 @@
         "fashion film",
         "summer collection",
         "Saudi fashion",
+        "Saudi creators",
         "Italian Riviera"
+      ],
+      "aiTalent": [
+        {
+          "handle": "officialttot"
+        },
+        {
+          "handle": "daimgaw"
+        },
+        {
+          "handle": "alanoudalfallaj"
+        }
       ]
     },
     {
