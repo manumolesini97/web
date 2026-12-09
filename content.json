@@ -105,10 +105,10 @@
       "videoRatio": "4/3",
       "frames": [
         {
-          "src": "serena-williams-still-01.jpg",
+          "src": "serena-williams-front.jpg",
           "w": 2000,
           "h": 1500,
-          "alt": "Serena Williams in profile, backlit, at Queen's Club."
+          "alt": "Serena Williams, backlit, looking into the camera at Queen's Club."
         },
         {
           "src": "serena-williams-still-02.jpg",
@@ -139,7 +139,7 @@
       "creditVerb": "Filmed",
       "mux": "Es00O3HqmO00muGOwTew8auZaHfC6N7VqKagF2TvOeB02U",
       "poster": {
-        "src": "serena-williams-still-01.jpg",
+        "src": "serena-williams-poster.jpg",
         "w": 2000,
         "h": 1500,
         "alt": "Serena Williams in profile, backlit, at Queen's Club."
