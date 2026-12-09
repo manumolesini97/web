@@ -1,12 +1,18 @@
 // Genera index.html a partir de content.json.
 // Uso:  node build.mjs            → versión para publicar
 //       node build.mjs --preview  → versión de revisión (título corto)
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const preview = process.argv.includes('--preview');
 const here = (p) => new URL(p, import.meta.url);
 const source = process.env.CONTENT || './content.json';
-const { site, films, stills, workOrder } = JSON.parse(readFileSync(here(source), 'utf8'));
+const { site, films: allFilms, stills, workOrder } = JSON.parse(readFileSync(here(source), 'utf8'));
+// Vista previa (10/12/2026): adentro del artifact de revisión no se puede leer Mux, y el film no arranca.
+// Si existe una copia liviana (assets/video/<slug>-preview.mp4, que no va al repositorio), la vista previa usa esa.
+// La web real lee siempre de Mux.
+const films = preview
+  ? allFilms.map((f) => (f.mux && existsSync(here(`./assets/video/${f.slug}-preview.mp4`)) ? { ...f, mux: undefined, video: `${f.slug}-preview.mp4` } : f))
+  : allFilms;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pad = (n) => String(n).padStart(2, '0');

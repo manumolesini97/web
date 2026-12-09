@@ -197,10 +197,10 @@
       "videoRatio": "4/3",
       "frames": [
         {
-          "src": "stella-artois-clip-1.jpg",
+          "src": "stella-artois-handycam.jpg",
           "w": 1200,
           "h": 900,
-          "alt": "Marina Ruy Barbosa with a Stella Artois in a lounge bar."
+          "alt": "Marina Ruy Barbosa filming with a handycam in the stadium."
         }
       ],
       "instagram": "",
@@ -208,12 +208,6 @@
         "0": "stella-artois-loop.mp4"
       },
       "photos": [
-        {
-          "src": "35mm-01.jpg",
-          "w": 1495,
-          "h": 1870,
-          "alt": "Marina Ruy Barbosa in a white headband and pearl earrings, shot on 35mm film."
-        },
         {
           "src": "35mm-02.jpg",
           "w": 1600,
@@ -244,6 +238,13 @@
       "type": "Commercial + Photographs",
       "clips": [
         {
+          "video": "stella-artois-clip-4.mp4",
+          "w": 1440,
+          "h": 1080,
+          "poster": "stella-artois-handycam.jpg",
+          "alt": "Marina Ruy Barbosa filming with a handycam in the stadium, and a Stella Artois toast."
+        },
+        {
           "video": "stella-artois-clip-1.mp4",
           "w": 1440,
           "h": 1080,
@@ -263,13 +264,6 @@
           "h": 1080,
           "poster": "stella-artois-clip-3.jpg",
           "alt": "Marina Ruy Barbosa and Chico Lachowski in empty stadium seats."
-        },
-        {
-          "video": "stella-artois-clip-4.mp4",
-          "w": 1440,
-          "h": 1080,
-          "poster": "stella-artois-clip-4.jpg",
-          "alt": "Marina Ruy Barbosa filming in the stadium and a Stella Artois toast."
         }
       ]
     },
@@ -289,52 +283,28 @@
       "videoRatio": "9/16",
       "frames": [
         {
-          "src": "cobolli-01.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
+          "src": "cobolli-poster.jpg",
+          "w": 1125,
+          "h": 2000,
+          "alt": "Flavio Cobolli walking in a brown double-breasted suit beside marble columns."
         },
         {
-          "src": "cobolli-02.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
+          "src": "cobolli-still-01.jpg",
+          "w": 1125,
+          "h": 2000,
+          "alt": "Flavio Cobolli in a brown double-breasted suit, hand in his pocket."
         },
         {
-          "src": "cobolli-03.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
+          "src": "cobolli-still-02.jpg",
+          "w": 1125,
+          "h": 2000,
+          "alt": "Flavio Cobolli in close-up, looking into the camera."
         },
         {
-          "src": "cobolli-04.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "cobolli-05.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "cobolli-06.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "cobolli-07.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "cobolli-08.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
+          "src": "cobolli-still-03.jpg",
+          "w": 1125,
+          "h": 2000,
+          "alt": "Flavio Cobolli in two looks beside a marble column: a white jacket and a brown leather blazer."
         }
       ],
       "instagram": "",
