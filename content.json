@@ -176,40 +176,10 @@
       "type": "Talent Film + Photographs",
       "photos": [
         {
-          "src": "serena-williams-01.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "serena-williams-02.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "serena-williams-03.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "serena-williams-04.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "serena-williams-05.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "serena-williams-06.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
+          "src": "serena-williams-photo-01.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Serena Williams serving at Queen's Club, London, her first match back on tour."
         }
       ],
       "creditVerb": "Filmed",
@@ -505,8 +475,28 @@
       "loops": {
         "0": "zeynep-in-rome-loop.mp4"
       },
-      "type": "Lifestyle Film",
-      "mux": "q5LuvxY4pF9AwdSEYuJv1oN69Totzu2qKLTS6L5t3gk"
+      "type": "Lifestyle Film + Photographs",
+      "mux": "q5LuvxY4pF9AwdSEYuJv1oN69Totzu2qKLTS6L5t3gk",
+      "photos": [
+        {
+          "src": "zeynep-in-rome-photo-01.jpg",
+          "w": 1600,
+          "h": 1999,
+          "alt": "Zeynep Sönmez in motion, in black and white, at the Foro Italico, Rome."
+        },
+        {
+          "src": "zeynep-in-rome-photo-02.jpg",
+          "w": 1080,
+          "h": 1350,
+          "alt": "Zeynep Sönmez mid-swing at the Foro Italico, Rome."
+        },
+        {
+          "src": "zeynep-in-rome-photo-03.jpg",
+          "w": 1080,
+          "h": 1350,
+          "alt": "Zeynep Sönmez before the serve on the clay at the Foro Italico, Rome."
+        }
+      ]
     },
     {
       "slug": "falconeri",
@@ -1067,82 +1057,94 @@
     {
       "slug": "tennis",
       "title": "Tennis",
-      "sub": "ATP & WTA",
+      "sub": "Queen's, Rome & Roland-Garros",
       "place": "",
-      "year": "2025 – 2026",
+      "year": "2026",
       "onFilm": false,
       "photos": [
         {
-          "src": "stills-tennis-01.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "tennis-01.jpg",
+          "w": 1599,
+          "h": 2000,
+          "alt": "A player and her shadow on the grass at Queen's Club, London."
         },
         {
-          "src": "stills-tennis-02.jpg",
-          "w": 840,
-          "h": 1260,
-          "alt": "Demo frame, not a real photograph."
+          "src": "tennis-02.jpg",
+          "w": 1599,
+          "h": 2000,
+          "alt": "A backlit player between points at Queen's Club, London."
         },
         {
-          "src": "stills-tennis-03.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "tennis-03.jpg",
+          "w": 1080,
+          "h": 1350,
+          "alt": "The marble statues and the crowd above a clay court at the Foro Italico, Rome."
         },
         {
-          "src": "stills-tennis-04.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "tennis-04.jpg",
+          "w": 1080,
+          "h": 1350,
+          "alt": "A forehand on clay at the Foro Italico, Rome."
         },
         {
-          "src": "stills-tennis-05.jpg",
-          "w": 1260,
-          "h": 840,
-          "alt": "Demo frame, not a real photograph."
+          "src": "tennis-05.jpg",
+          "w": 1440,
+          "h": 1800,
+          "alt": "A hand dropping a ball before the serve at Queen's Club, London."
         },
         {
-          "src": "stills-tennis-06.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "tennis-06.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "A player's feet and shadow on the clay at Roland-Garros, Paris."
         },
         {
-          "src": "stills-tennis-07.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "tennis-07.jpg",
+          "w": 1600,
+          "h": 1999,
+          "alt": "A player behind her racket strings at Queen's Club, London."
         },
         {
-          "src": "stills-tennis-08.jpg",
-          "w": 840,
-          "h": 1260,
-          "alt": "Demo frame, not a real photograph."
+          "src": "tennis-08.jpg",
+          "w": 1440,
+          "h": 1800,
+          "alt": "A serve in front of the red boards at Queen's Club, London."
         },
         {
-          "src": "stills-tennis-09.jpg",
-          "w": 1260,
-          "h": 840,
-          "alt": "Demo frame, not a real photograph."
+          "src": "tennis-09.jpg",
+          "w": 1080,
+          "h": 1350,
+          "alt": "A player's shadow on the clay at the Foro Italico, Rome."
         },
         {
-          "src": "stills-tennis-10.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "tennis-10.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "A player in motion on the clay at Roland-Garros, Paris."
         },
         {
-          "src": "stills-tennis-11.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "tennis-11.jpg",
+          "w": 1440,
+          "h": 1800,
+          "alt": "A serve seen from above at Queen's Club, London."
         },
         {
-          "src": "stills-tennis-12.jpg",
-          "w": 840,
-          "h": 1260,
-          "alt": "Demo frame, not a real photograph."
+          "src": "tennis-12.jpg",
+          "w": 1350,
+          "h": 1350,
+          "alt": "A clay court seen from above at the Foro Italico, Rome."
+        },
+        {
+          "src": "tennis-13.jpg",
+          "w": 1080,
+          "h": 1350,
+          "alt": "A racket in motion at the Foro Italico, Rome."
+        },
+        {
+          "src": "tennis-14.jpg",
+          "w": 1599,
+          "h": 2000,
+          "alt": "A player in motion, in black and white, at Roland-Garros, Paris."
         }
       ],
       "type": "Photographs"
@@ -1156,52 +1158,64 @@
       "onFilm": false,
       "photos": [
         {
-          "src": "stills-hsbc-championships-01.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "hsbc-championships-photo-01.jpg",
+          "w": 1440,
+          "h": 1800,
+          "alt": "A serve in front of the red boards at Queen's Club, London."
         },
         {
-          "src": "stills-hsbc-championships-02.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "hsbc-championships-photo-02.jpg",
+          "w": 864,
+          "h": 1080,
+          "alt": "A player with his racket in front of the red boards at Queen's Club, London."
         },
         {
-          "src": "stills-hsbc-championships-03.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "hsbc-championships-photo-03.jpg",
+          "w": 1440,
+          "h": 1800,
+          "alt": "A player in blue between points at Queen's Club, London."
         },
         {
-          "src": "stills-hsbc-championships-04.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "hsbc-championships-photo-04.jpg",
+          "w": 1440,
+          "h": 1800,
+          "alt": "A hand dropping a ball before the serve at Queen's Club, London."
         },
         {
-          "src": "stills-hsbc-championships-05.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "hsbc-championships-photo-05.jpg",
+          "w": 1440,
+          "h": 1800,
+          "alt": "A shot on the grass, seen from above, at Queen's Club, London."
         },
         {
-          "src": "stills-hsbc-championships-06.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "hsbc-championships-photo-06.jpg",
+          "w": 864,
+          "h": 1080,
+          "alt": "A player in motion in front of the red boards at Queen's Club, London."
         },
         {
-          "src": "stills-hsbc-championships-07.jpg",
-          "w": 1260,
-          "h": 840,
-          "alt": "Demo frame, not a real photograph."
+          "src": "hsbc-championships-photo-07.jpg",
+          "w": 1440,
+          "h": 1800,
+          "alt": "A player jumping on the grass at Queen's Club, London."
         },
         {
-          "src": "stills-hsbc-championships-08.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "hsbc-championships-photo-08.jpg",
+          "w": 1440,
+          "h": 1800,
+          "alt": "A serve seen from above at Queen's Club, London."
+        },
+        {
+          "src": "hsbc-championships-photo-09.jpg",
+          "w": 1440,
+          "h": 1800,
+          "alt": "A racket and a ball at Queen's Club, London."
+        },
+        {
+          "src": "hsbc-championships-photo-10.jpg",
+          "w": 864,
+          "h": 1080,
+          "alt": "A shoe and a racket on the grass at Queen's Club, London."
         }
       ],
       "type": "Photographs"
