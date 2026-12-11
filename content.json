@@ -606,52 +606,15 @@
         "Stefanos Tsitsipas",
         "London"
       ],
-      "videoRatio": "16/9",
+      "videoRatio": "3/2",
       "frames": [
         {
-          "src": "tsitsipas-01.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "tsitsipas-02.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "tsitsipas-03.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "tsitsipas-04.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "tsitsipas-05.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "tsitsipas-06.jpg",
-          "w": 1200,
+          "src": "tsitsipas-clip-1.jpg",
+          "w": 1350,
           "h": 900,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "tsitsipas-07.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
+          "alt": "Stefanos Tsitsipas and his coach jogging across a grass court in London, with the title Postcards from London."
         }
       ],
-      "video": "tsitsipas.mp4",
       "instagram": "",
       "loops": {
         "0": "tsitsipas-loop.mp4"
@@ -659,40 +622,54 @@
       "type": "Lifestyle Film + Photographs",
       "photos": [
         {
-          "src": "tsitsipas-01.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "src": "tsitsipas-photo-01.jpg",
+          "w": 1584,
+          "h": 2109,
+          "alt": "Stefanos Tsitsipas in motion on a grass court, a long exposure."
+        }
+      ],
+      "clips": [
+        {
+          "video": "tsitsipas-clip-1.mp4",
+          "w": 1620,
+          "h": 1080,
+          "poster": "tsitsipas-clip-1.jpg",
+          "alt": "Stefanos Tsitsipas and his coach jogging across a grass court in London, with the title Postcards from London."
         },
         {
-          "src": "tsitsipas-02.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "video": "tsitsipas-clip-2.mp4",
+          "w": 1620,
+          "h": 1080,
+          "poster": "tsitsipas-clip-2.jpg",
+          "alt": "Stefanos Tsitsipas signing a ball for young fans under the trees."
         },
         {
-          "src": "tsitsipas-03.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "video": "tsitsipas-clip-3.mp4",
+          "w": 1620,
+          "h": 1080,
+          "poster": "tsitsipas-clip-3.jpg",
+          "alt": "A ball girl waiting on the grass while Stefanos Tsitsipas serves."
         },
         {
-          "src": "tsitsipas-04.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "video": "tsitsipas-clip-4.mp4",
+          "w": 1620,
+          "h": 1080,
+          "poster": "tsitsipas-clip-4.jpg",
+          "alt": "Stefanos Tsitsipas hitting a forehand on a practice court."
         },
         {
-          "src": "tsitsipas-05.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
+          "video": "tsitsipas-clip-5.mp4",
+          "w": 1620,
+          "h": 1080,
+          "poster": "tsitsipas-clip-5.jpg",
+          "alt": "Stefanos Tsitsipas on court in front of the crowd."
         },
         {
-          "src": "tsitsipas-06.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
+          "video": "tsitsipas-clip-6.mp4",
+          "w": 1620,
+          "h": 1080,
+          "poster": "tsitsipas-clip-6.jpg",
+          "alt": "Stefanos Tsitsipas signing autographs for fans after his match."
         }
       ]
     },
@@ -810,56 +787,45 @@
       "videoRatio": "4/3",
       "frames": [
         {
-          "src": "radisson-collection-01.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
+          "src": "radisson-collection-still-01.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "A guest with a cup of tea, backlit by the morning sun among the trees."
         },
         {
-          "src": "radisson-collection-02.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
+          "src": "radisson-collection-still-02.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "A hand reaching for bougainvillea against the sun."
         },
         {
-          "src": "radisson-collection-03.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
+          "src": "radisson-collection-still-03.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Giraffes reflected in a car mirror."
         },
         {
-          "src": "radisson-collection-04.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
+          "src": "radisson-collection-still-04.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Two giraffes in the desert."
         },
         {
-          "src": "radisson-collection-05.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "radisson-collection-06.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "radisson-collection-07.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "radisson-collection-08.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Demo frame, not a real photograph."
+          "src": "radisson-collection-still-05.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Two guests watching the sunset over the water."
         }
       ],
-      "video": "radisson-collection.mp4",
-      "instagram": ""
+      "instagram": "",
+      "poster": {
+        "src": "radisson-collection-poster.jpg",
+        "w": 2000,
+        "h": 1500,
+        "alt": "Desert dunes at first light, Saudi Arabia."
+      },
+      "mux": "BIoBE022LRhuTx7RcO7jnQkY1znhNKFM1X9VyMVUa2Z00",
+      "silent": true
     },
     {
       "slug": "sevilla",
