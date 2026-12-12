@@ -116,16 +116,16 @@
           "alt": "Olivia Elliot crossing the street in a white silk dress."
         },
         {
-          "src": "falconeri-still-03.jpg",
-          "w": 2000,
-          "h": 1500,
-          "alt": "Olivia Elliot walking past the Falconeri store window."
-        },
-        {
           "src": "falconeri-still-04.jpg",
           "w": 2000,
           "h": 1500,
           "alt": "Olivia Elliot smiling on a cobbled street, in a brown knit and a silk scarf."
+        },
+        {
+          "src": "falconeri-still-03.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Olivia Elliot walking past the Falconeri store window."
         }
       ],
       "instagram": "",
@@ -327,19 +327,13 @@
           "alt": "Flavio Cobolli walking in a brown double-breasted suit beside marble columns."
         },
         {
-          "src": "cobolli-still-01.jpg",
+          "src": "cobolli-cucinelli-01.jpg",
           "w": 1125,
           "h": 2000,
-          "alt": "Flavio Cobolli in a brown double-breasted suit, hand in his pocket."
+          "alt": "Flavio Cobolli in close-up with a half-smile, looking into the camera."
         },
         {
-          "src": "cobolli-still-02.jpg",
-          "w": 1125,
-          "h": 2000,
-          "alt": "Flavio Cobolli in close-up, looking into the camera."
-        },
-        {
-          "src": "cobolli-still-03.jpg",
+          "src": "cobolli-cucinelli-02.jpg",
           "w": 1125,
           "h": 2000,
           "alt": "Flavio Cobolli in two looks beside a marble column: a white jacket and a brown leather blazer."
@@ -394,17 +388,11 @@
           "w": 2000,
           "h": 1500,
           "alt": "Zeynep Sönmez taking a photo by a fountain in Rome."
-        },
-        {
-          "src": "zeynep-in-rome-still-04.jpg",
-          "w": 2000,
-          "h": 1500,
-          "alt": "Zeynep Sönmez having a coffee at a café terrace in Rome."
         }
       ],
       "instagram": "",
       "loops": {
-        "0": "zeynep-in-rome-loop.mp4"
+        "0": "zeynep-in-rome-loop-foto.mp4"
       },
       "type": "Lifestyle Film + Photographs",
       "mux": "q5LuvxY4pF9AwdSEYuJv1oN69Totzu2qKLTS6L5t3gk",
