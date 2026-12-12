@@ -524,75 +524,77 @@
     {
       "slug": "lacoste",
       "title": "Lacoste",
-      "sub": "Grigor Dimitrov & Arthur Fils",
+      "sub": "Grigor Dimitrov",
       "place": "Paris",
       "year": "2025",
       "genre": "Fashion film",
-      "description": "Lacoste with Grigor Dimitrov and Arthur Fils, directed and shot in Paris.",
+      "description": "A fashion film and portraits for Lacoste with Grigor Dimitrov.",
       "about": [
         "Lacoste",
-        "Grigor Dimitrov",
-        "Arthur Fils"
+        "Grigor Dimitrov"
       ],
-      "videoRatio": "16/9",
       "frames": [
         {
-          "src": "lacoste-01.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "lacoste-02.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "lacoste-03.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "lacoste-04.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "lacoste-05.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "lacoste-06.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "lacoste-07.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "lacoste-08.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "lacoste-still-banco.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Grigor Dimitrov on a courtside bench with a Lacoste towel around his neck."
         }
       ],
-      "video": "lacoste.mp4",
       "instagram": "",
       "loops": {
-        "0": "lacoste-loop-1.mp4",
-        "2": "lacoste-loop-3.mp4",
-        "4": "lacoste-loop-5.mp4"
+        "0": "lacoste-clip-pasto.mp4"
       },
-      "type": "Fashion Film"
+      "type": "Fashion Film + Photographs",
+      "items": [
+        {
+          "src": "lacoste-photo-grigor-1.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Grigor Dimitrov in a Lacoste headband, looking to the side."
+        },
+        {
+          "video": "lacoste-clip-pasto.mp4",
+          "w": 1200,
+          "h": 1500,
+          "poster": "lacoste-clip-pasto.jpg",
+          "alt": "Grigor Dimitrov reading a tennis book in a chair on the grass."
+        },
+        {
+          "src": "lacoste-photo-grigor-2.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Grigor Dimitrov in a Lacoste headband, smiling."
+        },
+        {
+          "video": "lacoste-clip-cancha.mp4",
+          "w": 1200,
+          "h": 1500,
+          "poster": "lacoste-clip-cancha.jpg",
+          "alt": "Grigor Dimitrov warming up with a resistance band on a blue court."
+        },
+        {
+          "video": "lacoste-clip-banco.mp4",
+          "w": 1200,
+          "h": 1500,
+          "poster": "lacoste-clip-banco.jpg",
+          "alt": "Grigor Dimitrov on a courtside bench with his bag and a Lacoste towel."
+        }
+      ],
+      "homePair": [
+        {
+          "src": "lacoste-still-banco.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Grigor Dimitrov on a courtside bench with a Lacoste towel around his neck."
+        },
+        {
+          "src": "lacoste-photo-grigor-1.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Grigor Dimitrov in a Lacoste headband, looking to the side."
+        }
+      ]
     },
     {
       "slug": "tsitsipas",

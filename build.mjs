@@ -106,19 +106,24 @@ ${tiles}
       .map((p, j) => `<span class="tile" style="aspect-ratio:${crops[j % 2]}">${mediaOf(p, f.loops && f.loops[j])}</span>`)
       .join('\n');
     const hero = heroOf(f);
+    // Material 4:5 (Lacoste, 12/12/2026, elección de Manu): dos 4:5 juntos en el lugar del frame, como las series de fotos,
+    // para que se vean completos y la fila siga alineada. Cada uno puede ser un loop (con su póster 4:5) o una foto.
+    const heroCell = f.homePair
+      ? `<span class="hero-pair">${f.homePair.map((p) => `<span class="pair-cell">${mediaOf(p, p.loop)}</span>`).join('')}</span>`
+      : `<span class="hero-one">${mediaOf(hero.poster, hero.loop)}</span>`;
     // Sin "Open film": el título es el link, y en la compu el punto que sigue al mouse dice "Watch".
     // Arriba del título va qué es el proyecto: Film, Film + Photographs o Photographs.
     // Las piezas personales lo dicen primero, como Samba (04/12/2026): "Personal · Film + Photographs".
     return `<article class="row" data-slug="${f.slug}" data-n="${Math.min(3, strip.length)}" data-label="Watch">
 <div class="row-text">
-<span class="eyebrow"><span class="num">${pad(k + 1)}</span>${[f.personal ? 'Personal' : '', f.photos ? 'Film + Photographs' : 'Film', f.place].filter(Boolean).map((t) => ` · ${esc(t)}`).join('')}</span>
+<span class="eyebrow"><span class="num">${pad(k + 1)}</span>${[f.personal ? 'Personal' : '', f.photos || (f.items || []).some((c) => !c.video) ? 'Film + Photographs' : 'Film', f.place].filter(Boolean).map((t) => ` · ${esc(t)}`).join('')}</span>
 <h2 class="title"><a href="#${f.slug}">${esc(f.title)}</a></h2>
 ${f.sub ? `<p class="sub">${esc(f.sub)}</p>` : ''}
 </div>
 <a class="row-frames" href="#${f.slug}" tabindex="-1" aria-hidden="true">
 ${tiles}
 </a>
-<a class="row-hero" href="#${f.slug}" tabindex="-1" aria-hidden="true"><span class="hero-one">${mediaOf(hero.poster, hero.loop)}</span></a>
+<a class="row-hero" href="#${f.slug}" tabindex="-1" aria-hidden="true">${heroCell}</a>
 <button type="button" class="ghost" aria-label="Show ${esc([f.title, f.sub].filter(Boolean).join(', '))}"></button>
 </article>`;
   })
@@ -162,6 +167,15 @@ ${poster ? img(poster, '', true) : ''}
       .slice(!f.poster && (hasFilm || (f.clips || []).length) ? 1 : 0)
       .map((p) => `<figure style="--r:${(p.w / p.h).toFixed(4)}">${img(p, '', false)}</figure>`)
       .join('\n');
+    // Fotos y clips intercalados, en el orden que elige Manu (Lacoste, 12/12/2026): si el proyecto trae "items",
+    // la tira es esa lista tal cual (un item con video es un clip en mudo; sin video, una foto) y reemplaza al resto.
+    const items = (f.items || [])
+      .map((c) => (c.video
+        ? `<figure class="clip" style="--r:${(c.w / c.h).toFixed(4)}">
+<video muted loop playsinline disablepictureinpicture preload="none"${c.poster ? ` poster="assets/img/${c.poster}"` : ''} ${vidAttrs(c)} aria-label="${esc(c.alt || f.title)}"></video>
+</figure>`
+        : `<figure style="--r:${(c.w / c.h).toFixed(4)}">${img(c, '', false)}</figure>`))
+      .join('\n');
     const shots = f.photos
       ? `<div class="photos-head">
 <h2 class="title">Photographs</h2>
@@ -181,12 +195,12 @@ ${f.photos.map((p) => `<figure style="--r:${(p.w / p.h).toFixed(4)}">${img(p, ''
 <h1 class="project-title" id="p-${f.slug}">${f.titleLines ? f.titleLines.map((t) => `<span class="line">${esc(t)}</span>`).join(' ') : esc(f.title)}</h1>
 </div>
 <div class="p-items">
-${hero}
+${f.items ? items : `${hero}
 ${clips}
 <div class="mosaic">
 ${tiles}
 </div>
-${shots}
+${shots}`}
 <a class="p-ahead" href="#${after.slug}" style="--r:${ahead ? (ahead.w / ahead.h).toFixed(4) : '1.6'}" aria-label="Next project: ${esc(after.title)}">${ahead ? img(ahead, '', false) : ''}<span class="p-ahead-t">Next — ${esc(after.title)}</span></a>
 </div>
 </div>
