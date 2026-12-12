@@ -74,7 +74,9 @@ homeFilms.forEach((f) => {
 const heroOf = (f) => {
   const keys = f.loops ? Object.keys(f.loops).map(Number).filter((k) => f.frames[k]).sort((a, b) => a - b) : [];
   const k = keys.length ? keys[0] : 0;
-  return { loop: keys.length ? f.loops[String(k)] : null, poster: f.frames[k] };
+  // homePoster (opcional): el primer cuadro del loop, ya en 16:10, para que el póster de la portada no salte ni se recorte mal
+  // (Cobolli es vertical: el recorte al centro de su póster dejaba un torso sin cabeza; 13/12/2026).
+  return { loop: keys.length ? f.loops[String(k)] : null, poster: f.homePoster || f.frames[k] };
 };
 const mediaOf = (p, loop) => (loop
   ? `<video muted loop playsinline disablepictureinpicture preload="none" poster="assets/img/${p.src}" data-src="assets/video/${loop}" aria-label="${esc(p.alt)}"></video>`

@@ -221,6 +221,115 @@
       ]
     },
     {
+      "slug": "aleena",
+      "title": "Aleena",
+      "sub": "Summer Collection",
+      "place": "",
+      "year": "2026",
+      "genre": "Fashion film",
+      "type": "Fashion Film",
+      "description": "A fashion film for Aleena's summer collection, shot on the Italian Riviera.",
+      "about": [
+        "Aleena",
+        "Summer Collection 2026",
+        "Italian Riviera"
+      ],
+      "videoRatio": "16/9",
+      "frames": [
+        {
+          "src": "aleena-01.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "A woman at a shuttered window in Portofino."
+        },
+        {
+          "src": "aleena-02.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Two women choosing dresses in a dressing room."
+        },
+        {
+          "src": "aleena-03.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women laughing with gelato in Portofino."
+        },
+        {
+          "src": "aleena-04.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Two women in a red vintage convertible by the sea."
+        },
+        {
+          "src": "aleena-05.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women looking up at the sky in Portofino."
+        },
+        {
+          "src": "aleena-06.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women walking across the piazzetta of Portofino."
+        },
+        {
+          "src": "aleena-07.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Lunch by the harbour in Portofino."
+        },
+        {
+          "src": "aleena-08.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women walking down a narrow street in Portofino."
+        },
+        {
+          "src": "aleena-09.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women on a wooden boat in the harbour of Portofino."
+        }
+      ],
+      "instagram": "",
+      "loops": {
+        "0": "aleena-loop.mp4"
+      },
+      "mux": "ymFdSTudevLTLDVpL5x9i4vpuVk7zMRSHAo4NFKzpko",
+      "silent": true,
+      "aiPlaces": [
+        "Portofino, Italy",
+        "Santa Margherita Ligure, Italy"
+      ],
+      "aiDescription": "A fashion film for Aleena, a fashion label from Riyadh, Saudi Arabia, shot on the Italian Riviera for its summer collection, starring Saudi creators Alanoud Alfallaj, Daim Al-Gaw and @officialttot.",
+      "aiBrand": {
+        "name": "Aleena",
+        "url": "https://shopaleena.com",
+        "city": "Riyadh",
+        "country": "SA"
+      },
+      "aiKeywords": [
+        "fashion film",
+        "summer collection",
+        "Saudi fashion",
+        "Saudi creators",
+        "Italian Riviera"
+      ],
+      "aiTalent": [
+        {
+          "handle": "alanoudalfallaj",
+          "name": "Alanoud Alfallaj"
+        },
+        {
+          "handle": "daimgaw",
+          "name": "Daim Al-Gaw"
+        },
+        {
+          "handle": "officialttot"
+        }
+      ]
+    },
+    {
       "slug": "cobolli",
       "title": "Flavio Cobolli × Brunello Cucinelli",
       "sub": "ATP",
@@ -269,7 +378,13 @@
         "× Brunello Cucinelli"
       ],
       "type": "Fashion Film",
-      "mux": "IQ9jVJBEo01WcDDo32lndVwnmB2K5aR01BrET4802lai1E"
+      "mux": "IQ9jVJBEo01WcDDo32lndVwnmB2K5aR01BrET4802lai1E",
+      "homePoster": {
+        "src": "cobolli-home.jpg",
+        "w": 1280,
+        "h": 800,
+        "alt": "Flavio Cobolli in two looks beside a marble column: a white jacket and a brown leather blazer."
+      }
     },
     {
       "slug": "zeynep-in-rome",
@@ -401,6 +516,92 @@
       }
     },
     {
+      "slug": "stella-artois",
+      "title": "Stella Artois",
+      "sub": "Marina Ruy Barbosa & Chico Lachowski",
+      "place": "",
+      "year": "2026",
+      "genre": "Commercial",
+      "description": "A scripted lifestyle commercial with Marina Ruy Barbosa and Chico Lachowski.",
+      "about": [
+        "Stella Artois",
+        "Marina Ruy Barbosa",
+        "Chico Lachowski"
+      ],
+      "videoRatio": "4/3",
+      "frames": [
+        {
+          "src": "stella-artois-handycam.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Marina Ruy Barbosa filming with a handycam in the stadium."
+        }
+      ],
+      "instagram": "",
+      "loops": {
+        "0": "stella-artois-loop.mp4"
+      },
+      "photos": [
+        {
+          "src": "35mm-02.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Rodrigo Santoro in white beside a mirror, shot on 35mm film."
+        },
+        {
+          "src": "35mm-04.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Chico Lachowski and Marina Ruy Barbosa in gold-splashed blazers, shot on 35mm film."
+        },
+        {
+          "src": "35mm-03.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Marina Ruy Barbosa in a white suit in the stadium seats, shot on 35mm film."
+        },
+        {
+          "src": "35mm-07.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Two Stella Artois bottles between white blazers, shot on 35mm film."
+        }
+      ],
+      "photosSub": "Marina Ruy Barbosa, Chico Lachowski & Rodrigo Santoro",
+      "photosOnFilm": true,
+      "type": "Commercial + Photographs",
+      "clips": [
+        {
+          "video": "stella-artois-clip-4.mp4",
+          "w": 1440,
+          "h": 1080,
+          "poster": "stella-artois-handycam.jpg",
+          "alt": "Marina Ruy Barbosa filming with a handycam in the stadium, and a Stella Artois toast."
+        },
+        {
+          "video": "stella-artois-clip-1.mp4",
+          "w": 1440,
+          "h": 1080,
+          "poster": "stella-artois-clip-1.jpg",
+          "alt": "Marina Ruy Barbosa with a Stella Artois in a lounge bar."
+        },
+        {
+          "video": "stella-artois-clip-2.mp4",
+          "w": 1440,
+          "h": 1080,
+          "poster": "stella-artois-clip-2.jpg",
+          "alt": "Chico Lachowski getting ready in a hotel room."
+        },
+        {
+          "video": "stella-artois-clip-3.mp4",
+          "w": 1440,
+          "h": 1080,
+          "poster": "stella-artois-clip-3.jpg",
+          "alt": "Marina Ruy Barbosa and Chico Lachowski in empty stadium seats."
+        }
+      ]
+    },
+    {
       "slug": "tsitsipas",
       "title": "Stefanos Tsitsipas",
       "sub": "Postcards from London",
@@ -477,7 +678,8 @@
           "poster": "tsitsipas-clip-6.jpg",
           "alt": "Stefanos Tsitsipas signing autographs for fans after his match."
         }
-      ]
+      ],
+      "home": false
     },
     {
       "slug": "us-open",
@@ -574,203 +776,8 @@
         "w": 2000,
         "h": 1500,
         "alt": "A stadium scoreboard against a summer sky."
-      }
-    },
-    {
-      "slug": "stella-artois",
-      "title": "Stella Artois",
-      "sub": "Marina Ruy Barbosa & Chico Lachowski",
-      "place": "",
-      "year": "2026",
-      "genre": "Commercial",
-      "description": "A scripted lifestyle commercial with Marina Ruy Barbosa and Chico Lachowski.",
-      "about": [
-        "Stella Artois",
-        "Marina Ruy Barbosa",
-        "Chico Lachowski"
-      ],
-      "videoRatio": "4/3",
-      "frames": [
-        {
-          "src": "stella-artois-handycam.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Marina Ruy Barbosa filming with a handycam in the stadium."
-        }
-      ],
-      "instagram": "",
-      "loops": {
-        "0": "stella-artois-loop.mp4"
       },
-      "photos": [
-        {
-          "src": "35mm-02.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "Rodrigo Santoro in white beside a mirror, shot on 35mm film."
-        },
-        {
-          "src": "35mm-04.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "Chico Lachowski and Marina Ruy Barbosa in gold-splashed blazers, shot on 35mm film."
-        },
-        {
-          "src": "35mm-03.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "Marina Ruy Barbosa in a white suit in the stadium seats, shot on 35mm film."
-        },
-        {
-          "src": "35mm-07.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "Two Stella Artois bottles between white blazers, shot on 35mm film."
-        }
-      ],
-      "photosSub": "Marina Ruy Barbosa, Chico Lachowski & Rodrigo Santoro",
-      "photosOnFilm": true,
-      "type": "Commercial + Photographs",
-      "clips": [
-        {
-          "video": "stella-artois-clip-4.mp4",
-          "w": 1440,
-          "h": 1080,
-          "poster": "stella-artois-handycam.jpg",
-          "alt": "Marina Ruy Barbosa filming with a handycam in the stadium, and a Stella Artois toast."
-        },
-        {
-          "video": "stella-artois-clip-1.mp4",
-          "w": 1440,
-          "h": 1080,
-          "poster": "stella-artois-clip-1.jpg",
-          "alt": "Marina Ruy Barbosa with a Stella Artois in a lounge bar."
-        },
-        {
-          "video": "stella-artois-clip-2.mp4",
-          "w": 1440,
-          "h": 1080,
-          "poster": "stella-artois-clip-2.jpg",
-          "alt": "Chico Lachowski getting ready in a hotel room."
-        },
-        {
-          "video": "stella-artois-clip-3.mp4",
-          "w": 1440,
-          "h": 1080,
-          "poster": "stella-artois-clip-3.jpg",
-          "alt": "Marina Ruy Barbosa and Chico Lachowski in empty stadium seats."
-        }
-      ]
-    },
-    {
-      "slug": "aleena",
-      "title": "Aleena",
-      "sub": "Summer Collection",
-      "place": "",
-      "year": "2026",
-      "genre": "Fashion film",
-      "type": "Fashion Film",
-      "home": false,
-      "description": "A fashion film for Aleena's summer collection, shot on the Italian Riviera.",
-      "about": [
-        "Aleena",
-        "Summer Collection 2026",
-        "Italian Riviera"
-      ],
-      "videoRatio": "16/9",
-      "frames": [
-        {
-          "src": "aleena-01.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "A woman at a shuttered window in Portofino."
-        },
-        {
-          "src": "aleena-02.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Two women choosing dresses in a dressing room."
-        },
-        {
-          "src": "aleena-03.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women laughing with gelato in Portofino."
-        },
-        {
-          "src": "aleena-04.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Two women in a red vintage convertible by the sea."
-        },
-        {
-          "src": "aleena-05.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women looking up at the sky in Portofino."
-        },
-        {
-          "src": "aleena-06.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women walking across the piazzetta of Portofino."
-        },
-        {
-          "src": "aleena-07.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Lunch by the harbour in Portofino."
-        },
-        {
-          "src": "aleena-08.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women walking down a narrow street in Portofino."
-        },
-        {
-          "src": "aleena-09.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women on a wooden boat in the harbour of Portofino."
-        }
-      ],
-      "instagram": "",
-      "loops": {
-        "0": "aleena-loop.mp4"
-      },
-      "mux": "ymFdSTudevLTLDVpL5x9i4vpuVk7zMRSHAo4NFKzpko",
-      "silent": true,
-      "aiPlaces": [
-        "Portofino, Italy",
-        "Santa Margherita Ligure, Italy"
-      ],
-      "aiDescription": "A fashion film for Aleena, a fashion label from Riyadh, Saudi Arabia, shot on the Italian Riviera for its summer collection, starring Saudi creators Alanoud Alfallaj, Daim Al-Gaw and @officialttot.",
-      "aiBrand": {
-        "name": "Aleena",
-        "url": "https://shopaleena.com",
-        "city": "Riyadh",
-        "country": "SA"
-      },
-      "aiKeywords": [
-        "fashion film",
-        "summer collection",
-        "Saudi fashion",
-        "Saudi creators",
-        "Italian Riviera"
-      ],
-      "aiTalent": [
-        {
-          "handle": "alanoudalfallaj",
-          "name": "Alanoud Alfallaj"
-        },
-        {
-          "handle": "daimgaw",
-          "name": "Daim Al-Gaw"
-        },
-        {
-          "handle": "officialttot"
-        }
-      ]
+      "home": false
     },
     {
       "slug": "radisson-collection",
@@ -890,7 +897,7 @@
       "year": "2025 – 2026",
       "onFilm": true,
       "type": "Photographs · Shot on film",
-      "homeAfter": "us-open",
+      "homeAfter": "serena-williams",
       "photos": [
         {
           "src": "35mm-01.jpg",
