@@ -293,7 +293,7 @@
       ],
       "instagram": "",
       "loops": {
-        "0": "aleena-loop.mp4"
+        "0": "aleena-loop-riviera.mp4"
       },
       "mux": "ymFdSTudevLTLDVpL5x9i4vpuVk7zMRSHAo4NFKzpko",
       "silent": true,
@@ -327,7 +327,13 @@
         {
           "handle": "officialttot"
         }
-      ]
+      ],
+      "homePoster": {
+        "src": "aleena-home.jpg",
+        "w": 1280,
+        "h": 800,
+        "alt": "Three women in summer dresses stepping out of a villa doorway."
+      }
     },
     {
       "slug": "cobolli",
