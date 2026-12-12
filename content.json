@@ -840,60 +840,43 @@
       "about": [
         "Sevilla"
       ],
-      "videoRatio": "9/16",
+      "videoRatio": "4/3",
       "frames": [
         {
-          "src": "sevilla-01.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
+          "src": "sevilla-still-01.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "A flamenco dancer in a red polka-dot scarf, Sevilla."
         },
         {
-          "src": "sevilla-02.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
+          "src": "sevilla-still-02.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "A woman looking through an arched gate in the Alcázar of Sevilla."
         },
         {
-          "src": "sevilla-03.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
+          "src": "sevilla-still-03.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "A flamenco guitarist's hands."
         },
         {
-          "src": "sevilla-04.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "sevilla-05.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "sevilla-06.jpg",
-          "w": 720,
-          "h": 1280,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "sevilla-07.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "sevilla-08.jpg",
-          "w": 960,
-          "h": 1200,
-          "alt": "Demo frame, not a real photograph."
+          "src": "sevilla-still-04.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Palm trees against a pale sky, Sevilla."
         }
       ],
       "video": "sevilla.mp4",
       "instagram": "",
-      "created": "2025-12"
+      "created": "2025-12",
+      "poster": {
+        "src": "sevilla-poster.jpg",
+        "w": 2000,
+        "h": 1500,
+        "alt": "Moorish tiles in Sevilla."
+      },
+      "silent": true
     }
   ],
   "stills": [
