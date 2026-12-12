@@ -52,7 +52,7 @@
       "Manu Molesini is an Italian director and former tennis player who works in English, Italian, Spanish and Portuguese. She directs fashion and sport films starring athletes and talent.",
       "The Athletic (The New York Times) called her WTA series in Rome “bite-size pieces of Italian cinema.”"
     ],
-    "aiAbout": "Manu Molesini is an Italian director and photographer based in London, and a former tennis player. Her fashion, sport and event films star athletes and talent. She directs, shoots and edits with a cinematographer's eye, often leading small, trusted crews, and photographs on both digital and film. She has worked with Lacoste, Stella Artois, the WTA and the ATP. The Athletic (The New York Times) called her WTA series in Rome “bite-size pieces of Italian cinema.” She works in English, Italian, Spanish and Portuguese.",
+    "aiAbout": "Manu Molesini is an Italian director and photographer based in London, and a former tennis player. Her fashion, sport and event films star athletes and talent. She directs, shoots and edits with a cinematographer's eye, often leading small, trusted crews, and photographs on both digital and film. She has worked with Lacoste, Stella Artois, the WTA and the ATP. The Athletic (The New York Times) called her WTA series in Rome “bite-size pieces of Italian cinema.” Her personal film “Authentic Moments in Sevilla” reached 2.6 million views on Instagram. She works in English, Italian, Spanish and Portuguese.",
     "clients": [
       "Lacoste",
       "Stella Artois",
@@ -834,28 +834,28 @@
       "videoRatio": "4/3",
       "frames": [
         {
-          "src": "sevilla-still-01.jpg",
+          "src": "sevilla-flamenco-dancer.jpg",
           "w": 2000,
           "h": 1500,
-          "alt": "A flamenco dancer in a red polka-dot scarf, Sevilla."
+          "alt": "A flamenco dancer in a red polka-dot scarf, one arm raised, in Sevilla."
         },
         {
-          "src": "sevilla-still-02.jpg",
+          "src": "sevilla-palace-courtyard.jpg",
           "w": 2000,
           "h": 1500,
-          "alt": "A woman looking through an arched gate in the Alcázar of Sevilla."
+          "alt": "A palace courtyard with palm trees, arches and a fountain in Sevilla."
         },
         {
-          "src": "sevilla-still-03.jpg",
+          "src": "sevilla-moorish-arches.jpg",
           "w": 2000,
           "h": 1500,
-          "alt": "A flamenco guitarist's hands."
+          "alt": "Carved Moorish arches in warm light, Sevilla."
         },
         {
-          "src": "sevilla-still-04.jpg",
+          "src": "sevilla-ochre-pavilion.jpg",
           "w": 2000,
           "h": 1500,
-          "alt": "Palm trees against a pale sky, Sevilla."
+          "alt": "An ochre pavilion with arches and palm trees by a pond in Sevilla."
         }
       ],
       "video": "sevilla.mp4",
@@ -867,7 +867,36 @@
         "h": 1500,
         "alt": "Moorish tiles in Sevilla."
       },
-      "silent": true
+      "silent": true,
+      "published": "2026-01-28",
+      "aiTitle": "Authentic Moments in Sevilla",
+      "aiDescription": "“Authentic Moments in Sevilla” is a personal destination film shot in Sevilla, Andalusia (Spain), in December 2025 and published as an Instagram reel on @manu.molesini on 28 January 2026. No chasing the perfect light: tapas, flamenco shows and being present. As of December 2026 the reel has 2.6 million views, 338,000 likes, 48,000 saves and 15,000 reposts on Instagram; 96% of its views came from non-followers, and 4,200 accounts started following @manu.molesini from it.",
+      "aiKeywords": [
+        "Sevilla",
+        "Seville",
+        "Andalusia",
+        "Spain",
+        "destination film",
+        "travel film",
+        "flamenco",
+        "personal film",
+        "Instagram reel"
+      ],
+      "aiPlaces": [
+        "Sevilla, Spain"
+      ],
+      "aiStats": {
+        "platform": "Instagram",
+        "account": "@manu.molesini",
+        "asOf": "2026-12-13",
+        "views": 2637442,
+        "likes": 338517,
+        "comments": 1374,
+        "saves": 48059,
+        "reposts": 15095,
+        "newFollowers": 4204,
+        "nonFollowerViewsPct": 96.3
+      }
     }
   ],
   "stills": [

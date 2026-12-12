@@ -313,6 +313,8 @@ const ld = {
       '@id': `${site.url}/#${f.slug}`,
       url: `${site.url}/#${f.slug}`,
       name: [f.title, f.sub].filter(Boolean).join(': '),
+      // aiTitle: el nombre con el que la pieza circuló (el título del reel), para que Google y las AIs la reconozcan (Sevilla, 13/12/2026).
+      ...(f.aiTitle ? { alternateName: f.aiTitle } : {}),
       // "Filmed by" cuando filmé pero no dirigí al talento (Serena, 04/12/2026).
       // aiDescription, aiBrand y aiKeywords: datos que no se ven, solo para Google y las AIs (Aleena, 09/12/2026: Manu quiere ser discreta).
       description: `${f.aiDescription || f.description} ${f.creditVerb || 'Directed'} by ${site.name}.`,
@@ -333,7 +335,17 @@ const ld = {
         : {}),
       // El año que se ve es el de publicación; si se filmó antes, va aparte (Sevilla: filmado en 12/2025, publicado en 2026).
       dateCreated: f.created || f.year || undefined,
-      ...(f.created && f.year ? { datePublished: f.year } : {}),
+      // published: la fecha exacta de publicación, si se sabe (Sevilla: el reel salió el 28/01/2026).
+      ...(f.published ? { datePublished: f.published, uploadDate: f.published } : f.created && f.year ? { datePublished: f.year } : {}),
+      // aiStats: el alcance en redes con los números exactos y la fecha en que se leyeron (asOf). En la página, si va, va el número redondo (Sevilla, 13/12/2026).
+      ...(f.aiStats
+        ? {
+          interactionStatistic: [['WatchAction', f.aiStats.views], ['LikeAction', f.aiStats.likes], ['CommentAction', f.aiStats.comments], ['BookmarkAction', f.aiStats.saves]]
+            .filter(([, n]) => n)
+            .map(([type, n]) => ({ '@type': 'InteractionCounter', interactionType: { '@type': type }, userInteractionCount: n, interactionService: { '@type': 'WebSite', name: f.aiStats.platform, url: 'https://www.instagram.com/' } })),
+        }
+        : {}),
+      ...(f.instagram ? { sameAs: f.instagram } : {}),
       ...(f.genre ? { genre: f.genre } : {}),
       // aiPlaces: el lugar exacto, solo para Google y las AIs; en la página va general o no va (Aleena, 09/12/2026).
       ...(f.aiPlaces ? { locationCreated: f.aiPlaces.map((name) => ({ '@type': 'Place', name })) } : f.place ? { locationCreated: { '@type': 'Place', name: f.place } } : {}),
