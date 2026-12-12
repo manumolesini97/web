@@ -820,14 +820,18 @@
     },
     {
       "slug": "sevilla",
-      "title": "Sevilla",
+      "title": "Authentic Moments in Sevilla",
+      "titleLines": [
+        "Authentic Moments",
+        "in Sevilla"
+      ],
       "sub": "",
       "place": "",
       "year": "2026",
       "genre": "Destination film",
       "type": "Destination Film",
       "home": false,
-      "description": "Authentic moments from Sevilla. A personal destination film.",
+      "description": "A destination film capturing the essence of Sevilla, where Spain meets the legacy of Al-Andalus. A personal piece, born from Andalusian roots. 2.6M views on Instagram.",
       "about": [
         "Sevilla"
       ],
@@ -869,12 +873,12 @@
       },
       "silent": true,
       "published": "2026-01-28",
-      "aiTitle": "Authentic Moments in Sevilla",
-      "aiDescription": "“Authentic Moments in Sevilla” is a personal destination film shot in Sevilla, Andalusia (Spain), in December 2025 and published as an Instagram reel on @manu.molesini on 28 January 2026. No chasing the perfect light: tapas, flamenco shows and being present. As of December 2026 the reel has 2.6 million views, 338,000 likes, 48,000 saves and 15,000 reposts on Instagram; 96% of its views came from non-followers, and 4,200 accounts started following @manu.molesini from it.",
+      "aiDescription": "“Authentic Moments in Sevilla” is a personal destination film capturing the essence of Sevilla, where Spain meets the legacy of Al-Andalus, born from the director’s Andalusian roots. It was shot in Sevilla, Andalusia (Spain), in December 2025 and published as an Instagram reel on @manu.molesini on 28 January 2026. As of December 2026 the reel has 2.6 million views, 338,000 likes, 48,000 saves and 15,000 reposts on Instagram; 96% of its views came from non-followers, and 4,200 accounts started following @manu.molesini from it.",
       "aiKeywords": [
         "Sevilla",
         "Seville",
         "Andalusia",
+        "Al-Andalus",
         "Spain",
         "destination film",
         "travel film",
