@@ -235,59 +235,29 @@
         "Italian Riviera"
       ],
       "videoRatio": "16/9",
+      "poster": {
+        "src": "aleena-poster.jpg",
+        "w": 2000,
+        "h": 1125,
+        "alt": "A woman opening the shutters of a villa window in Portofino."
+      },
       "frames": [
         {
-          "src": "aleena-01.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "A woman at a shuttered window in Portofino."
+          "src": "aleena-still-01.jpg",
+          "w": 2000,
+          "h": 1125,
+          "alt": "Three women in a red vintage convertible by the sea on the Italian Riviera."
         },
         {
-          "src": "aleena-02.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Two women choosing dresses in a dressing room."
+          "src": "aleena-still-02.jpg",
+          "w": 2000,
+          "h": 1125,
+          "alt": "Three women in summer dresses stepping out of a villa doorway."
         },
         {
-          "src": "aleena-03.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women laughing with gelato in Portofino."
-        },
-        {
-          "src": "aleena-04.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Two women in a red vintage convertible by the sea."
-        },
-        {
-          "src": "aleena-05.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women looking up at the sky in Portofino."
-        },
-        {
-          "src": "aleena-06.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women walking across the piazzetta of Portofino."
-        },
-        {
-          "src": "aleena-07.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Lunch by the harbour in Portofino."
-        },
-        {
-          "src": "aleena-08.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women walking down a narrow street in Portofino."
-        },
-        {
-          "src": "aleena-09.jpg",
-          "w": 1600,
-          "h": 900,
+          "src": "aleena-still-03.jpg",
+          "w": 2000,
+          "h": 1125,
           "alt": "Three women on a wooden boat in the harbour of Portofino."
         }
       ],
