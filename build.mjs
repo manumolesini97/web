@@ -351,7 +351,7 @@ const ld = {
   ],
 };
 
-const og = films[1] && films[1].frames[0] ? films[1].frames[0].src : site.portrait.src;
+const og = films[0] && films[0].frames[0] ? films[0].frames[0].src : site.portrait.src;
 const title = preview ? 'Manu Molesini Web' : site.title;
 // Dónde están los films de Mux. rendition_order=desc: arranca en la mejor calidad (la calidad manda, Manu, 06/12/2026).
 const muxAttrs = films.some((f) => f.mux || (f.clips || []).some((c) => c.mux))

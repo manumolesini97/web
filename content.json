@@ -146,88 +146,77 @@
       }
     },
     {
-      "slug": "stella-artois",
-      "title": "Stella Artois",
-      "sub": "Marina Ruy Barbosa & Chico Lachowski",
-      "place": "",
-      "year": "2026",
-      "genre": "Commercial",
-      "description": "A scripted lifestyle commercial with Marina Ruy Barbosa and Chico Lachowski.",
+      "slug": "lacoste",
+      "title": "Lacoste",
+      "sub": "Grigor Dimitrov",
+      "place": "Paris",
+      "year": "2025",
+      "genre": "Fashion film",
+      "description": "A fashion film and portraits for Lacoste with Grigor Dimitrov.",
       "about": [
-        "Stella Artois",
-        "Marina Ruy Barbosa",
-        "Chico Lachowski"
+        "Lacoste",
+        "Grigor Dimitrov"
       ],
-      "videoRatio": "4/3",
       "frames": [
         {
-          "src": "stella-artois-handycam.jpg",
-          "w": 1200,
-          "h": 900,
-          "alt": "Marina Ruy Barbosa filming with a handycam in the stadium."
+          "src": "lacoste-still-silla.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Grigor Dimitrov reading a tennis book in a chair on the grass."
         }
       ],
       "instagram": "",
       "loops": {
-        "0": "stella-artois-loop.mp4"
+        "0": "lacoste-clip-pasto.mp4"
       },
-      "photos": [
+      "type": "Fashion Film + Photographs",
+      "items": [
         {
-          "src": "35mm-02.jpg",
+          "src": "lacoste-photo-grigor-1.jpg",
           "w": 1600,
           "h": 2000,
-          "alt": "Rodrigo Santoro in white beside a mirror, shot on 35mm film."
+          "alt": "Grigor Dimitrov in a Lacoste headband, looking to the side."
         },
         {
-          "src": "35mm-04.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "Chico Lachowski and Marina Ruy Barbosa in gold-splashed blazers, shot on 35mm film."
+          "video": "lacoste-clip-pasto.mp4",
+          "w": 1200,
+          "h": 1500,
+          "poster": "lacoste-clip-pasto.jpg",
+          "alt": "Grigor Dimitrov reading a tennis book in a chair on the grass."
         },
         {
-          "src": "35mm-03.jpg",
+          "src": "lacoste-photo-grigor-2.jpg",
           "w": 1600,
           "h": 2000,
-          "alt": "Marina Ruy Barbosa in a white suit in the stadium seats, shot on 35mm film."
+          "alt": "Grigor Dimitrov in a Lacoste headband, smiling."
         },
         {
-          "src": "35mm-07.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "Two Stella Artois bottles between white blazers, shot on 35mm film."
+          "video": "lacoste-clip-cancha.mp4",
+          "w": 1200,
+          "h": 1500,
+          "poster": "lacoste-clip-cancha.jpg",
+          "alt": "Grigor Dimitrov warming up with a resistance band on a blue court."
+        },
+        {
+          "video": "lacoste-clip-banco.mp4",
+          "w": 1200,
+          "h": 1500,
+          "poster": "lacoste-clip-banco.jpg",
+          "alt": "Grigor Dimitrov on a courtside bench with his bag and a Lacoste towel."
         }
       ],
-      "photosSub": "Marina Ruy Barbosa, Chico Lachowski & Rodrigo Santoro",
-      "photosOnFilm": true,
-      "type": "Commercial + Photographs",
-      "clips": [
+      "homePair": [
         {
-          "video": "stella-artois-clip-4.mp4",
-          "w": 1440,
-          "h": 1080,
-          "poster": "stella-artois-handycam.jpg",
-          "alt": "Marina Ruy Barbosa filming with a handycam in the stadium, and a Stella Artois toast."
+          "src": "lacoste-still-silla.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Grigor Dimitrov reading a tennis book in a chair on the grass."
         },
         {
-          "video": "stella-artois-clip-1.mp4",
-          "w": 1440,
-          "h": 1080,
-          "poster": "stella-artois-clip-1.jpg",
-          "alt": "Marina Ruy Barbosa with a Stella Artois in a lounge bar."
-        },
-        {
-          "video": "stella-artois-clip-2.mp4",
-          "w": 1440,
-          "h": 1080,
-          "poster": "stella-artois-clip-2.jpg",
-          "alt": "Chico Lachowski getting ready in a hotel room."
-        },
-        {
-          "video": "stella-artois-clip-3.mp4",
-          "w": 1440,
-          "h": 1080,
-          "poster": "stella-artois-clip-3.jpg",
-          "alt": "Marina Ruy Barbosa and Chico Lachowski in empty stadium seats."
+          "src": "lacoste-photo-grigor-1.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Grigor Dimitrov in a Lacoste headband, looking to the side."
         }
       ]
     },
@@ -281,62 +270,6 @@
       ],
       "type": "Fashion Film",
       "mux": "IQ9jVJBEo01WcDDo32lndVwnmB2K5aR01BrET4802lai1E"
-    },
-    {
-      "slug": "serena-williams",
-      "title": "Serena Williams",
-      "sub": "The Comeback · WTA",
-      "place": "London",
-      "year": "2026",
-      "genre": "Sport film",
-      "description": "Serena Williams' first match back on tour, after almost four years away. Filmed for the WTA at the HSBC Championships, Queen's Club, London.",
-      "about": [
-        "WTA",
-        "Serena Williams",
-        "HSBC Championships"
-      ],
-      "videoRatio": "4/3",
-      "frames": [
-        {
-          "src": "serena-williams-front.jpg",
-          "w": 2000,
-          "h": 1500,
-          "alt": "Serena Williams, backlit, looking into the camera at Queen's Club."
-        },
-        {
-          "src": "serena-williams-still-02.jpg",
-          "w": 2000,
-          "h": 1500,
-          "alt": "Serena Williams and Victoria Mboko touch hands between points."
-        },
-        {
-          "src": "serena-williams-still-03.jpg",
-          "w": 2000,
-          "h": 1500,
-          "alt": "Serena Williams clenches her fist on the grass."
-        }
-      ],
-      "instagram": "",
-      "loops": {
-        "0": "serena-williams-loop.mp4"
-      },
-      "type": "Talent Film + Photographs",
-      "photos": [
-        {
-          "src": "serena-williams-photo-01.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "Serena Williams serving at Queen's Club, London, her first match back on tour."
-        }
-      ],
-      "creditVerb": "Filmed",
-      "mux": "Es00O3HqmO00muGOwTew8auZaHfC6N7VqKagF2TvOeB02U",
-      "poster": {
-        "src": "serena-williams-poster.jpg",
-        "w": 2000,
-        "h": 1500,
-        "alt": "Serena Williams in profile, backlit, at Queen's Club."
-      }
     },
     {
       "slug": "zeynep-in-rome",
@@ -412,189 +345,60 @@
       }
     },
     {
-      "slug": "aleena",
-      "title": "Aleena",
-      "sub": "Summer Collection",
-      "place": "",
+      "slug": "serena-williams",
+      "title": "Serena Williams",
+      "sub": "The Comeback · WTA",
+      "place": "London",
       "year": "2026",
-      "genre": "Fashion film",
-      "type": "Fashion Film",
-      "home": false,
-      "description": "A fashion film for Aleena's summer collection, shot on the Italian Riviera.",
+      "genre": "Sport film",
+      "description": "Serena Williams' first match back on tour, after almost four years away. Filmed for the WTA at the HSBC Championships, Queen's Club, London.",
       "about": [
-        "Aleena",
-        "Summer Collection 2026",
-        "Italian Riviera"
+        "WTA",
+        "Serena Williams",
+        "HSBC Championships"
       ],
-      "videoRatio": "16/9",
+      "videoRatio": "4/3",
       "frames": [
         {
-          "src": "aleena-01.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "A woman at a shuttered window in Portofino."
+          "src": "serena-williams-front.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Serena Williams, backlit, looking into the camera at Queen's Club."
         },
         {
-          "src": "aleena-02.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Two women choosing dresses in a dressing room."
+          "src": "serena-williams-still-02.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Serena Williams and Victoria Mboko touch hands between points."
         },
         {
-          "src": "aleena-03.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women laughing with gelato in Portofino."
-        },
-        {
-          "src": "aleena-04.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Two women in a red vintage convertible by the sea."
-        },
-        {
-          "src": "aleena-05.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women looking up at the sky in Portofino."
-        },
-        {
-          "src": "aleena-06.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women walking across the piazzetta of Portofino."
-        },
-        {
-          "src": "aleena-07.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Lunch by the harbour in Portofino."
-        },
-        {
-          "src": "aleena-08.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women walking down a narrow street in Portofino."
-        },
-        {
-          "src": "aleena-09.jpg",
-          "w": 1600,
-          "h": 900,
-          "alt": "Three women on a wooden boat in the harbour of Portofino."
+          "src": "serena-williams-still-03.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Serena Williams clenches her fist on the grass."
         }
       ],
       "instagram": "",
       "loops": {
-        "0": "aleena-loop.mp4"
+        "0": "serena-williams-loop.mp4"
       },
-      "mux": "ymFdSTudevLTLDVpL5x9i4vpuVk7zMRSHAo4NFKzpko",
-      "silent": true,
-      "aiPlaces": [
-        "Portofino, Italy",
-        "Santa Margherita Ligure, Italy"
-      ],
-      "aiDescription": "A fashion film for Aleena, a fashion label from Riyadh, Saudi Arabia, shot on the Italian Riviera for its summer collection, starring Saudi creators Alanoud Alfallaj, Daim Al-Gaw and @officialttot.",
-      "aiBrand": {
-        "name": "Aleena",
-        "url": "https://shopaleena.com",
-        "city": "Riyadh",
-        "country": "SA"
-      },
-      "aiKeywords": [
-        "fashion film",
-        "summer collection",
-        "Saudi fashion",
-        "Saudi creators",
-        "Italian Riviera"
-      ],
-      "aiTalent": [
+      "type": "Talent Film + Photographs",
+      "photos": [
         {
-          "handle": "alanoudalfallaj",
-          "name": "Alanoud Alfallaj"
-        },
-        {
-          "handle": "daimgaw",
-          "name": "Daim Al-Gaw"
-        },
-        {
-          "handle": "officialttot"
-        }
-      ]
-    },
-    {
-      "slug": "lacoste",
-      "title": "Lacoste",
-      "sub": "Grigor Dimitrov",
-      "place": "Paris",
-      "year": "2025",
-      "genre": "Fashion film",
-      "description": "A fashion film and portraits for Lacoste with Grigor Dimitrov.",
-      "about": [
-        "Lacoste",
-        "Grigor Dimitrov"
-      ],
-      "frames": [
-        {
-          "src": "lacoste-still-silla.jpg",
+          "src": "serena-williams-photo-01.jpg",
           "w": 1600,
           "h": 2000,
-          "alt": "Grigor Dimitrov reading a tennis book in a chair on the grass."
+          "alt": "Serena Williams serving at Queen's Club, London, her first match back on tour."
         }
       ],
-      "instagram": "",
-      "loops": {
-        "0": "lacoste-clip-pasto.mp4"
-      },
-      "type": "Fashion Film + Photographs",
-      "items": [
-        {
-          "src": "lacoste-photo-grigor-1.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "Grigor Dimitrov in a Lacoste headband, looking to the side."
-        },
-        {
-          "video": "lacoste-clip-pasto.mp4",
-          "w": 1200,
-          "h": 1500,
-          "poster": "lacoste-clip-pasto.jpg",
-          "alt": "Grigor Dimitrov reading a tennis book in a chair on the grass."
-        },
-        {
-          "src": "lacoste-photo-grigor-2.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "Grigor Dimitrov in a Lacoste headband, smiling."
-        },
-        {
-          "video": "lacoste-clip-cancha.mp4",
-          "w": 1200,
-          "h": 1500,
-          "poster": "lacoste-clip-cancha.jpg",
-          "alt": "Grigor Dimitrov warming up with a resistance band on a blue court."
-        },
-        {
-          "video": "lacoste-clip-banco.mp4",
-          "w": 1200,
-          "h": 1500,
-          "poster": "lacoste-clip-banco.jpg",
-          "alt": "Grigor Dimitrov on a courtside bench with his bag and a Lacoste towel."
-        }
-      ],
-      "homePair": [
-        {
-          "src": "lacoste-still-silla.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "Grigor Dimitrov reading a tennis book in a chair on the grass."
-        },
-        {
-          "src": "lacoste-photo-grigor-1.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "Grigor Dimitrov in a Lacoste headband, looking to the side."
-        }
-      ]
+      "creditVerb": "Filmed",
+      "mux": "Es00O3HqmO00muGOwTew8auZaHfC6N7VqKagF2TvOeB02U",
+      "poster": {
+        "src": "serena-williams-poster.jpg",
+        "w": 2000,
+        "h": 1500,
+        "alt": "Serena Williams in profile, backlit, at Queen's Club."
+      }
     },
     {
       "slug": "tsitsipas",
@@ -771,6 +575,202 @@
         "h": 1500,
         "alt": "A stadium scoreboard against a summer sky."
       }
+    },
+    {
+      "slug": "stella-artois",
+      "title": "Stella Artois",
+      "sub": "Marina Ruy Barbosa & Chico Lachowski",
+      "place": "",
+      "year": "2026",
+      "genre": "Commercial",
+      "description": "A scripted lifestyle commercial with Marina Ruy Barbosa and Chico Lachowski.",
+      "about": [
+        "Stella Artois",
+        "Marina Ruy Barbosa",
+        "Chico Lachowski"
+      ],
+      "videoRatio": "4/3",
+      "frames": [
+        {
+          "src": "stella-artois-handycam.jpg",
+          "w": 1200,
+          "h": 900,
+          "alt": "Marina Ruy Barbosa filming with a handycam in the stadium."
+        }
+      ],
+      "instagram": "",
+      "loops": {
+        "0": "stella-artois-loop.mp4"
+      },
+      "photos": [
+        {
+          "src": "35mm-02.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Rodrigo Santoro in white beside a mirror, shot on 35mm film."
+        },
+        {
+          "src": "35mm-04.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Chico Lachowski and Marina Ruy Barbosa in gold-splashed blazers, shot on 35mm film."
+        },
+        {
+          "src": "35mm-03.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Marina Ruy Barbosa in a white suit in the stadium seats, shot on 35mm film."
+        },
+        {
+          "src": "35mm-07.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Two Stella Artois bottles between white blazers, shot on 35mm film."
+        }
+      ],
+      "photosSub": "Marina Ruy Barbosa, Chico Lachowski & Rodrigo Santoro",
+      "photosOnFilm": true,
+      "type": "Commercial + Photographs",
+      "clips": [
+        {
+          "video": "stella-artois-clip-4.mp4",
+          "w": 1440,
+          "h": 1080,
+          "poster": "stella-artois-handycam.jpg",
+          "alt": "Marina Ruy Barbosa filming with a handycam in the stadium, and a Stella Artois toast."
+        },
+        {
+          "video": "stella-artois-clip-1.mp4",
+          "w": 1440,
+          "h": 1080,
+          "poster": "stella-artois-clip-1.jpg",
+          "alt": "Marina Ruy Barbosa with a Stella Artois in a lounge bar."
+        },
+        {
+          "video": "stella-artois-clip-2.mp4",
+          "w": 1440,
+          "h": 1080,
+          "poster": "stella-artois-clip-2.jpg",
+          "alt": "Chico Lachowski getting ready in a hotel room."
+        },
+        {
+          "video": "stella-artois-clip-3.mp4",
+          "w": 1440,
+          "h": 1080,
+          "poster": "stella-artois-clip-3.jpg",
+          "alt": "Marina Ruy Barbosa and Chico Lachowski in empty stadium seats."
+        }
+      ]
+    },
+    {
+      "slug": "aleena",
+      "title": "Aleena",
+      "sub": "Summer Collection",
+      "place": "",
+      "year": "2026",
+      "genre": "Fashion film",
+      "type": "Fashion Film",
+      "home": false,
+      "description": "A fashion film for Aleena's summer collection, shot on the Italian Riviera.",
+      "about": [
+        "Aleena",
+        "Summer Collection 2026",
+        "Italian Riviera"
+      ],
+      "videoRatio": "16/9",
+      "frames": [
+        {
+          "src": "aleena-01.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "A woman at a shuttered window in Portofino."
+        },
+        {
+          "src": "aleena-02.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Two women choosing dresses in a dressing room."
+        },
+        {
+          "src": "aleena-03.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women laughing with gelato in Portofino."
+        },
+        {
+          "src": "aleena-04.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Two women in a red vintage convertible by the sea."
+        },
+        {
+          "src": "aleena-05.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women looking up at the sky in Portofino."
+        },
+        {
+          "src": "aleena-06.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women walking across the piazzetta of Portofino."
+        },
+        {
+          "src": "aleena-07.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Lunch by the harbour in Portofino."
+        },
+        {
+          "src": "aleena-08.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women walking down a narrow street in Portofino."
+        },
+        {
+          "src": "aleena-09.jpg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Three women on a wooden boat in the harbour of Portofino."
+        }
+      ],
+      "instagram": "",
+      "loops": {
+        "0": "aleena-loop.mp4"
+      },
+      "mux": "ymFdSTudevLTLDVpL5x9i4vpuVk7zMRSHAo4NFKzpko",
+      "silent": true,
+      "aiPlaces": [
+        "Portofino, Italy",
+        "Santa Margherita Ligure, Italy"
+      ],
+      "aiDescription": "A fashion film for Aleena, a fashion label from Riyadh, Saudi Arabia, shot on the Italian Riviera for its summer collection, starring Saudi creators Alanoud Alfallaj, Daim Al-Gaw and @officialttot.",
+      "aiBrand": {
+        "name": "Aleena",
+        "url": "https://shopaleena.com",
+        "city": "Riyadh",
+        "country": "SA"
+      },
+      "aiKeywords": [
+        "fashion film",
+        "summer collection",
+        "Saudi fashion",
+        "Saudi creators",
+        "Italian Riviera"
+      ],
+      "aiTalent": [
+        {
+          "handle": "alanoudalfallaj",
+          "name": "Alanoud Alfallaj"
+        },
+        {
+          "handle": "daimgaw",
+          "name": "Daim Al-Gaw"
+        },
+        {
+          "handle": "officialttot"
+        }
+      ]
     },
     {
       "slug": "radisson-collection",
