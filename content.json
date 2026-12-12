@@ -539,7 +539,7 @@
       ],
       "instagram": "",
       "loops": {
-        "0": "stella-artois-loop.mp4"
+        "0": "stella-artois-loop-handycam.mp4"
       },
       "photos": [
         {
@@ -599,7 +599,13 @@
           "poster": "stella-artois-clip-3.jpg",
           "alt": "Marina Ruy Barbosa and Chico Lachowski in empty stadium seats."
         }
-      ]
+      ],
+      "homePoster": {
+        "src": "stella-artois-home.jpg",
+        "w": 1280,
+        "h": 800,
+        "alt": "Marina Ruy Barbosa raising a handycam in the stadium."
+      }
     },
     {
       "slug": "tsitsipas",
