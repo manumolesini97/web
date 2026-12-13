@@ -1085,4 +1085,7 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   .ab2.no-photo .ab2-bio { max-width: max(34em, min(57.6vw, 970px)); }
   .ab2.no-photo .ab2-bio p { font-size: clamp(21px, 2.02vw, 34px); max-width: none; }
   .ab2.no-photo .ab2-row { order: 1; max-width: max(17em, min(36vw, 606px)); }
+  /* La bio arranca más cerca de mi nombre (13/12/2026, pedido mío): había mucho espacio entre mi logo y el texto.
+     Ahora esa distancia es un 30 % más corta (en una laptop de 1440, de unos 90 a unos 63 px). */
+  .ab2.no-photo { padding-top: clamp(20px, 4.6vh, 50px); }
 }
