@@ -1075,17 +1075,24 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
    El 13/12 probé varias cosas. El About en dos mitades (la bio a la izquierda; fotos, nombres y mail a la derecha)
    no me convenció: prefiero el texto al medio. La columna al 72 % del ancho de la pantalla me gustó,
    pero el texto quedaba mejor un 20 % menos ancho. Quedó así, desde 880 px de ancho:
-   - La bio va primero, al centro: 58 % de la pantalla (nunca más angosta que antes; tope de 970 px) y la letra en 29 px
-     en una laptop de 1440 (antes, 28).
-   - Mis dos fotos van abajo de la bio, al centro y más chicas (36 % de la pantalla), mirándose.
+   - La bio va primero, al centro: 58 % de la pantalla (nunca más angosta que antes; tope de 970 px).
+   - Mis dos fotos van abajo de la bio, al centro y chicas, mirándose.
      Antes iban arriba, del ancho de la bio: lo primero que se veía eran dos fotos mías y la bio quedaba cortada.
+   - Todo entra en una pantalla, también mi mail (pedido mío): la letra de la bio bajó a 20 px en una laptop de 1440
+     (antes 29), las fotos a 179 px cada una, los nombres a 17 px y el mail a 36 px, con menos espacio entre bloques.
    En el celu no cambia nada: las fotos siguen arriba, como las aprobé. */
 @media (min-width: 880px) {
-  .ab2.no-photo .ab2-text { max-width: none; }
+  .ab2.no-photo .ab2-text { max-width: none; gap: clamp(16px, 3.2vh, 30px); }
   .ab2.no-photo .ab2-bio { max-width: max(34em, min(57.6vw, 970px)); }
-  .ab2.no-photo .ab2-bio p { font-size: clamp(21px, 2.02vw, 34px); max-width: none; }
-  .ab2.no-photo .ab2-row { order: 1; max-width: max(17em, min(36vw, 606px)); }
-  /* La bio arranca más cerca de mi nombre (13/12/2026, pedido mío): había mucho espacio entre mi logo y el texto.
-     Ahora esa distancia es un 30 % más corta (en una laptop de 1440, de unos 90 a unos 63 px). */
-  .ab2.no-photo { padding-top: clamp(20px, 4.6vh, 50px); }
+  .ab2.no-photo .ab2-bio p { font-size: clamp(18px, 1.4vw, 23px); line-height: 1.42; max-width: none; }
+  .ab2.no-photo .ab2-row { order: 1; max-width: clamp(300px, 26vw, 440px); }
+  /* La bio arranca más cerca de mi nombre (13/12/2026, pedido mío): había mucho espacio entre mi logo y el texto. */
+  .ab2.no-photo { padding-top: clamp(18px, 4.2vh, 44px); padding-bottom: 10px; }
+  .ab3-clients { padding-top: clamp(16px, 3.2vh, 30px); padding-bottom: 0; }
+  .ab3-clients h2 { margin-bottom: 10px; }
+  .names-line { font-size: clamp(15px, 1.18vw, 18px); line-height: 1.65; }
+  .ab3-contact { padding-top: clamp(16px, 3.2vh, 28px); padding-bottom: clamp(14px, 2.6vh, 26px); }
+  .ab3-contact .ab3-mail { font-size: clamp(26px, 2.5vw, 40px); }
+  .ab3-contact .ab3-actions { margin-top: 12px; }
+  .view-about .foot { padding-top: 10px; padding-bottom: 16px; }
 }
