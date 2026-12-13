@@ -516,7 +516,11 @@
     },
     {
       "slug": "stella-artois",
-      "title": "Stella Artois",
+      "title": "Stella Artois × GQ Brasil",
+      "titleLines": [
+        "Stella Artois",
+        "× GQ Brasil"
+      ],
       "sub": "Marina Ruy Barbosa & Chico Lachowski",
       "place": "",
       "year": "2026",
@@ -524,6 +528,7 @@
       "description": "A scripted lifestyle commercial with Marina Ruy Barbosa and Chico Lachowski.",
       "about": [
         "Stella Artois",
+        "GQ Brasil",
         "Marina Ruy Barbosa",
         "Chico Lachowski"
       ],
