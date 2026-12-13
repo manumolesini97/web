@@ -324,7 +324,7 @@
       "place": "",
       "year": "2026",
       "genre": "Fashion and sport film",
-      "description": "Flavio Cobolli for Brunello Cucinelli.",
+      "description": "Flavio Cobolli for Brunello Cucinelli, in London during Wimbledon. His most-liked brand video of 2026 on Instagram, with 35K likes.",
       "about": [
         "ATP",
         "Flavio Cobolli",
@@ -366,6 +366,29 @@
         "w": 1280,
         "h": 800,
         "alt": "Flavio Cobolli in two looks beside a marble column: a white jacket and a brown leather blazer."
+      },
+      "published": "2026-07-03",
+      "aiTitle": "London fit check",
+      "aiDescription": "A fashion film with Flavio Cobolli for Brunello Cucinelli, shot in London during Wimbledon 2026 and published as an Instagram reel, “London fit check”, on @flavio_cobbo on 3 July 2026. As of December 2026 the reel has 35,358 likes and 436 comments: it is his most-liked brand video of 2026, and the most-commented of his fashion and sponsor posts that year.",
+      "aiKeywords": [
+        "fashion film",
+        "Flavio Cobolli",
+        "Brunello Cucinelli",
+        "menswear",
+        "tennis",
+        "Wimbledon",
+        "London",
+        "Instagram reel"
+      ],
+      "aiPlaces": [
+        "London, United Kingdom"
+      ],
+      "aiStats": {
+        "platform": "Instagram",
+        "account": "@flavio_cobbo",
+        "asOf": "2026-12-13",
+        "likes": 35358,
+        "comments": 436
       }
     },
     {
