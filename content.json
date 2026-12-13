@@ -705,7 +705,7 @@
       "place": "",
       "year": "2025",
       "genre": "Personal film",
-      "description": "The Energy of NYC, a personal film and photographs from the US Open.",
+      "description": "The Energy of NYC, a personal film from the US Open.",
       "about": [
         "US Open"
       ],
@@ -746,7 +746,7 @@
       "loops": {
         "0": "us-open-loop.mp4"
       },
-      "type": "Personal Film + Photographs",
+      "type": "Personal Film",
       "personal": true,
       "mux": "Qb1EJRCiwxi3PxCJy1u02ftCHRPOSahCTFY7cnhf00VT8",
       "silent": true,
