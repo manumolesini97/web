@@ -1071,37 +1071,16 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   html[data-proj="h"] .p-count, html[data-proj="h"] .p-progress, html[data-proj="h"] .p-ahead { display: none; }
 }
 
-/* ---------- About en dos mitades, en la compu (13/12/2026, en prueba: pedí verla) ----------
-   Mi About era una columna al centro: mucho blanco a los costados, y había que bajar para ver los nombres y el mail.
-   Desde 1100 px de ancho: a la izquierda, la bio; a la derecha, mis dos fotos (una al lado de la otra,
-   mirándose: ese es el sentido), los nombres y el mail con su etiqueta. Entra todo en una pantalla.
-   Mis fotos quedan más chicas (el 04/12 pedí que no se vean tan grandes). En el celu y en la tablet sigue la columna.
-   Para volver a la columna de antes alcanza con borrar este bloque. */
-@media (min-width: 1100px) {
-  .view-about:not([hidden]) {
-    display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    grid-template-rows: 1fr auto auto auto 1.35fr auto; /* aire arriba y abajo: el bloque queda apenas más arriba del medio */
-    column-gap: clamp(44px, 5.4vw, 88px);
-    /* En monitores enormes no se estira más de 1900 px: mis fotos miden 960 px y se verían blandas. */
-    padding: clamp(16px, 3vh, 36px) max(var(--gutter), calc((100% - 1900px) / 2)) 0;
-  }
-  .view-about .ab2, .view-about .ab2-text { display: contents; }
-  /* Aire a la izquierda de la bio (13/12/2026, pedido mío): estaba muy pegada al borde de la pantalla.
-     Ahora su margen es parecido al espacio entre las dos mitades. Las fotos siguen alineadas con el menú. */
-  .view-about .ab2.no-photo .ab2-bio {
-    grid-column: 1; grid-row: 2 / span 4; align-self: start; width: 100%; max-width: none; min-width: 0;
-    padding-left: clamp(24px, 3.2vw, 56px);
-  }
-  .view-about .ab2.no-photo .ab2-bio p { font-size: clamp(21px, 1.9vw, 30px); max-width: 24.5em; }
-  /* La primera línea de la bio arranca a la altura del borde de arriba de mis fotos. */
-  .view-about .ab2.no-photo .ab2-bio p:first-child { margin-top: -0.33em; }
-  .view-about .ab2.no-photo .ab2-row { grid-column: 2; grid-row: 2; width: 100%; max-width: none; gap: 10px; }
-  .view-about .ab3-clients { grid-column: 2; grid-row: 3; max-width: none; margin: clamp(22px, 3.6vh, 36px) 0 0; padding: 0; text-align: left; }
-  .view-about .ab3-clients h2 { margin: 0 0 10px; text-align: left; }
-  .view-about .names-line { max-width: none; margin: 0; text-align: left; font-size: clamp(14px, 1.08vw, 17px); line-height: 1.75; }
-  .view-about .ab3-contact { grid-column: 2; grid-row: 4; max-width: none; margin: clamp(22px, 3.6vh, 36px) 0 0; padding: 0; align-items: flex-start; text-align: left; }
-  .view-about .ab3-base { margin-bottom: 10px; }
-  .view-about .ab3-contact .ab3-mail { font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.01em; }
-  .view-about .ab3-contact .ab3-actions { justify-content: flex-start; margin-top: 12px; gap: 8px 18px; }
-  .view-about .foot { grid-column: 1 / -1; grid-row: 6; }
+/* ---------- About: la columna al centro, más ancha en la compu (13/12/2026, pedido mío) ----------
+   El 13/12 probé el About en dos mitades (la bio a la izquierda; mis fotos, los nombres y el mail a la derecha)
+   y no me convenció: prefiero el texto al medio, como antes. Lo que no me gustaba era el blanco a los costados.
+   La columna usaba el 59 % del ancho de la pantalla; ahora usa el 72 %. Mis fotos crecen con ella y la letra
+   de la bio sube un poco (de 28 a 32 px en una laptop de 1440), así los renglones no quedan demasiado largos.
+   Tope de 1212 px (desde una laptop de 16 pulgadas): mis dos fotos miden 960 px, y más grandes ya se verían
+   blandas en una pantalla retina. Nunca queda más angosta que antes, y en el celu no cambia nada. */
+@media (min-width: 880px) {
+  .ab2.no-photo .ab2-text { max-width: none; }
+  .ab2.no-photo .ab2-bio, .ab2.no-photo .ab2-row { max-width: max(34em, min(72vw, 1212px)); }
+  .ab2.no-photo .ab2-bio p { font-size: clamp(21px, 2.2vw, 37px); max-width: none; }
+  .names-line { max-width: max(44em, min(72vw, 1212px)); }
 }
