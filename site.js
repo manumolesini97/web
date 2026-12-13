@@ -173,9 +173,38 @@
     b.addEventListener('click', function () { go(slugs.indexOf(b.parentNode.dataset.slug)); });
   });
 
+  /* ---------- Las letras del About, listas antes de abrirlo (13/12/2026) ----------
+     La bio va en Cormorant Garamond y el mail en Aspekta, y el navegador recién baja una letra cuando la necesita.
+     La primera vez que se abría el About, el texto salía un instante en la letra de reserva (más grande) y después
+     cambiaba a la suya. Ahora esas letras se bajan apenas carga la portada, o antes si alguien va hacia el menú.
+     Y si el About se abre antes de que lleguen, espera a sus letras (2 s como mucho) y entra con un fundido corto. */
+  var aboutFonts = ['500 16px "Cormorant Garamond"', 'italic 500 16px "Cormorant Garamond"', '400 16px "Aspekta"'];
+  var aboutDressed = !(d.fonts && d.fonts.load && window.Promise);
+  var aboutLoading = null;
+  function warmAbout() {
+    if (aboutDressed || aboutLoading) return aboutLoading;
+    function dressed() { aboutDressed = true; }
+    aboutLoading = Promise.all(aboutFonts.map(function (f) { return d.fonts.load(f); })).then(dressed, dressed);
+    return aboutLoading;
+  }
+  function holdAbout() {
+    var v = views.about;
+    if (!v || aboutDressed) return;
+    var shown = false;
+    function reveal() { if (shown) return; shown = true; v.classList.remove('fonts-wait'); }
+    v.classList.add('fonts-wait');
+    warmAbout().then(reveal);
+    setTimeout(reveal, 2000);
+  }
+  window.addEventListener('load', function () { setTimeout(warmAbout, 400); });
+  $$('a[href="#about"], a[href="#contact"]').forEach(function (a) {
+    ['pointerenter', 'touchstart', 'focus'].forEach(function (ev) { a.addEventListener(ev, warmAbout, { passive: true }); });
+  });
+
   /* ---------- Vistas ---------- */
   var app = $('#app');
   function show(name) {
+    if (name === 'about') holdAbout();
     current = name;
     Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
     /* Menú de tres (04/12/2026): solo Work y About se marcan. Work abierta dice "Work –". */
