@@ -1081,17 +1081,22 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
    - Todo entra en una pantalla, también mi mail (pedido mío): la letra de la bio bajó a 20 px en una laptop de 1440
      (antes 29), las fotos a 222 px cada una, los nombres a 17 px y el mail a 36 px, con menos espacio entre bloques.
    - Todo es simétrico (soy muy simétrica en mi estilo): un solo eje, el del medio. La bio también va centrada, con
-     renglones parejos (antes iba alineada a la izquierda y el resto al centro), y el bloque entero queda centrado
-     en la pantalla, con el mismo aire arriba y abajo y el pie al fondo. Probé un tríptico (una foto a cada lado
+     renglones parejos (antes iba alineada a la izquierda y el resto al centro). Probé un tríptico (una foto a cada lado
      de la bio) y lo descarté: una foto clara de un lado y una oscura del otro no se ve simétrico.
+   - Las fotos van cerca de mi logo (pedido mío, 13/12 a la noche: "hay mucho gap"). Antes el bloque entero se
+     centraba en la pantalla, con el mismo aire arriba y abajo: en una ventana alta, las fotos quedaban lejísimos
+     del logo (208 px en una de 1000 × 1200). Ahora el bloque arranca abajo del logo, siempre a la misma distancia
+     (la misma que hay entre las fotos y la bio), y el aire que sobra queda abajo, antes del pie.
    En el celu no cambia nada: las fotos siguen arriba, como las aprobé. */
 @media (min-width: 880px) {
-  /* El bloque, centrado en la pantalla: un espacio flexible arriba y el pie, que crece, abajo. */
+  /* El bloque arranca abajo del logo y el pie, que crece, queda al fondo de la pantalla. */
   .view-about:not([hidden]) { display: flex; flex-direction: column; }
-  .view-about::before { content: ""; flex: 1 1 0; }
   .view-about > .ab2, .view-about > .ab3-block { width: 100%; flex: 0 0 auto; }
-  .view-about .foot { flex: 1.25 0 auto; align-items: flex-end; padding-top: 8px; padding-bottom: 12px; }
-  .ab2.no-photo { padding-top: clamp(12px, 2vh, 26px); padding-bottom: 0; }
+  .view-about .foot { flex: 1 0 auto; align-items: flex-end; padding-top: 8px; padding-bottom: 12px; }
+  /* Del logo a las fotos, el mismo blanco que de las fotos a la bio (medido de letra a foto): 25 px en una laptop de 1440.
+     Es el espacio entre fotos y bio (el "gap" de abajo) menos 13 px: los 15 px en blanco que ya trae la cabecera
+     abajo de las letras del logo y los 4 de .ab2-text, menos los 6 que la primera línea de la bio deja arriba de sus letras. */
+  .ab2.no-photo { padding-top: calc(clamp(14px, 2.4vh, 28px) - 13px); padding-bottom: 0; }
   .ab2.no-photo .ab2-text { max-width: none; gap: clamp(14px, 2.4vh, 28px); }
   .ab2.no-photo .ab2-bio { max-width: clamp(560px, 49vw, 740px); text-align: center; }
   .ab2.no-photo .ab2-bio p { font-size: clamp(18px, 1.42vw, 23.5px); line-height: 1.42; max-width: none; margin-bottom: 0.62em; text-wrap: balance; }
