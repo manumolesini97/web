@@ -673,34 +673,38 @@
     });
   });
 
-  /* ---------- Portada B, en prueba (13/12/2026, idea de Manu) ----------
-     "Home B", en el menú de la versión de revisión, prende y apaga el still que asoma al lado de cada frame
-     (data-peek="1" en <html>), para comparar rápido con la portada de hoy. La web publicada no trae el botón.
+  /* ---------- Portada B y C, en prueba (13/12/2026, idea de Manu) ----------
+     "Home A B C", en el menú de la versión de revisión, cambia entre la portada de hoy (A) y las dos en prueba:
+     B, con un still al lado de cada frame que se esfuma suave al final, y C, con ese still entero
+     (data-peek="b" o "c" en <html>). La web publicada no trae el selector.
      Recuerda la elección en este navegador, si se puede, para que al recargar la preview siga en la que estaba. */
   var homeTest = $('#home-test');
-  function setPeek(on) {
-    if (on) {
-      /* Los stills que asoman se bajan recién ahora, y cada uno entra con un fundido corto cuando llega. */
+  function setPeek(mode) {
+    if (mode === 'b' || mode === 'c') {
+      /* Los stills se bajan recién ahora, y cada uno entra con un fundido corto cuando llega. */
       $$('.hero-peek img[data-src]').forEach(function (im) {
         im.addEventListener('load', function () { im.classList.add('is-in'); });
         im.setAttribute('src', im.getAttribute('data-src'));
         im.removeAttribute('data-src');
       });
-      root.setAttribute('data-peek', '1');
+      root.setAttribute('data-peek', mode);
     } else {
+      mode = 'a';
       root.removeAttribute('data-peek');
     }
-    if (homeTest) homeTest.setAttribute('aria-pressed', on ? 'true' : 'false');
-    try { window.localStorage.setItem('mm-home-test', on ? 'b' : 'a'); } catch (e) {}
+    $$('button', homeTest).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-home-test') === mode ? 'true' : 'false'); });
+    try { window.localStorage.setItem('mm-home-test', mode); } catch (e) {}
   }
   if (homeTest) {
     var keptPeek = null;
     try { keptPeek = window.localStorage.getItem('mm-home-test'); } catch (e) {}
-    /* Solo en la compu: en el celu la portada B no existe y no hace falta bajar sus stills. */
-    if (keptPeek === 'b' && wide && wide.matches) setPeek(true);
-    homeTest.addEventListener('click', function () {
-      setPeek(root.getAttribute('data-peek') !== '1');
-      if (current !== 'films') location.hash = 'films'; else place();
+    /* Solo en la compu: en el celu las portadas en prueba no existen y no hace falta bajar sus stills. */
+    if ((keptPeek === 'b' || keptPeek === 'c') && wide && wide.matches) setPeek(keptPeek);
+    $$('button', homeTest).forEach(function (b) {
+      b.addEventListener('click', function () {
+        setPeek(b.getAttribute('data-home-test'));
+        if (current !== 'films') location.hash = 'films'; else place();
+      });
     });
   }
 
