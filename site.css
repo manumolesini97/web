@@ -590,6 +590,12 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
 }
 .ab3-contact .ig { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+/* Dónde estoy basada: una etiqueta arriba de mi mail, igual que "Selected clients & talent" (13/12/2026, elegido por mí).
+   Es un dato práctico y va donde me buscan para contratarme. Antes iba arriba de la bio y se repetía en el pie. */
+.ab3-base {
+  margin: 0 0 clamp(10px, 1.6vh, 14px);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
 
 /* ---------- Clients & talent: una línea clara y quieta, como el Info de Henrik (09/12/2026) ----------
    Reemplaza la tirita que corría (04/12). Chica y en minúscula, para no volver a la lista grande con barras de Massek. */
@@ -671,7 +677,6 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
    El texto de la bio queda alineado a la izquierda dentro de su columna centrada, porque un párrafo largo centrado se lee peor. */
 .ab2.no-photo { justify-items: center; }
 .ab2.no-photo .ab2-text { width: 100%; max-width: 900px; align-items: center; }
-.ab2.no-photo .ab2-head { text-align: center; }
 .ab2.no-photo .ab2-bio, .ab2.no-photo .ab2-row { width: 100%; font-size: clamp(19px, 1.75vw, 25px); max-width: 34em; }
 .ab3-clients h2 { text-align: center; }
 @media (max-width: 879px) {
@@ -789,8 +794,7 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 
 /* ---------- Sin mi nombre grande en el About (04/12/2026, pedido mío) ----------
    En el celu mi nombre se repetía tres veces seguidas: el logo de arriba, el título y el comienzo de la bio.
-   El título queda oculto (para Google y las AIs) y el About arranca con mi rol y la bio. */
-.ab2-head { position: relative; }
+   El título queda oculto (para Google y las AIs) y el About arranca con la bio. */
 .ab2.no-photo .ab2-role { margin-top: 0; }
 
 /* ---------- La cabecera (04/12/2026) ----------
@@ -798,22 +802,11 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
    Decidido por mí, el mismo día: mi nombre vuelve a la izquierda y Work +, About y Contact van juntos a la derecha,
    en la compu y en el celu. */
 
-/* ---------- Quién soy y dónde, arriba del About (04/12/2026, pedido mío) ----------
-   Claro y grande, como el "Paris based. Worldwide reach." de Flo Pernet, pero con mis palabras
-   y en la letra de mi bio, con dos palabras en itálica. */
-.ab2-claim {
-  margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500;
-  font-size: clamp(30px, 3.3vw, 48px); line-height: 1.12; letter-spacing: -0.005em; text-wrap: balance;
-}
-.ab2-claim i { font-style: italic; }
+/* ---------- Quién soy y dónde (04/12/2026) → con mi mail (13/12/2026, elegido por mí) ----------
+   "Director & Photographer." y "London based. Worldwide reach." iban grandes arriba de la bio, como el
+   "Paris based. Worldwide reach." de Flo Pernet. El 13/12 salieron de ahí: mis roles ya están en la primera frase
+   de la bio, y "London based. Worldwide reach." pasó a ser la etiqueta de mi mail (.ab3-base, más abajo). */
 
-.ab2-claim > span { display: block; text-wrap: balance; }
-
-/* ---------- "London based. Worldwide reach." más chico que mi rol (04/12/2026, pedido mío) ----------
-   "Director & Photographer." manda; la segunda línea queda como bajada, a unos dos tercios de su tamaño. */
-.ab2-claim > span:last-child { font-size: clamp(22px, 2.15vw, 31px); line-height: 1.2; margin-top: 0.3em; }
-/* La bajada, toda en itálica (04/12/2026, pedido mío). */
-.ab2-claim > span:last-child { font-style: italic; }
 /* La cita de The Athletic, en itálica y siguiendo el texto (04/12/2026, pedido mío).
    "bite-size" no se corta en el guion, y "Italian cinema" va junto, para que ninguna palabra quede sola abajo. */
 .ab2-bio .q { font-style: italic; }
@@ -1080,11 +1073,10 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
 
 /* ---------- About en dos mitades, en la compu (13/12/2026, en prueba: pedí verla) ----------
    Mi About era una columna al centro: mucho blanco a los costados, y había que bajar para ver los nombres y el mail.
-   Desde 1100 px de ancho: a la izquierda, la frase y la bio; a la derecha, mis dos fotos (una al lado de la otra,
-   mirándose: ese es el sentido), los nombres y el mail. Entra todo en una pantalla.
-   Mis fotos quedan más chicas (el 04/12 pedí que no se vean tan grandes). En el celu y en la tablet no cambia nada.
+   Desde 1100 px de ancho: a la izquierda, la bio; a la derecha, mis dos fotos (una al lado de la otra,
+   mirándose: ese es el sentido), los nombres y el mail con su etiqueta. Entra todo en una pantalla.
+   Mis fotos quedan más chicas (el 04/12 pedí que no se vean tan grandes). En el celu y en la tablet sigue la columna.
    Para volver a la columna de antes alcanza con borrar este bloque. */
-.ab2-copy { display: contents; }
 @media (min-width: 1100px) {
   .view-about:not([hidden]) {
     display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
@@ -1094,19 +1086,16 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
     padding: clamp(16px, 3vh, 36px) max(var(--gutter), calc((100% - 1900px) / 2)) 0;
   }
   .view-about .ab2, .view-about .ab2-text { display: contents; }
-  .view-about .ab2-copy {
-    grid-column: 1; grid-row: 2 / span 4; align-self: start; min-width: 0;
-    display: flex; flex-direction: column; gap: clamp(14px, 2.4vh, 24px);
-  }
-  .view-about .ab2.no-photo .ab2-head { text-align: left; }
-  .view-about .ab2-claim > span:last-child { margin-top: -0.18em; font-size: clamp(21px, 1.8vw, 28px); line-height: 1.1; }
-  .view-about .ab2.no-photo .ab2-bio { width: 100%; max-width: none; }
+  .view-about .ab2.no-photo .ab2-bio { grid-column: 1; grid-row: 2 / span 4; align-self: start; width: 100%; max-width: none; min-width: 0; }
   .view-about .ab2.no-photo .ab2-bio p { font-size: clamp(21px, 1.9vw, 30px); max-width: 24.5em; }
+  /* La primera línea de la bio arranca a la altura del borde de arriba de mis fotos. */
+  .view-about .ab2.no-photo .ab2-bio p:first-child { margin-top: -0.33em; }
   .view-about .ab2.no-photo .ab2-row { grid-column: 2; grid-row: 2; width: 100%; max-width: none; gap: 10px; }
   .view-about .ab3-clients { grid-column: 2; grid-row: 3; max-width: none; margin: clamp(22px, 3.6vh, 36px) 0 0; padding: 0; text-align: left; }
   .view-about .ab3-clients h2 { margin: 0 0 10px; text-align: left; }
   .view-about .names-line { max-width: none; margin: 0; text-align: left; font-size: clamp(14px, 1.08vw, 17px); line-height: 1.75; }
   .view-about .ab3-contact { grid-column: 2; grid-row: 4; max-width: none; margin: clamp(22px, 3.6vh, 36px) 0 0; padding: 0; align-items: flex-start; text-align: left; }
+  .view-about .ab3-base { margin-bottom: 10px; }
   .view-about .ab3-contact .ab3-mail { font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.01em; }
   .view-about .ab3-contact .ab3-actions { justify-content: flex-start; margin-top: 12px; gap: 8px 18px; }
   .view-about .foot { grid-column: 1 / -1; grid-row: 6; }

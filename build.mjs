@@ -45,12 +45,14 @@ const vidAttrs = (v) => [v.mux ? `data-mux="${esc(v.mux)}"` : '', v.video ? `dat
 // Mi nombre: serif angosta en mayúsculas, con la inicial de cada palabra en itálica (las M M, que también son mi monograma).
 const wordmark = (name) => name.split(' ').map((w) => `<i>${esc(w.charAt(0))}</i>${esc(w.slice(1))}`).join(' ');
 
+// "Based in London, working worldwide" salió del pie (13/12/2026, pedido mío): dónde estoy basada se dice una sola vez,
+// en el About, como etiqueta arriba de mi mail ("London based. Worldwide reach.").
 const foot = `<footer class="foot">
 <span>All films and photographs © ${esc(site.name)}</span>
-<span>Based in London, working worldwide</span>
 </footer>`;
 
 // ---------- La cinta: quién soy, dónde trabajo y para qué estoy disponible ----------
+// Salió de la portada (13/12/2026, pedido mío). Se dibuja solo si content.json trae "ticker": hoy no lo trae.
 const tape = site.ticker
   ? [...site.ticker.map((t) => `<span>${esc(t)}</span>`), site.status ? `<span><b>${esc(site.status)}</b></span>` : ''].join('')
   : '';
@@ -517,16 +519,10 @@ ${site.aboutStrip || site.aboutPolaroids || site.aboutPhotos ? '' : site.aboutPh
 <!-- Mi nombre grande salió del About (04/12/2026, pedido mío): ya estaba en el logo de arriba y al empezar la bio. Queda oculto, para Google y las AIs. -->
 <h1 class="sr-only">${esc(site.name)}</h1>
 ${site.aboutPhotos ? `<!-- Mis fotos en una tirita horizontal, arriba de todo en el About (04/12/2026, pedido mío). -->\n<div class="ab2-row">${site.aboutPhotos.map((p) => `<figure class="ab2-row-photo">${img(p, '', false)}</figure>`).join('')}</div>` : site.aboutPolaroids ? `<!-- Mis polaroids reales (Labbet), chicas, derechas y en hilerita, como la tira de Henrik (04/12/2026). -->\n<div class="polas">${site.aboutPolaroids.map((p) => `<figure class="pola">${img(p, '', false)}</figure>`).join('')}</div>` : site.aboutStrip ? `<figure class="ab2-strip">${img(site.aboutStrip, '', false)}</figure>` : ''}
-<!-- La frase y la bio van juntas en un bloque (13/12/2026): en la compu es la mitad izquierda del About; en el celu no cambia nada. -->
-<div class="ab2-copy">
-<div class="ab2-head">
-<!-- Quién soy y dónde, claro y grande, arriba de la bio (04/12/2026, pedido mío, con la claridad del Info de Flo Pernet pero con mis palabras). -->
-<!-- "Director & Photographer." salió (13/12/2026, pedido mío): la bio nueva ya abre con mis roles (director, DP and photographer). -->
-<p class="ab2-claim"><span><i>London</i> based. <i>Worldwide</i> reach.</span></p>
-</div>
+<!-- La bio abre directo con mi nombre (13/12/2026, pedido mío). Antes tenía arriba "Director & Photographer." y "London based. Worldwide reach.":
+     mis roles ya están en la primera frase de la bio, y dónde estoy basada pasó abajo, como etiqueta de mi mail. -->
 <div class="ab2-bio">
 ${(site.bioAbout || site.bio).map((p) => `<p>${esc(p).replace(/(\w+)-(\w+)/g, '<span class="nb">$1-$2</span>').replace(/“([^”]*)”/g, '<em class="q">“$1”</em>')}</p>`).join('\n')}
-</div>
 </div>
 </div>
 </div>
@@ -541,7 +537,10 @@ ${
 }
 <div class="ab3-block ab3-contact" id="contact">
 <h2 class="sr-only">Contact</h2>
-<!-- El mail al medio, en Aspekta (la letra del mail de Samba), al 75 % del tamaño del de Massek. Sin frase ni etiqueta (04/12/2026). -->
+<!-- Dónde estoy basada, como etiqueta arriba de mi mail (13/12/2026, elegido por mí). Mismo estilo que "Selected clients & talent".
+     Antes iba arriba de la bio, pegada a "her home is the world", y se repetía en el pie. -->
+<p class="ab3-base">London based. Worldwide reach.</p>
+<!-- El mail, en Aspekta (la letra del mail de Samba), al 75 % del tamaño del de Massek (04/12/2026). -->
 <a class="ab3-mail" href="mailto:${site.email}">${site.email}</a>
 <div class="ab3-actions">
 <button type="button" class="pill-btn" id="copy" data-copy="${site.email}">Copy address</button>
