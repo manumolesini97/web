@@ -1071,20 +1071,18 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   html[data-proj="h"] .p-count, html[data-proj="h"] .p-progress, html[data-proj="h"] .p-ahead { display: none; }
 }
 
-/* ---------- About: la columna al centro, más ancha en la compu (13/12/2026, pedido mío) ----------
-   El 13/12 probé el About en dos mitades (la bio a la izquierda; mis fotos, los nombres y el mail a la derecha)
-   y no me convenció: prefiero el texto al medio, como antes. Lo que no me gustaba era el blanco a los costados.
-   La columna usaba el 59 % del ancho de la pantalla; ahora usa el 72 %. Mis fotos crecen con ella y la letra
-   de la bio sube un poco (de 28 a 32 px en una laptop de 1440), así los renglones no quedan demasiado largos.
-   Tope de 1212 px (desde una laptop de 16 pulgadas): mis dos fotos miden 960 px, y más grandes ya se verían
-   blandas en una pantalla retina. Nunca queda más angosta que antes, y en el celu no cambia nada. */
+/* ---------- About en la compu: la bio primero y mis fotos abajo, más chicas (13/12/2026, pedido mío) ----------
+   El 13/12 probé varias cosas. El About en dos mitades (la bio a la izquierda; fotos, nombres y mail a la derecha)
+   no me convenció: prefiero el texto al medio. La columna al 72 % del ancho de la pantalla me gustó,
+   pero el texto quedaba mejor un 20 % menos ancho. Quedó así, desde 880 px de ancho:
+   - La bio va primero, al centro: 58 % de la pantalla (nunca más angosta que antes; tope de 970 px) y la letra en 29 px
+     en una laptop de 1440 (antes, 28).
+   - Mis dos fotos van abajo de la bio, al centro y más chicas (36 % de la pantalla), mirándose.
+     Antes iban arriba, del ancho de la bio: lo primero que se veía eran dos fotos mías y la bio quedaba cortada.
+   En el celu no cambia nada: las fotos siguen arriba, como las aprobé. */
 @media (min-width: 880px) {
   .ab2.no-photo .ab2-text { max-width: none; }
-  .ab2.no-photo .ab2-bio, .ab2.no-photo .ab2-row { max-width: max(34em, min(72vw, 1212px)); }
-  .ab2.no-photo .ab2-bio p { font-size: clamp(21px, 2.2vw, 37px); max-width: none; }
-  .names-line { max-width: max(44em, min(72vw, 1212px)); }
-  /* Mis fotos, abajo de la bio y más chicas (13/12/2026, pedido mío; en prueba). Antes iban arriba, del ancho de la bio:
-     lo primero que se veía eran dos fotos mías y la bio quedaba cortada. Ahora se lee la bio entera y abajo van las fotos,
-     al centro, a la mitad del ancho de la bio. En el celu siguen arriba, como las aprobé. */
+  .ab2.no-photo .ab2-bio { max-width: max(34em, min(57.6vw, 970px)); }
+  .ab2.no-photo .ab2-bio p { font-size: clamp(21px, 2.02vw, 34px); max-width: none; }
   .ab2.no-photo .ab2-row { order: 1; max-width: max(17em, min(36vw, 606px)); }
 }
