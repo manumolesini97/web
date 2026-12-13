@@ -519,7 +519,8 @@ ${site.aboutStrip || site.aboutPolaroids || site.aboutPhotos ? '' : site.aboutPh
 ${site.aboutPhotos ? `<!-- Mis fotos en una tirita horizontal, arriba de todo en el About (04/12/2026, pedido mío). -->\n<div class="ab2-row">${site.aboutPhotos.map((p) => `<figure class="ab2-row-photo">${img(p, '', false)}</figure>`).join('')}</div>` : site.aboutPolaroids ? `<!-- Mis polaroids reales (Labbet), chicas, derechas y en hilerita, como la tira de Henrik (04/12/2026). -->\n<div class="polas">${site.aboutPolaroids.map((p) => `<figure class="pola">${img(p, '', false)}</figure>`).join('')}</div>` : site.aboutStrip ? `<figure class="ab2-strip">${img(site.aboutStrip, '', false)}</figure>` : ''}
 <div class="ab2-head">
 <!-- Quién soy y dónde, claro y grande, arriba de la bio (04/12/2026, pedido mío, con la claridad del Info de Flo Pernet pero con mis palabras). -->
-<p class="ab2-claim"><span>Director &amp; Photographer.</span> <span><i>London</i> based. <i>Worldwide</i> reach.</span></p>
+<!-- "Director & Photographer." salió (13/12/2026, pedido mío): la bio nueva ya abre con mis roles (director, DP and photographer). -->
+<p class="ab2-claim"><span><i>London</i> based. <i>Worldwide</i> reach.</span></p>
 </div>
 <div class="ab2-bio">
 ${(site.bioAbout || site.bio).map((p) => `<p>${esc(p).replace(/(\w+)-(\w+)/g, '<span class="nb">$1-$2</span>').replace(/“([^”]*)”/g, '<em class="q">“$1”</em>')}</p>`).join('\n')}

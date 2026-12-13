@@ -704,6 +704,14 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   .top nav { gap: 0 11px; font-size: 12px; }
 }
 
+/* ---------- Mi nombre al centro en la compu (13/12/2026, pedido mío) ----------
+   Solo se mueve el nombre: el menú sigue junto, a la derecha. En el celu queda como estaba (nombre a la izquierda). */
+@media (min-width: 880px) {
+  .top { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .top .mark { grid-column: 2; justify-self: center; }
+  .top nav { grid-column: 3; justify-self: end; }
+}
+
 /* ---------- Work: negra, como el índice de Henrik, sin años (04/12/2026, pedido mío) ----------
    Número, título grande, talento o cliente y tipo de trabajo. Sin líneas entre filas.
    Al pasar el mouse por un título, los demás se apagan y su preview sigue al cursor (como Massek). */
