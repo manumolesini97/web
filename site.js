@@ -463,6 +463,36 @@
     }, { threshold: [0, 0.6] });
     $$('.p-ahead').forEach(function (a) { aheadIO.observe(a); });
   }
+  /* Si el próximo proyecto ya asomaba al abrir (tiras cortas, como Cobolli con 2 stills, o pantallas muy anchas),
+     el observador de arriba no vuelve a avisar y la vuelta se frenaba ahí. Por eso también se pasa al llegar al final
+     de la tira, o si se sigue empujando la ruedita cuando ya no queda tira (13/12/2026). */
+  function atEnd(sc) { return sc.scrollLeft >= sc.scrollWidth - sc.clientWidth - 2; }
+  function aheadSoon(v) {
+    var a = $('.p-ahead', v), sc = scrollerOf(v);
+    if (!a || !sc || !projH() || views[current] !== v || Date.now() - openedAt < 900) return;
+    clearTimeout(aheadTimer);
+    aheadTimer = setTimeout(function () {
+      if (views[current] === v && atEnd(sc)) location.hash = a.getAttribute('href').slice(1);
+    }, 450);
+  }
+  $$('.view-project').forEach(function (v) {
+    var st = $('.p-stage', v);
+    if (!st) return;
+    st.addEventListener('scroll', function () {
+      if (wide && wide.matches && st.scrollLeft >= 20 && atEnd(st)) aheadSoon(v);
+    }, { passive: true });
+    var push = 0, pushAt = 0;
+    st.addEventListener('wheel', function (e) {
+      if (!projH() || !(wide && wide.matches)) return;
+      var dx = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (dx <= 0 || !atEnd(st)) { push = 0; return; }
+      var now = Date.now();
+      if (now - pushAt > 600) push = 0;
+      pushAt = now;
+      push += dx * (e.deltaMode === 1 ? 32 : 1);
+      if (push > 160) { push = 0; aheadSoon(v); }
+    }, { passive: true });
+  });
 
   /* ---------- La sala de cine: solo mientras corre el film ---------- */
   function tryPlay(v) {

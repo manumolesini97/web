@@ -131,15 +131,29 @@ ${tiles}
   })
   .join('\n\n');
 
+// ---------- La vuelta entre proyectos ----------
+// Al final de cada página asoma el próximo proyecto, en el orden de la portada, y la vuelta nunca para (05/12/2026).
+// Cada parada tiene su dirección, su título y la foto con la que asoma en "Next". Las series de fotos de la portada
+// son una parada más (13/12/2026, pedido de Manu: que al pasar de un proyecto al otro también se vean las fotos 35mm).
+const stop = (it) => (it.kind === 'film'
+  ? { slug: it.f.slug, title: it.f.title, pic: it.f.frames[0] }
+  : { slug: `stills-${it.s.slug}`, title: it.s.title, pic: it.s.photos[0] });
+const loop = wheelItems.map(stop);
+const around = (slug) => {
+  const at = loop.findIndex((s) => s.slug === slug);
+  return at < 0 ? null : { before: loop[(at - 1 + loop.length) % loop.length], after: loop[(at + 1) % loop.length] };
+};
+
 // ---------- La página de cada film: título gigante y mosaico ----------
 const projects = films
   .map((f, k) => {
     // El orden sigue la línea de la portada y vuelve a empezar (05/12/2026, pedido de Manu: que la rueda nunca pare).
     // Los que van solo en More work siguen el orden de la lista.
-    const hk = homeFilms.indexOf(f);
-    const before = hk >= 0 ? homeFilms[(hk - 1 + homeFilms.length) % homeFilms.length] : films[(k - 1 + films.length) % films.length];
-    const after = hk >= 0 ? homeFilms[(hk + 1) % homeFilms.length] : films[(k + 1) % films.length];
-    const ahead = after.frames[0];
+    // Desde el 13/12/2026 (pedido de Manu) la vuelta también pasa por las series de fotos de la portada (35mm).
+    const near = around(f.slug);
+    const before = near ? near.before : stop({ kind: 'film', f: films[(k - 1 + films.length) % films.length] });
+    const after = near ? near.after : stop({ kind: 'film', f: films[(k + 1) % films.length] });
+    const ahead = after.pic;
     // poster (opcional): el primer frame real del film, para que no salte al arrancar. Si está, todos los frames son stills.
     const poster = f.poster || f.frames[0];
     const hasFilm = Boolean(f.video || f.mux);
@@ -215,6 +229,46 @@ ${f.photosSub || f.sub ? `<p class="p-cred">${esc(f.photosSub || f.sub)}</p>` : 
 <p class="desc">${esc(f.description)}</p>
 <div class="p-side">
 ${f.instagram ? `<a class="more" href="${esc(f.instagram)}">Watch with sound on Instagram ${arrow('right')}</a>` : ''}
+<span class="p-count" aria-hidden="true"></span>
+<a class="p-nextlink" href="#${after.slug}"><span>Next — ${esc(after.title)}</span>${arrow('right')}</a>
+</div>
+<span class="p-progress" aria-hidden="true"><i></i></span>
+</div>
+<nav class="pager" aria-label="More films">
+<a href="#${before.slug}">${arrow('left')}<span>${esc(before.title)}</span></a>
+<a href="#${after.slug}"><span>${esc(after.title)}</span>${arrow('right')}</a>
+</nav>
+${foot}
+</section>`;
+  })
+  .join('\n\n');
+
+// ---------- Las series de fotos de la portada: su página de costado, igual que la de un film (13/12/2026) ----------
+// Se abre con la misma dirección de siempre (#stills-35mm) y entra en la vuelta entre proyectos.
+const stillPages = homeStills
+  .map((x) => {
+    const slug = `stills-${x.slug}`;
+    const { before, after } = around(slug);
+    const ahead = after.pic;
+    return `<section class="view view-project" data-view="${slug}" aria-labelledby="p-${slug}" hidden>
+<div class="p-stage">
+<div class="p-open">
+<p class="credits">${esc([x.sub, x.place].filter(Boolean).join(' · '))}</p>
+<h1 class="project-title" id="p-${slug}">${esc(x.title)}</h1>
+</div>
+<div class="p-items">
+${x.photos.map((p) => `<figure style="--r:${(p.w / p.h).toFixed(4)}">${img(p, '', false)}</figure>`).join('\n')}
+<a class="p-ahead" href="#${after.slug}" style="--r:${ahead ? (ahead.w / ahead.h).toFixed(4) : '1.6'}" aria-label="Next project: ${esc(after.title)}">${ahead ? img(ahead, '', false) : ''}<span class="p-ahead-t">Next — ${esc(after.title)}</span></a>
+</div>
+</div>
+<div class="project-foot">
+<div class="p-info">
+<p class="p-title">${esc(x.title)}</p>
+${x.sub ? `<p class="p-cred">${esc(x.sub)}</p>` : ''}
+<p class="p-kind">${esc([x.type || (x.onFilm ? 'Photographs · Shot on film' : 'Photographs'), x.place].filter(Boolean).join(' · '))}</p>
+</div>
+<p class="desc"></p>
+<div class="p-side">
 <span class="p-count" aria-hidden="true"></span>
 <a class="p-nextlink" href="#${after.slug}"><span>Next — ${esc(after.title)}</span>${arrow('right')}</a>
 </div>
@@ -427,6 +481,8 @@ ${ticker}
 </section>
 
 ${projects}
+
+${stillPages}
 
 <section class="view view-stills" data-view="stills" aria-label="Stills" hidden>
 <div class="page-head">
