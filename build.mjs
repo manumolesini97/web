@@ -86,16 +86,6 @@ const heroOf = (f) => {
 const mediaOf = (p, loop) => (loop
   ? `<video muted loop playsinline disablepictureinpicture preload="none" poster="assets/img/${p.src}" data-src="assets/video/${loop}" aria-label="${esc(p.alt)}"></video>`
   : `<img src="assets/img/${p.src}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}">`);
-// Portada B y C, en prueba (13/12/2026, idea de Manu): al lado del frame va otro still del mismo proyecto, para llenar
-// el lado vacío de la portada en la compu y avisar que hay más para ver. En la B el still se esfuma suave al final;
-// en la C va entero, sin fade. (La primera B se esfumaba por la mitad y a Manu le pareció fea.)
-// Solo existe en la versión de revisión (--preview): la web publicada no lo lleva hasta que Manu lo apruebe.
-// homePeek (en content.json): el still que va al lado; "pos" acomoda el recorte cuando el still no es apaisado.
-// Va sin texto alternativo: es decorativo y la fila ya tiene su título. La foto se baja recién cuando se prende la
-// portada B o C (data-src), así la portada de hoy carga exactamente lo mismo que antes.
-const peekOf = (x, cell) => (preview && x.homePeek
-  ? `<span class="hero-peek${cell ? ' is-cell' : ''}"><img data-src="assets/img/${x.homePeek.src}" width="${x.homePeek.w}" height="${x.homePeek.h}" alt="" decoding="async"${x.homePeek.pos ? ` style="object-position:${x.homePeek.pos}"` : ''}></span>`
-  : '');
 const rows = wheelItems
   .map((it, k) => {
     if (it.kind === 'still') {
@@ -113,7 +103,7 @@ ${x.sub ? `<p class="sub">${names(x.sub)}</p>` : ''}
 <a class="row-frames" href="#stills-${x.slug}" tabindex="-1" aria-hidden="true">
 ${tiles}
 </a>
-<a class="row-hero" href="#stills-${x.slug}" tabindex="-1" aria-hidden="true"><span class="hero-pair">${pair}</span>${peekOf(x, true)}</a>
+<a class="row-hero" href="#stills-${x.slug}" tabindex="-1" aria-hidden="true"><span class="hero-pair">${pair}</span></a>
 <button type="button" class="ghost" aria-label="Show ${esc([x.title, x.sub].filter(Boolean).join(', '))}"></button>
 </article>`;
     }
@@ -140,7 +130,7 @@ ${f.sub ? `<p class="sub">${names(f.sub)}</p>` : ''}
 <a class="row-frames" href="#${f.slug}" tabindex="-1" aria-hidden="true">
 ${tiles}
 </a>
-<a class="row-hero" href="#${f.slug}" tabindex="-1" aria-hidden="true">${heroCell}${peekOf(f, Boolean(f.homePair))}</a>
+<a class="row-hero" href="#${f.slug}" tabindex="-1" aria-hidden="true">${heroCell}</a>
 <button type="button" class="ghost" aria-label="Show ${esc([f.title, f.sub].filter(Boolean).join(', '))}"></button>
 </article>`;
   })
@@ -470,7 +460,7 @@ const html = `<!DOCTYPE html>
 <a class="mark" href="#films">${wordmark(site.name)}</a>
 <nav aria-label="Main">
 <!-- Menú como el de Henrik (04/12/2026): Work + abre la lista de todos mis trabajos; abierta, dice Work – y la cierra. -->
-${preview ? '<!-- Solo en la versión de revisión: cambia entre la portada de hoy (A) y las dos en prueba (B y C), 13/12/2026. -->\n<span class="nav-test" id="home-test" role="group" aria-label="Home test"><span class="nav-test-label">Home</span><button type="button" data-home-test="a" aria-pressed="true" aria-label="Home A, as it is today">A</button><button type="button" data-home-test="b" aria-pressed="false" aria-label="Home B, test">B</button><button type="button" data-home-test="c" aria-pressed="false" aria-label="Home C, test">C</button></span>\n' : ''}<a href="#work" data-nav="work" class="nav-work">Work<span class="plus" aria-hidden="true"></span></a>
+${preview ? '<!-- Solo en la versión de revisión (13/12/2026): elige entre la portada de hoy (A), la misma girando sola (A auto) y la de costado, como la de Henrik (B). -->\n<span class="nav-test" id="home-test" role="group" aria-label="Home test"><span class="nav-test-label">Home</span><button type="button" data-home-test="a" aria-pressed="true" aria-label="Home A, as it is today">A</button><button type="button" data-home-test="auto" aria-pressed="false" aria-label="Home A, spinning by itself">A<span class="nav-test-long"> auto</span></button><button type="button" data-home-test="b" aria-pressed="false" aria-label="Home B, sideways">B</button></span>\n' : ''}<a href="#work" data-nav="work" class="nav-work">Work<span class="plus" aria-hidden="true"></span></a>
 <a href="#about" data-nav="about">About</a>
 <a href="#contact" data-nav="contact">Contact</a>
 </nav>

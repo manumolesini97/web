@@ -145,11 +145,6 @@
         "w": 1280,
         "h": 800,
         "alt": "Olivia Elliot in a silk scarf and a brown knit, in front of a dark façade."
-      },
-      "homePeek": {
-        "src": "falconeri-olivia-elliot-store-window.jpg",
-        "w": 2000,
-        "h": 1500
       }
     },
     {
@@ -225,12 +220,7 @@
           "h": 2000,
           "alt": "Grigor Dimitrov in a Lacoste headband, looking to the side."
         }
-      ],
-      "homePeek": {
-        "src": "lacoste-clip-cancha.jpg",
-        "w": 1200,
-        "h": 1500
-      }
+      ]
     },
     {
       "slug": "aleena",
@@ -327,11 +317,6 @@
         "w": 1280,
         "h": 800,
         "alt": "Three women in summer dresses stepping out of a villa doorway."
-      },
-      "homePeek": {
-        "src": "aleena-riviera-lane.jpg",
-        "w": 2000,
-        "h": 1125
       }
     },
     {
@@ -406,12 +391,6 @@
         "asOf": "2026-12-13",
         "likes": 35358,
         "comments": 436
-      },
-      "homePeek": {
-        "src": "cobolli-poster.jpg",
-        "w": 1125,
-        "h": 2000,
-        "pos": "50% 10%"
       }
     },
     {
@@ -479,12 +458,6 @@
         "w": 2000,
         "h": 1500,
         "alt": "Zeynep Sönmez about to serve on a clay court in Rome."
-      },
-      "homePeek": {
-        "src": "zeynep-in-rome-photo-03.jpg",
-        "w": 1080,
-        "h": 1350,
-        "pos": "50% 45%"
       }
     },
     {
@@ -541,11 +514,6 @@
         "w": 2000,
         "h": 1500,
         "alt": "Serena Williams in profile, backlit, at Queen's Club."
-      },
-      "homePeek": {
-        "src": "serena-williams-still-02.jpg",
-        "w": 2000,
-        "h": 1500
       }
     },
     {
@@ -643,11 +611,6 @@
         "w": 1280,
         "h": 800,
         "alt": "Marina Ruy Barbosa raising a handycam in the stadium."
-      },
-      "homePeek": {
-        "src": "stella-artois-clip-3.jpg",
-        "w": 1200,
-        "h": 900
       }
     },
     {
@@ -992,12 +955,7 @@
           "h": 2000,
           "alt": "Two Stella Artois bottles between white blazers, shot on 35mm film."
         }
-      ],
-      "homePeek": {
-        "src": "35mm-04.jpg",
-        "w": 1600,
-        "h": 2000
-      }
+      ]
     },
     {
       "slug": "tennis",

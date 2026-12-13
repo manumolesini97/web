@@ -54,6 +54,7 @@
     rows.forEach(function (r) { $$('.row-hero video', r).forEach(function (v) { io.unobserve(v); io.observe(v); }); });
   }
   function place() {
+    if (sideMode()) { sideSync(); return; } /* portada B, en prueba: la rueda de costado se acomoda sola */
     var grid = gridMode(), pairs = pairMode(), color = dens() === 'a' || dens() === 'b';
     var np = Math.ceil(n / 2), cp = Math.floor(i / 2);
     rows.forEach(function (r, idx) {
@@ -120,12 +121,106 @@
   /* Un paso de la rueda: en A, de a dos proyectos; en la grilla no gira. */
   function spin(dir) {
     if (gridMode()) return;
+    autoLast = Date.now();
+    if (sideMode()) { sideGoal = Math.round(sideGoal) + dir; stirred = now(); sideRun(); return; }
     if (pairMode()) {
       var np = Math.ceil(n / 2);
       go((((Math.floor(i / 2) + dir) % np + np) % np) * 2);
     } else {
       go(i + dir);
     }
+  }
+
+  /* ---------- Portadas en prueba (13/12/2026, ideas de Manu) ----------
+     Solo en la versión de revisión y en la compu. "Home A · A auto · B", en el menú, elige:
+     A: la portada de hoy.
+     A auto: la misma, pero la rueda baja sola, un proyecto cada 4 segundos, hasta que alguien mueve el mouse.
+        Cuando el mouse se queda quieto 3 segundos, sigue.
+     B: como la portada de Henrik (una fila de frames con el título abajo), con mis frames de siempre y mi rueda
+        puesta de costado: gira sola y despacio, de derecha a izquierda (el próximo proyecto llega por la derecha,
+        como se lee), y frena mientras el mouse se mueve encima. Si el mouse se queda quieto, sigue girando.
+     La web publicada no trae el selector, así que nada de esto se prende ahí. */
+  function homeTest() { return root.getAttribute('data-hometest') || 'a'; }
+  function sideMode() { return homeTest() === 'b' && !!wide && wide.matches && !gridMode(); }
+  var SIDE_SECS = 8;     /* B: segundos que tarda en pasar un proyecto */
+  var SIDE_REST = 1500;  /* B: ms con el mouse quieto antes de volver a girar sola */
+  var SIDE_TURN = 14;    /* B: grados que gira cada frame respecto del de al lado */
+  var AUTO_SECS = 4;     /* A auto: segundos entre un proyecto y el siguiente */
+  var AUTO_REST = 3000;  /* A auto: ms con el mouse quieto antes de volver a bajar sola */
+  var sidePos = 0, sideGoal = 0, sideDrive = 0, sideRaf = 0, sideLast = 0, sideOn = '';
+  var stirred = 0;       /* último movimiento del mouse sobre la rueda */
+  var stirredAny = 0;    /* último movimiento del mouse en cualquier parte de la página */
+  var autoLast = 0;      /* último paso de la rueda */
+  function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
+  function sideNear() { return ((Math.round(sidePos) % n) + n) % n; }
+  /* Dónde va cada proyecto en la rueda de costado. sidePos dice qué proyecto está al medio (puede quedar entre dos). */
+  function sidePlace() {
+    var slot = rows[0] ? rows[0].offsetWidth : 380;
+    var ang = SIDE_TURN * Math.PI / 180;
+    var R = slot * 1.07 / ang; /* el radio de la rueda: entre un frame y el otro queda un 7 % de aire */
+    var on = '';
+    rows.forEach(function (r, idx) {
+      var dist = idx - sidePos;
+      dist = (((dist + n / 2) % n) + n) % n - n / 2;
+      var ad = Math.abs(dist), phi = dist * ang;
+      var seen = ad < 3.2;
+      r.style.setProperty('--bx', (R * Math.sin(phi)).toFixed(1) + 'px');
+      r.style.setProperty('--bz', (-R * (1 - Math.cos(phi))).toFixed(1) + 'px');
+      r.style.setProperty('--by', (dist * SIDE_TURN).toFixed(2) + 'deg');
+      r.style.setProperty('--op', Math.max(0, Math.min(1, (3.1 - ad) / 1.4)).toFixed(3));
+      r.style.setProperty('--gs', '0');
+      r.style.visibility = seen ? 'visible' : 'hidden';
+      r.style.zIndex = String(10 - Math.round(ad));
+      r.style.pointerEvents = seen ? 'auto' : 'none';
+      r.dataset.d = seen ? '0' : '9'; /* en B, todos los frames a la vista se pueden abrir */
+      r.removeAttribute('data-side');
+      if (seen) r.removeAttribute('aria-hidden'); else r.setAttribute('aria-hidden', 'true');
+      on += ad < 1.9 ? '1' : '0';
+    });
+    /* Los loops corren solo en los frames que se ven; se revisa recién cuando cambia cuáles son. */
+    if (on !== sideOn) {
+      sideOn = on;
+      rows.forEach(function (r, idx) {
+        $$('video', r).forEach(function (v) {
+          if (on.charAt(idx) === '1' && current === 'films' && !calm && v.offsetParent !== null) {
+            if (!v.getAttribute('src')) v.setAttribute('src', v.dataset.src);
+            v.muted = true;
+            tryPlay(v);
+          } else {
+            v.pause();
+          }
+        });
+      });
+    }
+    i = sideNear();
+    if (counter) counter.textContent = pad(i + 1);
+  }
+  function sideTick(t) {
+    sideRaf = 0;
+    if (!sideMode() || current !== 'films') { sideLast = 0; return; }
+    var dt = sideLast ? Math.min(0.05, (t - sideLast) / 1000) : 0;
+    sideLast = t;
+    /* Gira sola si nadie mueve el mouse encima; arranca y frena de a poco. */
+    var free = !calm && now() - stirred > SIDE_REST;
+    sideDrive += ((free ? 1 : 0) - sideDrive) * Math.min(1, dt * 2.5);
+    sideGoal += sideDrive * dt / SIDE_SECS;
+    sidePos += (sideGoal - sidePos) * Math.min(1, dt * 7);
+    if (sidePos > n && sideGoal > n) { sidePos -= n; sideGoal -= n; }
+    if (sidePos < -n && sideGoal < -n) { sidePos += n; sideGoal += n; }
+    sidePlace();
+    sideRaf = window.requestAnimationFrame(sideTick);
+  }
+  function sideRun() {
+    if (sideRaf || !sideMode() || current !== 'films' || !window.requestAnimationFrame) return;
+    sideLast = 0;
+    sideRaf = window.requestAnimationFrame(sideTick);
+  }
+  /* La rueda de costado se acomoda en el proyecto que marca "i": al entrar en B o al volver de un proyecto. */
+  function sideSync() {
+    if (i !== sideNear()) { sidePos = sideGoal = i; }
+    sideOn = '';
+    sidePlace();
+    sideRun();
   }
   /* La demo cambia de variante de portada y vuelve a acomodar la rueda. */
   window.__wheelPlace = place;
@@ -139,18 +234,36 @@
   if (wheel) {
     wheel.addEventListener('wheel', function (e) {
       if (gridMode()) return;
-      var now = Date.now();
-      var gap = now - lastWheel;
-      lastWheel = now;
+      if (sideMode()) {
+        /* Portada B: la ruedita (o los dos dedos, para cualquier lado) empuja la rueda de costado. */
+        var slot = (rows[0] ? rows[0].offsetWidth : 380) * 1.07;
+        var push = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (e.deltaMode === 1) push *= 32; /* algunos mouses avisan en renglones, no en pixeles */
+        sideGoal += Math.max(-0.6, Math.min(0.6, push / slot));
+        stirred = now(); autoLast = Date.now();
+        sideRun();
+        return;
+      }
+      var at = Date.now();
+      var gap = at - lastWheel;
+      lastWheel = at;
       if (locked) {
-        if (gap > 180 || now - lastSpin > 1400) { locked = false; acc = 0; } else { return; }
+        if (gap > 180 || at - lastSpin > 1400) { locked = false; acc = 0; } else { return; }
       }
       acc += e.deltaY || 0;
       if (Math.abs(acc) < 24) return;
       var dir = acc > 0 ? 1 : -1;
-      acc = 0; locked = true; lastSpin = now;
+      acc = 0; locked = true; lastSpin = at;
       spin(dir);
     }, { passive: true });
+    /* Portada B: con dos dedos de costado, Safari vuelve a la página anterior. Acá ese gesto mueve la rueda. */
+    wheel.addEventListener('wheel', function (e) {
+      if (sideMode() && Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault();
+    }, { passive: false });
+    /* Mientras el mouse se mueve sobre la rueda, la portada B frena. */
+    ['pointermove', 'pointerdown'].forEach(function (ev) {
+      wheel.addEventListener(ev, function () { stirred = now(); }, { passive: true });
+    });
 
     var touchY = null;
     wheel.addEventListener('touchstart', function (e) {
@@ -673,39 +786,39 @@
     });
   });
 
-  /* ---------- Portada B y C, en prueba (13/12/2026, idea de Manu) ----------
-     "Home A B C", en el menú de la versión de revisión, cambia entre la portada de hoy (A) y las dos en prueba:
-     B, con un still al lado de cada frame que se esfuma suave al final, y C, con ese still entero
-     (data-peek="b" o "c" en <html>). La web publicada no trae el selector.
+  /* ---------- El selector de las portadas en prueba (13/12/2026) ----------
+     "Home A · A auto · B", en el menú de la versión de revisión. Cómo funciona cada una está arriba, con la rueda.
      Recuerda la elección en este navegador, si se puede, para que al recargar la preview siga en la que estaba. */
-  var homeTest = $('#home-test');
-  function setPeek(mode) {
-    if (mode === 'b' || mode === 'c') {
-      /* Los stills se bajan recién ahora, y cada uno entra con un fundido corto cuando llega. */
-      $$('.hero-peek img[data-src]').forEach(function (im) {
-        im.addEventListener('load', function () { im.classList.add('is-in'); });
-        im.setAttribute('src', im.getAttribute('data-src'));
-        im.removeAttribute('data-src');
-      });
-      root.setAttribute('data-peek', mode);
-    } else {
-      mode = 'a';
-      root.removeAttribute('data-peek');
-    }
-    $$('button', homeTest).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-home-test') === mode ? 'true' : 'false'); });
+  var homeTestEl = $('#home-test');
+  function setHomeTest(mode) {
+    if (mode !== 'auto' && mode !== 'b') mode = 'a';
+    if (mode === 'a') root.removeAttribute('data-hometest'); else root.setAttribute('data-hometest', mode);
+    $$('button', homeTestEl).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-home-test') === mode ? 'true' : 'false'); });
     try { window.localStorage.setItem('mm-home-test', mode); } catch (e) {}
+    /* B arranca quieta en el proyecto que estaba al frente y empieza a girar enseguida; A auto espera su primer paso. */
+    sidePos = sideGoal = i; sideDrive = 0;
+    stirred = now() - SIDE_REST + 500; stirredAny = now() - AUTO_REST; autoLast = Date.now();
   }
-  if (homeTest) {
-    var keptPeek = null;
-    try { keptPeek = window.localStorage.getItem('mm-home-test'); } catch (e) {}
-    /* Solo en la compu: en el celu las portadas en prueba no existen y no hace falta bajar sus stills. */
-    if ((keptPeek === 'b' || keptPeek === 'c') && wide && wide.matches) setPeek(keptPeek);
-    $$('button', homeTest).forEach(function (b) {
+  if (homeTestEl) {
+    var keptTest = null;
+    try { keptTest = window.localStorage.getItem('mm-home-test'); } catch (e) {}
+    /* Solo en la compu: en el celu las portadas en prueba no existen. */
+    if ((keptTest === 'auto' || keptTest === 'b') && wide && wide.matches) setHomeTest(keptTest);
+    $$('button', homeTestEl).forEach(function (b) {
       b.addEventListener('click', function () {
-        setPeek(b.getAttribute('data-home-test'));
+        setHomeTest(b.getAttribute('data-home-test'));
         if (current !== 'films') location.hash = 'films'; else place();
       });
     });
+    /* A auto: frena cuando el mouse se mueve en cualquier parte de la página. */
+    ['pointermove', 'pointerdown', 'keydown'].forEach(function (ev) {
+      d.addEventListener(ev, function () { stirredAny = now(); }, { passive: true });
+    });
+    window.setInterval(function () {
+      if (homeTest() !== 'auto' || current !== 'films' || calm || d.hidden || gridMode() || !(wide && wide.matches)) return;
+      if (now() - stirredAny < AUTO_REST || Date.now() - autoLast < AUTO_SECS * 1000) return;
+      spin(1);
+    }, 250);
   }
 
   /* ---------- Work: al pasar el mouse por un título, su preview sigue al cursor (como Massek) ----------
@@ -783,8 +896,8 @@
       return;
     }
     if (current !== 'films' || gridMode()) return;
-    if (e.key === 'ArrowDown') { spin(1); e.preventDefault(); }
-    if (e.key === 'ArrowUp') { spin(-1); e.preventDefault(); }
+    if (e.key === 'ArrowDown' || (sideMode() && e.key === 'ArrowRight')) { spin(1); e.preventDefault(); }
+    if (e.key === 'ArrowUp' || (sideMode() && e.key === 'ArrowLeft')) { spin(-1); e.preventDefault(); }
   });
 
   /* ---------- Copiar el mail ---------- */
