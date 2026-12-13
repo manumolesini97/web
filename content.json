@@ -748,44 +748,6 @@
       },
       "type": "Personal Film + Photographs",
       "personal": true,
-      "photos": [
-        {
-          "src": "us-open-01.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "us-open-02.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "us-open-03.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "us-open-04.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "us-open-05.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        },
-        {
-          "src": "us-open-06.jpg",
-          "w": 1280,
-          "h": 720,
-          "alt": "Demo frame, not a real photograph."
-        }
-      ],
       "mux": "Qb1EJRCiwxi3PxCJy1u02ftCHRPOSahCTFY7cnhf00VT8",
       "silent": true,
       "poster": {
