@@ -369,7 +369,9 @@ const ld = {
       '@type': f.video || f.mux ? 'VideoObject' : 'CreativeWork',
       '@id': `${site.url}/#${f.slug}`,
       url: `${site.url}/#${f.slug}`,
-      name: [f.title, f.sub].filter(Boolean).join(': '),
+      // aiName: cuando la línea chica es una etiqueta y no parte del nombre (Sevilla: "Personal Project", 13/12/2026),
+      // los datos para Google y las AIs llevan el título exacto del film, sin la etiqueta.
+      name: f.aiName || [f.title, f.sub].filter(Boolean).join(': '),
       // aiTitle: el nombre con el que la pieza circuló (el título del reel), para que Google y las AIs la reconozcan (Sevilla, 13/12/2026).
       ...(f.aiTitle ? { alternateName: f.aiTitle } : {}),
       // "Filmed by" cuando filmé pero no dirigí al talento (Serena, 04/12/2026).

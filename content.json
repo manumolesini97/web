@@ -859,7 +859,7 @@
         "Authentic Moments",
         "in Sevilla"
       ],
-      "sub": "",
+      "sub": "Personal Project",
       "place": "",
       "year": "2026",
       "genre": "Destination film",
@@ -934,7 +934,8 @@
         "reposts": 15095,
         "newFollowers": 4204,
         "nonFollowerViewsPct": 96.3
-      }
+      },
+      "aiName": "Authentic Moments in Sevilla"
     }
   ],
   "stills": [
