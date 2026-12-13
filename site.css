@@ -1071,15 +1071,15 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   html[data-proj="h"] .p-count, html[data-proj="h"] .p-progress, html[data-proj="h"] .p-ahead { display: none; }
 }
 
-/* ---------- About en la compu: la bio primero y mis fotos abajo, más chicas (13/12/2026, pedido mío) ----------
+/* ---------- About en la compu: simétrico, compacto y en una sola pantalla (13/12/2026, pedido mío) ----------
    El 13/12 probé varias cosas. El About en dos mitades (la bio a la izquierda; fotos, nombres y mail a la derecha)
    no me convenció: prefiero el texto al medio. La columna al 72 % del ancho de la pantalla me gustó,
    pero el texto quedaba mejor un 20 % menos ancho. Quedó así, desde 880 px de ancho:
-   - La bio va primero, al centro: 58 % de la pantalla (nunca más angosta que antes; tope de 970 px).
-   - Mis dos fotos van abajo de la bio, al centro y chicas, mirándose.
-     Antes iban arriba, del ancho de la bio: lo primero que se veía eran dos fotos mías y la bio quedaba cortada.
+   - La bio va al centro, angosta: 49 % de la pantalla (tope de 740 px).
+   - Mis dos fotos van arriba de la bio, al centro y chicas, mirándose. Las probé abajo de la bio y volví a subirlas.
+     Antes eran del ancho de la bio: lo primero que se veía eran dos fotos mías grandes y la bio quedaba cortada.
    - Todo entra en una pantalla, también mi mail (pedido mío): la letra de la bio bajó a 20 px en una laptop de 1440
-     (antes 29), las fotos a 168 px cada una, los nombres a 17 px y el mail a 36 px, con menos espacio entre bloques.
+     (antes 29), las fotos a 197 px cada una, los nombres a 17 px y el mail a 36 px, con menos espacio entre bloques.
    - Todo es simétrico (soy muy simétrica en mi estilo): un solo eje, el del medio. La bio también va centrada, con
      renglones parejos (antes iba alineada a la izquierda y el resto al centro), y el bloque entero queda centrado
      en la pantalla, con el mismo aire arriba y abajo y el pie al fondo. Probé un tríptico (una foto a cada lado
@@ -1096,11 +1096,12 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   .ab2.no-photo .ab2-bio { max-width: clamp(560px, 49vw, 740px); text-align: center; }
   .ab2.no-photo .ab2-bio p { font-size: clamp(18px, 1.42vw, 23.5px); line-height: 1.42; max-width: none; margin-bottom: 0.7em; text-wrap: balance; }
   .ab2.no-photo .ab2-bio p:last-child { margin-bottom: 0; }
-  .ab2.no-photo .ab2-row { order: 1; max-width: clamp(280px, 24.5vw, 420px); }
+  /* Mis fotos vuelven arriba de la bio (13/12/2026, pedido mío), chicas y al centro: 197 px cada una en una laptop de 1440. */
+  .ab2.no-photo .ab2-row { max-width: clamp(300px, min(28.5vw, 52vh), 500px); }
   .ab3-clients { padding-top: clamp(16px, 3vh, 30px); padding-bottom: 0; }
   .ab3-clients h2 { margin-bottom: 10px; }
   .names-line { font-size: clamp(15px, 1.18vw, 18px); line-height: 1.65; }
-  .ab3-contact { padding-top: clamp(16px, 3vh, 30px); padding-bottom: clamp(8px, 1.6vh, 18px); }
+  .ab3-contact { padding-top: clamp(16px, 2.8vh, 30px); padding-bottom: clamp(8px, 1.6vh, 18px); }
   .ab3-contact .ab3-mail { font-size: clamp(26px, 2.5vw, 40px); }
   .ab3-contact .ab3-actions { margin-top: 12px; }
 }
