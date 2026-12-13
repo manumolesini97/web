@@ -1129,3 +1129,36 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   .ab3-contact .pill-btn, .ab3-contact .ig { font-size: max(12px, var(--u) * 1.5); }
   .ab3-contact .ig { padding: calc(var(--u) * 0.75) 0; }
 }
+
+/* ---------- Portada B, en prueba (13/12/2026, idea mía) ----------
+   En la compu, el lado derecho de la portada me queda vacío. La prueba: al lado del frame de cada proyecto asoma
+   otro still del mismo proyecto, que se esfuma hacia la derecha por la mitad. Llena ese lado y avisa que hay más
+   para ver, sin copiar la tira de Massek. El frame principal no se mueve de su lugar.
+   - Los proyectos de un frame llevan un still 4:3; Lacoste y 35mm, que son dos verticales, llevan un tercer vertical.
+   - El número y el tipo ("01 · Film"), que estaban a la derecha del frame, suben arriba del título: su lugar lo ocupa el still.
+   - Solo desde 880 px de ancho. En el celu no cambia nada.
+   Se prende y se apaga con "Home B", en el menú de la versión de revisión (pone data-peek="1" en <html>).
+   La web publicada no trae ni el botón ni los stills hasta que yo lo apruebe. */
+.hero-peek, .nav-test { display: none; }
+@media (min-width: 880px) {
+  .nav-test {
+    display: inline-flex; align-items: center; margin: 0; padding: 10px 0; border: 0; background: none;
+    color: inherit; opacity: 0.5; font: inherit; cursor: pointer;
+  }
+  .nav-test:hover, .nav-test[aria-pressed="true"] { opacity: 1; }
+  .nav-test[aria-pressed="true"] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
+  html[data-peek="1"] .row-hero { overflow: visible; min-width: 0; }
+  html[data-peek="1"] .hero-peek {
+    display: block; position: absolute; top: 0; left: calc(100% + 10px); height: 100%; aspect-ratio: 4 / 3; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 14%, rgba(0, 0, 0, 0.74) 28%, rgba(0, 0, 0, 0.4) 42%, rgba(0, 0, 0, 0.14) 54%, transparent 66%);
+    mask-image: linear-gradient(to right, #000 0, #000 14%, rgba(0, 0, 0, 0.74) 28%, rgba(0, 0, 0, 0.4) 42%, rgba(0, 0, 0, 0.14) 54%, transparent 66%);
+  }
+  /* Con dos verticales (Lacoste, 35mm), el que asoma mide lo mismo que cada uno de ellos. */
+  html[data-peek="1"] .hero-peek.is-cell { aspect-ratio: auto; width: calc((100% - 10px) / 2); }
+  .hero-peek img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity 500ms ease; }
+  .hero-peek img.is-in { opacity: 1; }
+
+  /* El número y el tipo van en el espacio libre de arriba del título, sin mover el título ni su línea chica. */
+  html[data-peek="1"][data-home="a"][data-dens="b"][data-comp="1"] .row .eyebrow { grid-column: 1; grid-row: 1; align-self: end; justify-self: end; text-align: right; margin-bottom: 9px; }
+}

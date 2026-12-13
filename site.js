@@ -673,6 +673,37 @@
     });
   });
 
+  /* ---------- Portada B, en prueba (13/12/2026, idea de Manu) ----------
+     "Home B", en el menú de la versión de revisión, prende y apaga el still que asoma al lado de cada frame
+     (data-peek="1" en <html>), para comparar rápido con la portada de hoy. La web publicada no trae el botón.
+     Recuerda la elección en este navegador, si se puede, para que al recargar la preview siga en la que estaba. */
+  var homeTest = $('#home-test');
+  function setPeek(on) {
+    if (on) {
+      /* Los stills que asoman se bajan recién ahora, y cada uno entra con un fundido corto cuando llega. */
+      $$('.hero-peek img[data-src]').forEach(function (im) {
+        im.addEventListener('load', function () { im.classList.add('is-in'); });
+        im.setAttribute('src', im.getAttribute('data-src'));
+        im.removeAttribute('data-src');
+      });
+      root.setAttribute('data-peek', '1');
+    } else {
+      root.removeAttribute('data-peek');
+    }
+    if (homeTest) homeTest.setAttribute('aria-pressed', on ? 'true' : 'false');
+    try { window.localStorage.setItem('mm-home-test', on ? 'b' : 'a'); } catch (e) {}
+  }
+  if (homeTest) {
+    var keptPeek = null;
+    try { keptPeek = window.localStorage.getItem('mm-home-test'); } catch (e) {}
+    /* Solo en la compu: en el celu la portada B no existe y no hace falta bajar sus stills. */
+    if (keptPeek === 'b' && wide && wide.matches) setPeek(true);
+    homeTest.addEventListener('click', function () {
+      setPeek(root.getAttribute('data-peek') !== '1');
+      if (current !== 'films') location.hash = 'films'; else place();
+    });
+  }
+
   /* ---------- Work: al pasar el mouse por un título, su preview sigue al cursor (como Massek) ----------
      Clip en loop si el trabajo es video; foto si es una serie de fotos. Solo con mouse. */
   var hov = $('.work-hover');
