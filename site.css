@@ -1075,7 +1075,7 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
    El 13/12 probé varias cosas. El About en dos mitades (la bio a la izquierda; fotos, nombres y mail a la derecha)
    no me convenció: prefiero el texto al medio. La columna al 72 % del ancho de la pantalla me gustó,
    pero el texto quedaba mejor un 20 % menos ancho. Quedó así, desde 880 px de ancho:
-   - La bio va al centro, angosta: 49 % de la pantalla (tope de 740 px).
+   - La bio va al centro, angosta: 34,5 letras de ancho (en una laptop de 1440, el 49 % de la pantalla).
    - Mis dos fotos van arriba de la bio, al centro y chicas, mirándose. Las probé abajo de la bio y volví a subirlas.
      Antes eran del ancho de la bio: lo primero que se veía eran dos fotos mías grandes y la bio quedaba cortada.
    - Todo entra en una pantalla, también mi mail (pedido mío): la letra de la bio bajó a 20 px en una laptop de 1440
@@ -1087,27 +1087,45 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
      centraba en la pantalla, con el mismo aire arriba y abajo: en una ventana alta, las fotos quedaban lejísimos
      del logo (208 px en una de 1000 × 1200). Ahora el bloque arranca abajo del logo, siempre a la misma distancia
      (la misma que hay entre las fotos y la bio), y el aire que sobra queda abajo, antes del pie.
+   - Todo ocupa la pantalla completa (pedido mío, 13/12 a la noche: "las fotos más grandes y hasta tal vez el texto,
+     así ocupa pantalla completa"). Antes los tamaños salían del ancho de la ventana y tenían topes: en una ventana
+     alta o en un monitor grande quedaba blanco abajo. Ahora el About entero (fotos, bio, nombres, mail y los espacios)
+     crece y se achica junto, como una sola imagen, según el alto de la pantalla. En una laptop de 1440 × 800 queda
+     igual que antes (fotos de 222 px, bio de 20 px); en una pantalla más alta, todo más grande, hasta llenarla.
    En el celu no cambia nada: las fotos siguen arriba, como las aprobé. */
 @media (min-width: 880px) {
+  /* --u es la medida del About: todos los tamaños de abajo son múltiplos de --u (8 px en una laptop de 1440 × 800).
+     Sale de la pantalla, para que el bloque la llene justo, sin pasarse:
+     - por el alto: (alto − 57 px de cabecera − 55 px de pie) / 86, porque el bloque entero mide 86 --u de alto;
+     - por el ancho, si la ventana es angosta: ancho / 103, porque la línea de nombres, que es lo más ancho, mide
+       90,5 --u y tiene que quedar con un 6 % de aire a cada lado (no me gusta el texto pegado al borde);
+     - nunca menos de 7 px (bio de 18 px: en una ventana muy baja hay que deslizar un poco) ni más de 14 px (bio de 36 px). */
+  .view-about { --u: clamp(7px, min((100vh - 112px) / 86, 100vw / 103), 14px); }
+  /* En el iPad, "vh" cuenta también el lugar que tapan las barras de Safari; "dvh" es el alto que de verdad se ve. */
+  @supports (height: 100dvh) { .view-about { --u: clamp(7px, min((100dvh - 112px) / 86, 100vw / 103), 14px); } }
   /* El bloque arranca abajo del logo y el pie, que crece, queda al fondo de la pantalla. */
   .view-about:not([hidden]) { display: flex; flex-direction: column; }
-  .view-about > .ab2, .view-about > .ab3-block { width: 100%; flex: 0 0 auto; }
+  .view-about > .ab2, .view-about > .ab3-block { width: 100%; max-width: none; flex: 0 0 auto; }
   .view-about .foot { flex: 1 0 auto; align-items: flex-end; padding-top: 8px; padding-bottom: 12px; }
   /* Del logo a las fotos, el mismo blanco que de las fotos a la bio (medido de letra a foto): 25 px en una laptop de 1440.
-     Es el espacio entre fotos y bio (el "gap" de abajo) menos 13 px: los 15 px en blanco que ya trae la cabecera
-     abajo de las letras del logo y los 4 de .ab2-text, menos los 6 que la primera línea de la bio deja arriba de sus letras. */
-  .ab2.no-photo { padding-top: calc(clamp(14px, 2.4vh, 28px) - 13px); padding-bottom: 0; }
-  .ab2.no-photo .ab2-text { max-width: none; gap: clamp(14px, 2.4vh, 28px); }
-  .ab2.no-photo .ab2-bio { max-width: clamp(560px, 49vw, 740px); text-align: center; }
-  .ab2.no-photo .ab2-bio p { font-size: clamp(18px, 1.42vw, 23.5px); line-height: 1.42; max-width: none; margin-bottom: 0.62em; text-wrap: balance; }
+     Es el espacio entre fotos y bio (2,4 --u) más lo que la primera línea de la bio deja arriba de sus letras (0,74 --u),
+     menos 19 px: los 15 px en blanco que ya trae la cabecera abajo de las letras del logo y los 4 de .ab2-text. */
+  .ab2.no-photo { padding-top: calc(var(--u) * 3.14 - 19px); padding-bottom: 0; }
+  .ab2.no-photo .ab2-text { max-width: none; gap: calc(var(--u) * 2.4); }
+  /* La bio: 34,5 letras de ancho en cualquier pantalla, así sus renglones cortan siempre en el mismo lugar (3, 3 y 2). */
+  .ab2.no-photo .ab2-bio { max-width: calc(var(--u) * 88.2); text-align: center; }
+  .ab2.no-photo .ab2-bio p { font-size: calc(var(--u) * 2.556); line-height: 1.42; max-width: none; margin-bottom: 0.62em; text-wrap: balance; }
   .ab2.no-photo .ab2-bio p:last-child { margin-bottom: 0; }
-  /* Mis fotos vuelven arriba de la bio (13/12/2026, pedido mío), al centro: 222 px cada una en una laptop de 1440.
-     Las agrandé dos veces (168, 197 y 222 px); para que siga entrando todo, achiqué un poco los espacios entre bloques. */
-  .ab2.no-photo .ab2-row { max-width: clamp(320px, min(32vw, 59vh), 560px); }
-  .ab3-clients { padding-top: clamp(14px, 2.5vh, 28px); padding-bottom: 0; }
-  .ab3-clients h2 { margin-bottom: 10px; }
-  .names-line { font-size: clamp(15px, 1.18vw, 18px); line-height: 1.65; }
-  .ab3-contact { padding-top: clamp(14px, 2.4vh, 28px); padding-bottom: clamp(6px, 1.2vh, 16px); }
-  .ab3-contact .ab3-mail { font-size: clamp(26px, 2.5vw, 40px); }
-  .ab3-contact .ab3-actions { margin-top: 12px; }
+  /* Mis fotos, arriba de la bio y al centro (13/12/2026, pedido mío): 222 px cada una en una laptop de 1440 (las agrandé
+     dos veces: 168, 197 y 222 px). Juntas miden el 65 % del ancho de la bio, en cualquier pantalla. */
+  .ab2.no-photo .ab2-row { max-width: calc(var(--u) * 57.6); gap: calc(var(--u) * 2); }
+  .ab3-clients { padding-top: calc(var(--u) * 2.5); padding-bottom: 0; }
+  .ab3-clients h2 { margin-bottom: calc(var(--u) * 1.25); font-size: max(11px, var(--u) * 1.375); }
+  .names-line { font-size: calc(var(--u) * 2.124); line-height: 1.65; }
+  .ab3-contact { padding-top: calc(var(--u) * 2.4); padding-bottom: calc(var(--u) * 1.2); }
+  .ab3-base { margin-bottom: calc(var(--u) * 1.6); font-size: max(11px, var(--u) * 1.375); }
+  .ab3-contact .ab3-mail { font-size: calc(var(--u) * 4.5); }
+  .ab3-contact .ab3-actions { margin-top: calc(var(--u) * 1.5); gap: calc(var(--u) * 1.25) calc(var(--u) * 3); }
+  .ab3-contact .pill-btn, .ab3-contact .ig { font-size: max(12px, var(--u) * 1.5); }
+  .ab3-contact .ig { padding: calc(var(--u) * 0.75) 0; }
 }
