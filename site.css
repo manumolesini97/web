@@ -1086,7 +1086,12 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
     padding: clamp(16px, 3vh, 36px) max(var(--gutter), calc((100% - 1900px) / 2)) 0;
   }
   .view-about .ab2, .view-about .ab2-text { display: contents; }
-  .view-about .ab2.no-photo .ab2-bio { grid-column: 1; grid-row: 2 / span 4; align-self: start; width: 100%; max-width: none; min-width: 0; }
+  /* Aire a la izquierda de la bio (13/12/2026, pedido mío): estaba muy pegada al borde de la pantalla.
+     Ahora su margen es parecido al espacio entre las dos mitades. Las fotos siguen alineadas con el menú. */
+  .view-about .ab2.no-photo .ab2-bio {
+    grid-column: 1; grid-row: 2 / span 4; align-self: start; width: 100%; max-width: none; min-width: 0;
+    padding-left: clamp(24px, 3.2vw, 56px);
+  }
   .view-about .ab2.no-photo .ab2-bio p { font-size: clamp(21px, 1.9vw, 30px); max-width: 24.5em; }
   /* La primera línea de la bio arranca a la altura del borde de arriba de mis fotos. */
   .view-about .ab2.no-photo .ab2-bio p:first-child { margin-top: -0.33em; }
