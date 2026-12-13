@@ -517,6 +517,8 @@ ${site.aboutStrip || site.aboutPolaroids || site.aboutPhotos ? '' : site.aboutPh
 <!-- Mi nombre grande salió del About (04/12/2026, pedido mío): ya estaba en el logo de arriba y al empezar la bio. Queda oculto, para Google y las AIs. -->
 <h1 class="sr-only">${esc(site.name)}</h1>
 ${site.aboutPhotos ? `<!-- Mis fotos en una tirita horizontal, arriba de todo en el About (04/12/2026, pedido mío). -->\n<div class="ab2-row">${site.aboutPhotos.map((p) => `<figure class="ab2-row-photo">${img(p, '', false)}</figure>`).join('')}</div>` : site.aboutPolaroids ? `<!-- Mis polaroids reales (Labbet), chicas, derechas y en hilerita, como la tira de Henrik (04/12/2026). -->\n<div class="polas">${site.aboutPolaroids.map((p) => `<figure class="pola">${img(p, '', false)}</figure>`).join('')}</div>` : site.aboutStrip ? `<figure class="ab2-strip">${img(site.aboutStrip, '', false)}</figure>` : ''}
+<!-- La frase y la bio van juntas en un bloque (13/12/2026): en la compu es la mitad izquierda del About; en el celu no cambia nada. -->
+<div class="ab2-copy">
 <div class="ab2-head">
 <!-- Quién soy y dónde, claro y grande, arriba de la bio (04/12/2026, pedido mío, con la claridad del Info de Flo Pernet pero con mis palabras). -->
 <!-- "Director & Photographer." salió (13/12/2026, pedido mío): la bio nueva ya abre con mis roles (director, DP and photographer). -->
@@ -524,6 +526,7 @@ ${site.aboutPhotos ? `<!-- Mis fotos en una tirita horizontal, arriba de todo en
 </div>
 <div class="ab2-bio">
 ${(site.bioAbout || site.bio).map((p) => `<p>${esc(p).replace(/(\w+)-(\w+)/g, '<span class="nb">$1-$2</span>').replace(/“([^”]*)”/g, '<em class="q">“$1”</em>')}</p>`).join('\n')}
+</div>
 </div>
 </div>
 </div>

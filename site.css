@@ -1077,3 +1077,37 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   html[data-proj="h"] .p-nextlink { order: 5; align-self: flex-start; margin: 18px var(--gutter) 0; font-size: 14px; }
   html[data-proj="h"] .p-count, html[data-proj="h"] .p-progress, html[data-proj="h"] .p-ahead { display: none; }
 }
+
+/* ---------- About en dos mitades, en la compu (13/12/2026, en prueba: pedí verla) ----------
+   Mi About era una columna al centro: mucho blanco a los costados, y había que bajar para ver los nombres y el mail.
+   Desde 1100 px de ancho: a la izquierda, la frase y la bio; a la derecha, mis dos fotos (una al lado de la otra,
+   mirándose: ese es el sentido), los nombres y el mail. Entra todo en una pantalla.
+   Mis fotos quedan más chicas (el 04/12 pedí que no se vean tan grandes). En el celu y en la tablet no cambia nada.
+   Para volver a la columna de antes alcanza con borrar este bloque. */
+.ab2-copy { display: contents; }
+@media (min-width: 1100px) {
+  .view-about:not([hidden]) {
+    display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto 1.35fr auto; /* aire arriba y abajo: el bloque queda apenas más arriba del medio */
+    column-gap: clamp(44px, 5.4vw, 88px);
+    /* En monitores enormes no se estira más de 1900 px: mis fotos miden 960 px y se verían blandas. */
+    padding: clamp(16px, 3vh, 36px) max(var(--gutter), calc((100% - 1900px) / 2)) 0;
+  }
+  .view-about .ab2, .view-about .ab2-text { display: contents; }
+  .view-about .ab2-copy {
+    grid-column: 1; grid-row: 2 / span 4; align-self: start; min-width: 0;
+    display: flex; flex-direction: column; gap: clamp(14px, 2.4vh, 24px);
+  }
+  .view-about .ab2.no-photo .ab2-head { text-align: left; }
+  .view-about .ab2-claim > span:last-child { margin-top: -0.18em; font-size: clamp(21px, 1.8vw, 28px); line-height: 1.1; }
+  .view-about .ab2.no-photo .ab2-bio { width: 100%; max-width: none; }
+  .view-about .ab2.no-photo .ab2-bio p { font-size: clamp(21px, 1.9vw, 30px); max-width: 24.5em; }
+  .view-about .ab2.no-photo .ab2-row { grid-column: 2; grid-row: 2; width: 100%; max-width: none; gap: 10px; }
+  .view-about .ab3-clients { grid-column: 2; grid-row: 3; max-width: none; margin: clamp(22px, 3.6vh, 36px) 0 0; padding: 0; text-align: left; }
+  .view-about .ab3-clients h2 { margin: 0 0 10px; text-align: left; }
+  .view-about .names-line { max-width: none; margin: 0; text-align: left; font-size: clamp(14px, 1.08vw, 17px); line-height: 1.75; }
+  .view-about .ab3-contact { grid-column: 2; grid-row: 4; max-width: none; margin: clamp(22px, 3.6vh, 36px) 0 0; padding: 0; align-items: flex-start; text-align: left; }
+  .view-about .ab3-contact .ab3-mail { font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.01em; }
+  .view-about .ab3-contact .ab3-actions { justify-content: flex-start; margin-top: 12px; gap: 8px 18px; }
+  .view-about .foot { grid-column: 1 / -1; grid-row: 6; }
+}
