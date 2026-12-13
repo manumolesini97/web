@@ -158,7 +158,7 @@
       "place": "Paris",
       "year": "2025",
       "genre": "Fashion film",
-      "description": "A fashion film and portraits for Lacoste with Grigor Dimitrov.",
+      "description": "Fashion films and portraits for Lacoste with Grigor Dimitrov. Selected moments.",
       "about": [
         "Lacoste",
         "Grigor Dimitrov"
@@ -175,7 +175,7 @@
       "loops": {
         "0": "lacoste-clip-pasto.mp4"
       },
-      "type": "Fashion Film + Photographs",
+      "type": "Fashion Films + Photographs",
       "items": [
         {
           "src": "lacoste-photo-grigor-1.jpg",
@@ -865,7 +865,7 @@
       "genre": "Destination film",
       "type": "Destination Film",
       "home": false,
-      "description": "A destination film capturing the essence of Sevilla, where Spain meets the legacy of Al-Andalus. A personal piece, born from Andalusian roots. 2.6M views on Instagram.",
+      "description": "A destination film capturing the essence of Sevilla, where Spain meets the legacy of Al-Andalus. A personal piece, born from Andalusian roots. 2.6M views and 338K likes on Instagram.",
       "about": [
         "Sevilla"
       ],
@@ -941,7 +941,7 @@
     {
       "slug": "35mm",
       "title": "35mm",
-      "sub": "Marina Ruy Barbosa, Rodrigo Santoro, Chico Lachowski & Alexander Zverev",
+      "sub": "Marina Ruy Barbosa, Rodrigo Santoro, Chico Lachowski, Alexander Zverev & Stefanos Tsitsipas",
       "place": "",
       "year": "2025 – 2026",
       "onFilm": true,

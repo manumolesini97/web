@@ -15,6 +15,9 @@ const films = preview
   : allFilms;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Los nombres de la línea chica no se parten al cambiar de renglón (13/12/2026): en la portada, "Alexander / Zverev"
+// quedaba cortado en dos. El corte cae solo entre nombres (después de la coma, del & o del punto medio).
+const names = (s) => esc(s).split(/(, | &amp; | · )/).map((t, k) => (k % 2 ? t : `<span class="nb">${t}</span>`)).join('');
 const pad = (n) => String(n).padStart(2, '0');
 // El año no se muestra en ninguna página (decisión de Manu, 04/12/2026): queda solo en los datos para AI.
 const img = (p, cls, eager) =>
@@ -93,7 +96,7 @@ const rows = wheelItems
 <div class="row-text">
 <span class="eyebrow"><span class="num">${pad(k + 1)}</span>${[x.onFilm ? 'Photographs · Shot on film' : 'Photographs', x.place].filter(Boolean).map((t) => ` · ${esc(t)}`).join('')}</span>
 <h2 class="title"><a href="#stills-${x.slug}">${esc(x.title)}</a></h2>
-${x.sub ? `<p class="sub">${esc(x.sub)}</p>` : ''}
+${x.sub ? `<p class="sub">${names(x.sub)}</p>` : ''}
 </div>
 <a class="row-frames" href="#stills-${x.slug}" tabindex="-1" aria-hidden="true">
 ${tiles}
@@ -120,7 +123,7 @@ ${tiles}
 <div class="row-text">
 <span class="eyebrow"><span class="num">${pad(k + 1)}</span>${[f.personal ? 'Personal' : '', f.photos || (f.items || []).some((c) => !c.video) ? 'Film + Photographs' : 'Film', f.place].filter(Boolean).map((t) => ` · ${esc(t)}`).join('')}</span>
 <h2 class="title"><a href="#${f.slug}">${esc(f.title)}</a></h2>
-${f.sub ? `<p class="sub">${esc(f.sub)}</p>` : ''}
+${f.sub ? `<p class="sub">${names(f.sub)}</p>` : ''}
 </div>
 <a class="row-frames" href="#${f.slug}" tabindex="-1" aria-hidden="true">
 ${tiles}
@@ -223,7 +226,7 @@ ${shots}`}
 <div class="project-foot">
 <div class="p-info">
 <p class="p-title">${esc(f.title)}</p>
-${f.photosSub || f.sub ? `<p class="p-cred">${esc(f.photosSub || f.sub)}</p>` : ''}
+${f.photosSub || f.sub ? `<p class="p-cred">${names(f.photosSub || f.sub)}</p>` : ''}
 <p class="p-kind">${esc([f.type, f.photosOnFilm ? 'Shot on film' : '', f.place].filter(Boolean).join(' · '))}</p>
 </div>
 <p class="desc">${esc(f.description)}</p>
@@ -264,7 +267,7 @@ ${x.photos.map((p) => `<figure style="--r:${(p.w / p.h).toFixed(4)}">${img(p, ''
 <div class="project-foot">
 <div class="p-info">
 <p class="p-title">${esc(x.title)}</p>
-${x.sub ? `<p class="p-cred">${esc(x.sub)}</p>` : ''}
+${x.sub ? `<p class="p-cred">${names(x.sub)}</p>` : ''}
 <p class="p-kind">${esc([x.type || (x.onFilm ? 'Photographs · Shot on film' : 'Photographs'), x.place].filter(Boolean).join(' · '))}</p>
 </div>
 <p class="desc"></p>
