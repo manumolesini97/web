@@ -1135,7 +1135,8 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
    (esfumado, y después entero): no me gustaron y salieron. Lo que queda en prueba, solo desde 880 px de ancho
    (en el celu no cambia nada) y solo en la versión de revisión, con el selector "Home A · A auto · B" del menú:
    - A: la portada de hoy.
-   - A auto: la misma, y la rueda baja sola (lo hace el script; no cambia ningún estilo).
+   - A auto (data-hometest="auto"): la misma, y la rueda baja sola, con el mismo giro fluido que la B. El script
+     mueve cada fila de a poquito, así que acá las filas no llevan la transición de 850 ms de la rueda de hoy.
    - B (data-hometest="b" en <html>): como la portada de Henrik, una fila de frames con el título abajo, pero con mis
      frames de siempre (un frame por video; dos fotos 4:5 en las series de fotos, que ocupan el mismo lugar) y mi
      rueda puesta de costado, que gira sola y despacio. El script le dice a cada fila dónde va (--bx, --bz, --by). */
@@ -1155,16 +1156,23 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
     mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
   }
   /* Cada proyecto: el frame arriba y el título abajo, como Henrik. Va al medio de la pantalla y el script lo corre
-     de costado (--bx), lo aleja (--bz) y lo gira (--by), como si estuviera pegado a una rueda grande. */
+     de costado (--bx), lo aleja (--bz) y lo gira (--by), como si estuviera pegado a una rueda grande.
+     Todos los frames van sobre la misma línea (arreglo del 14/12/2026): cada fila se cuelga del medio de su frame.
+     Antes se colgaba del medio del bloque entero, y como el texto de 35mm ocupa tres renglones y el de los demás
+     uno, su frame quedaba unos 18 px más arriba que los de al lado. El texto cuelga abajo, siempre igual:
+     el título en un renglón y la línea chica en el siguiente. */
+  html[data-hometest="b"][data-home="a"] .wheel { perspective-origin: 50% calc(50% - 22px); }
   html[data-hometest="b"][data-home="a"][data-dens="b"][data-comp="1"] .wheel .row {
     display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; row-gap: 10px;
-    left: 50%; right: auto; top: 50%; width: var(--bw); padding: 0;
-    transform: translate(-50%, -50%) translate3d(var(--bx, 0px), 0, var(--bz, 0px)) rotateY(var(--by, 0deg));
+    left: 50%; right: auto; top: calc(50% - 22px); width: var(--bw); padding: 0;
+    /* El frame mide --bw de ancho por --bw / 1,6 de alto: su medio está a --bw / 3,2 del borde de arriba. */
+    transform: translate(-50%, calc(var(--bw) / -3.2)) translate3d(var(--bx, 0px), 0, var(--bz, 0px)) rotateY(var(--by, 0deg));
+    transform-origin: 50% calc(var(--bw) / 3.2);
     transition: none; will-change: transform;
   }
   html[data-hometest="b"][data-home="a"][data-dens="b"][data-comp="1"] .row-hero { order: -1; width: 100%; height: auto; aspect-ratio: 16 / 10; }
   html[data-hometest="b"][data-home="a"][data-dens="b"][data-comp="1"] .row-text {
-    display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 9px;
+    display: flex; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 3px;
     width: auto; padding: 0; text-align: left; container-type: normal;
   }
   html[data-hometest="b"][data-home="a"][data-dens="b"][data-comp="1"] .row .eyebrow { display: none; }
@@ -1174,6 +1182,9 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   html[data-hometest="b"][data-home="a"][data-dens="b"][data-comp="1"] .row .sub {
     align-self: auto; justify-self: auto; margin-top: 0; text-align: left; font-size: 12.5px; color: var(--muted);
   }
+  /* A auto · el script mueve las filas cuadro a cuadro: sin la transición de la rueda de hoy, que las haría ir a los saltos. */
+  html[data-hometest="auto"] .wheel.ready .row { transition: none; will-change: transform; }
+
   /* Las flechas de abajo pasan a ser izquierda y derecha. */
   html[data-hometest="b"] #prev svg, html[data-hometest="b"] #next svg { transform: rotate(-90deg); }
 }
