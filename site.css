@@ -1083,4 +1083,8 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   .ab2.no-photo .ab2-bio, .ab2.no-photo .ab2-row { max-width: max(34em, min(72vw, 1212px)); }
   .ab2.no-photo .ab2-bio p { font-size: clamp(21px, 2.2vw, 37px); max-width: none; }
   .names-line { max-width: max(44em, min(72vw, 1212px)); }
+  /* Mis fotos, abajo de la bio y más chicas (13/12/2026, pedido mío; en prueba). Antes iban arriba, del ancho de la bio:
+     lo primero que se veía eran dos fotos mías y la bio quedaba cortada. Ahora se lee la bio entera y abajo van las fotos,
+     al centro, a la mitad del ancho de la bio. En el celu siguen arriba, como las aprobé. */
+  .ab2.no-photo .ab2-row { order: 1; max-width: max(17em, min(36vw, 606px)); }
 }
