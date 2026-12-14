@@ -123,7 +123,7 @@
       /* En las portadas que giran solas, la rueda va hasta ese proyecto por el camino más corto, sin saltar. */
       var hop = k - flowGoal;
       hop = (((hop + n / 2) % n) + n) % n - n / 2;
-      flowGoal += hop; stirred = now(); flowRun();
+      flowGoal += hop; flowDrive = 0; stirred = now(); flowRun(); /* sin el empujón del giro solo: queda justo al medio */
       return;
     }
     i = k; place();
@@ -131,7 +131,7 @@
   /* Un paso de la rueda: en A, de a dos proyectos; en la grilla no gira. */
   function spin(dir) {
     if (gridMode()) return;
-    if (flowMode()) { flowGoal = Math.round(flowGoal) + dir; stirred = now(); flowRun(); return; }
+    if (flowMode()) { flowGoal = Math.round(flowGoal) + dir; flowDrive = 0; stirred = now(); flowRun(); return; }
     if (pairMode()) {
       var np = Math.ceil(n / 2);
       go((((Math.floor(i / 2) + dir) % np + np) % np) * 2);
@@ -802,6 +802,31 @@
       location.hash = back === 'work' ? 'films' : back;
     });
   });
+
+  /* ---------- Versión de revisión: probar los loops de Sevilla en la portada (14/12/2026) ----------
+     Manu pidió tres opciones de loop para Sevilla. El menú de la versión de revisión trae "Sevilla loop 1 2 3":
+     cada número pone ese loop en el frame de Sevilla (y en la lista de Work), lleva la rueda hasta ahí y la deja
+     quieta unos segundos para mirarlo. La web publicada no trae el selector. */
+  var loopTest = $('#loop-test');
+  if (loopTest) {
+    $$('button', loopTest).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var slug = loopTest.getAttribute('data-slug'), src = 'assets/video/' + b.getAttribute('data-loop');
+        var k = slugs.indexOf(slug);
+        $$('button', loopTest).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        if (k < 0) return;
+        $$('video', rows[k]).forEach(function (v) {
+          v.dataset.src = src;
+          if (v.getAttribute('src')) v.setAttribute('src', src);
+        });
+        $$('.work-item[href="#' + slug + '"]').forEach(function (a) { a.dataset.media = src; });
+        if (current !== 'films') location.hash = 'films';
+        go(k);
+        flowOn = '';                  /* que la rueda vuelva a mirar qué videos tienen que andar */
+        stirred = now() + 10000;      /* y se quede unos 11 segundos en Sevilla */
+      });
+    });
+  }
 
   /* ---------- Work: al pasar el mouse por un título, su clip o su foto aparece detrás de los títulos ----------
      (14/12/2026, pedido de Manu: "como Flo, que se vea atrás de las palabras, así no tapa".) Antes era una cajita

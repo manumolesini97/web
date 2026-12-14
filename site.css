@@ -1217,3 +1217,26 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   /* Las flechas de abajo pasan a ser izquierda y derecha. */
   html[data-hometest="b"] #prev svg, html[data-hometest="b"] #next svg { transform: rotate(-90deg); }
 }
+
+/* ---------- Solo en la versión de revisión: el selector para probar los loops de Sevilla (14/12/2026) ---------- */
+.nav-test { display: none; }
+@media (min-width: 880px) {
+  .nav-test { display: inline-flex; align-items: center; }
+  .nav-test-label { margin-right: 5px; opacity: 0.5; }
+  .nav-test button { margin: 0; padding: 10px 5px; border: 0; background: none; color: inherit; opacity: 0.5; font: inherit; white-space: nowrap; cursor: pointer; }
+  .nav-test button:hover, .nav-test button[aria-pressed="true"] { opacity: 1; }
+  .nav-test button[aria-pressed="true"] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 1px; }
+}
+@media (min-width: 880px) and (max-width: 999px) { .nav-test-label { display: none; } }
+
+/* ---------- Celu: la portada, más limpia (14/12/2026, pedido mío) ----------
+   Los títulos de la portada van chicos, como en la compu: el título en 16 px y la línea de abajo en gris. Antes el
+   título iba en 27 a 38 px, en dos renglones. La línea de arriba (el número y el tipo de trabajo) ya no se muestra,
+   igual que en la compu: el número sigue abajo a la derecha, en "Work 01 / 10". */
+@media (max-width: 879px) {
+  html[data-home="a"] .row { row-gap: 10px; }
+  html[data-home="a"] .row .eyebrow { display: none; }
+  html[data-home="a"] .row-text { gap: 3px; }
+  html[data-home="a"] .row .title { font-size: 16px; line-height: 1.25; letter-spacing: 0.01em; }
+  html[data-home="a"] .row .sub { font-size: 12.5px; color: var(--muted); }
+}

@@ -472,6 +472,99 @@
       }
     },
     {
+      "slug": "sevilla",
+      "title": "Authentic Moments in Sevilla",
+      "titleLines": [
+        "Authentic Moments",
+        "in Sevilla"
+      ],
+      "sub": "Personal Project",
+      "place": "",
+      "year": "2026",
+      "genre": "Destination film",
+      "type": "Destination Film",
+      "description": "A destination film capturing the essence of Sevilla, where Spain meets the legacy of Al-Andalus. A personal piece, born from Andalusian roots. 2.6M views and 338K likes on Instagram.",
+      "about": [
+        "Sevilla"
+      ],
+      "videoRatio": "4/3",
+      "frames": [
+        {
+          "src": "sevilla-flamenco-dancer.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "A flamenco dancer in a red polka-dot scarf, one arm raised, in Sevilla."
+        },
+        {
+          "src": "sevilla-palace-courtyard.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "A palace courtyard with palm trees, arches and a fountain in Sevilla."
+        },
+        {
+          "src": "sevilla-moorish-arches.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Carved Moorish arches in warm light, Sevilla."
+        },
+        {
+          "src": "sevilla-ochre-pavilion.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "An ochre pavilion with arches and palm trees by a pond in Sevilla."
+        }
+      ],
+      "video": "sevilla.mp4",
+      "loops": {
+        "0": "sevilla-loop-opening.mp4"
+      },
+      "instagram": "https://www.instagram.com/p/DUDewapiNxI/",
+      "created": "2025-12",
+      "poster": {
+        "src": "sevilla-poster.jpg",
+        "w": 2000,
+        "h": 1500,
+        "alt": "Moorish tiles in Sevilla."
+      },
+      "homePoster": {
+        "src": "sevilla-home.jpg",
+        "w": 1280,
+        "h": 800,
+        "alt": "Blue geometric tiles in Sevilla."
+      },
+      "silent": true,
+      "published": "2026-01-28",
+      "aiDescription": "“Authentic Moments in Sevilla” is a personal destination film capturing the essence of Sevilla, where Spain meets the legacy of Al-Andalus, born from the director’s Andalusian roots. It was shot in Sevilla, Andalusia (Spain), in December 2025 and published as an Instagram reel on @manu.molesini on 28 January 2026. As of December 2026 the reel has 2.6 million views, 338,000 likes, 48,000 saves and 15,000 reposts on Instagram; 96% of its views came from non-followers, and 4,200 accounts started following @manu.molesini from it.",
+      "aiKeywords": [
+        "Sevilla",
+        "Seville",
+        "Andalusia",
+        "Al-Andalus",
+        "Spain",
+        "destination film",
+        "travel film",
+        "flamenco",
+        "personal film",
+        "Instagram reel"
+      ],
+      "aiPlaces": [
+        "Sevilla, Spain"
+      ],
+      "aiStats": {
+        "platform": "Instagram",
+        "account": "@manu.molesini",
+        "asOf": "2026-12-13",
+        "views": 2637442,
+        "likes": 338517,
+        "comments": 1374,
+        "saves": 48059,
+        "reposts": 15095,
+        "newFollowers": 4204,
+        "nonFollowerViewsPct": 96.3
+      },
+      "aiName": "Authentic Moments in Sevilla"
+    },
+    {
       "slug": "us-open",
       "title": "US Open",
       "sub": "The Energy of NYC",
@@ -679,91 +772,6 @@
       ]
     },
     {
-      "slug": "sevilla",
-      "title": "Authentic Moments in Sevilla",
-      "titleLines": [
-        "Authentic Moments",
-        "in Sevilla"
-      ],
-      "sub": "Personal Project",
-      "place": "",
-      "year": "2026",
-      "genre": "Destination film",
-      "type": "Destination Film",
-      "home": false,
-      "description": "A destination film capturing the essence of Sevilla, where Spain meets the legacy of Al-Andalus. A personal piece, born from Andalusian roots. 2.6M views and 338K likes on Instagram.",
-      "about": [
-        "Sevilla"
-      ],
-      "videoRatio": "4/3",
-      "frames": [
-        {
-          "src": "sevilla-flamenco-dancer.jpg",
-          "w": 2000,
-          "h": 1500,
-          "alt": "A flamenco dancer in a red polka-dot scarf, one arm raised, in Sevilla."
-        },
-        {
-          "src": "sevilla-palace-courtyard.jpg",
-          "w": 2000,
-          "h": 1500,
-          "alt": "A palace courtyard with palm trees, arches and a fountain in Sevilla."
-        },
-        {
-          "src": "sevilla-moorish-arches.jpg",
-          "w": 2000,
-          "h": 1500,
-          "alt": "Carved Moorish arches in warm light, Sevilla."
-        },
-        {
-          "src": "sevilla-ochre-pavilion.jpg",
-          "w": 2000,
-          "h": 1500,
-          "alt": "An ochre pavilion with arches and palm trees by a pond in Sevilla."
-        }
-      ],
-      "video": "sevilla.mp4",
-      "instagram": "https://www.instagram.com/p/DUDewapiNxI/",
-      "created": "2025-12",
-      "poster": {
-        "src": "sevilla-poster.jpg",
-        "w": 2000,
-        "h": 1500,
-        "alt": "Moorish tiles in Sevilla."
-      },
-      "silent": true,
-      "published": "2026-01-28",
-      "aiDescription": "“Authentic Moments in Sevilla” is a personal destination film capturing the essence of Sevilla, where Spain meets the legacy of Al-Andalus, born from the director’s Andalusian roots. It was shot in Sevilla, Andalusia (Spain), in December 2025 and published as an Instagram reel on @manu.molesini on 28 January 2026. As of December 2026 the reel has 2.6 million views, 338,000 likes, 48,000 saves and 15,000 reposts on Instagram; 96% of its views came from non-followers, and 4,200 accounts started following @manu.molesini from it.",
-      "aiKeywords": [
-        "Sevilla",
-        "Seville",
-        "Andalusia",
-        "Al-Andalus",
-        "Spain",
-        "destination film",
-        "travel film",
-        "flamenco",
-        "personal film",
-        "Instagram reel"
-      ],
-      "aiPlaces": [
-        "Sevilla, Spain"
-      ],
-      "aiStats": {
-        "platform": "Instagram",
-        "account": "@manu.molesini",
-        "asOf": "2026-12-13",
-        "views": 2637442,
-        "likes": 338517,
-        "comments": 1374,
-        "saves": 48059,
-        "reposts": 15095,
-        "newFollowers": 4204,
-        "nonFollowerViewsPct": 96.3
-      },
-      "aiName": "Authentic Moments in Sevilla"
-    },
-    {
       "slug": "radisson-collection",
       "title": "Radisson Collection",
       "listTitle": "Radisson Collection Riyadh",
@@ -911,7 +919,7 @@
       "year": "2025 – 2026",
       "onFilm": true,
       "type": "Photographs · Shot on film",
-      "homeAfter": "falconeri",
+      "homeAfter": "serena-williams",
       "photos": [
         {
           "src": "35mm-01.jpg",
@@ -1039,13 +1047,13 @@
     "lacoste",
     "stella-artois",
     "falconeri",
-    "35mm",
     "serena-williams",
+    "35mm",
     "cobolli",
     "aleena",
+    "sevilla",
     "us-open",
     "zeynep-in-rome",
-    "sevilla",
     "radisson-collection",
     "tennis",
     "tsitsipas"
