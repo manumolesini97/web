@@ -316,7 +316,7 @@ ${s.photos.map((p) => `<figure>${img(p, '', false)}</figure>`).join('\n')}
 const clipOf = (f) => (f.loops && (f.loops['0'] || Object.values(f.loops)[0])) || f.video;
 const everything = [
   ...films.map((f) => ({
-    slug: f.slug, href: `#${f.slug}`, title: f.title, sub: f.sub, type: f.type || f.genre || 'Film', pic: f.frames[0], year: f.year,
+    slug: f.slug, href: `#${f.slug}`, title: f.title, list: f.listTitle, sub: f.sub, type: f.type || f.genre || 'Film', pic: f.frames[0], year: f.year,
     kind: clipOf(f) ? 'video' : 'photo', media: clipOf(f) ? `assets/video/${clipOf(f)}` : `assets/img/${f.frames[0].src}`,
   })),
   ...stills.map((x) => ({
@@ -324,19 +324,21 @@ const everything = [
     kind: 'photo', media: `assets/img/${x.photos[0].src}`,
   })),
 ];
-// Lo más nuevo primero, por el último año de cada trabajo ("2025 – 2026" cuenta como 2026); con el mismo año, queda el orden elegido.
-const latest = (e) => Math.max(0, ...(String(e.year || '').match(/\d{4}/g) || []).map(Number));
-const ordered = (workOrder || everything.map((e) => e.slug)).map((slug) => everything.find((e) => e.slug === slug)).filter(Boolean)
-  .sort((a, b) => latest(b) - latest(a));
+// El orden de la lista (14/12/2026, decisión de Manu): el de workOrder, tal cual. Sigue a la portada de izquierda a
+// derecha (arranca en el proyecto que se ve a la izquierda al abrir) y termina con los trabajos que no están en la
+// portada. Antes iba lo más nuevo primero, por año; pero el año ya no se ve en la lista.
+const ordered = (workOrder || everything.map((e) => e.slug)).map((slug) => everything.find((e) => e.slug === slug)).filter(Boolean);
 // Work, más limpia (14/12/2026, pedido de Manu): en la página se ve solo el título de cada trabajo. El talento o
 // cliente, el tipo y el año siguen acá, en el código, para los lectores de pantalla y las AIs (site.css los esconde).
 // --wn, en la sección, le dice a site.css cuántos trabajos hay, para repartirlos en el alto de la pantalla.
+// listTitle (opcional, en content.json): el título como va en esta lista cuando solo no alcanza. Radisson Collection lleva
+// acá su ciudad, "Radisson Collection Riyadh" (14/12/2026, OK de Manu): en su página la ciudad sigue siendo la línea de abajo.
 const workList = ordered
   .map(
     (e, k) => `<li><a class="work-item" href="${e.href}" data-kind="${e.kind}" data-media="${e.media}" data-poster="assets/img/${e.pic.src}">
 <span class="work-num" aria-hidden="true">${pad(k + 1)}</span>
-<span class="work-name">${esc(e.title)}</span>
-<span class="work-sub">${esc(e.sub || '')}</span>
+<span class="work-name">${esc(e.list || e.title)}</span>
+<span class="work-sub">${esc(e.list ? '' : e.sub || '')}</span>
 <span class="work-type">${esc(e.type)}</span>
 <span class="work-year">${esc(e.year || '')}</span>
 </a></li>`
