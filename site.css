@@ -1303,3 +1303,10 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   .names-line a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 }
 .names-line a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- La caption en varios renglones (14/12/2026, pedido mío para Sevilla) ----------
+   Cada idea en su línea, con un respiro mínimo entre una y otra, para que se lea clarito. */
+.desc-line { display: block; }
+.desc-line + .desc-line { margin-top: 3px; }
+/* Las palabras con guion (Al-Andalus, bite-size) no se parten al final del renglón. */
+.desc .nb { white-space: nowrap; }

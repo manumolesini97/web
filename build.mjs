@@ -17,6 +17,15 @@ const films = preview
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Los nombres de la línea chica no se parten al cambiar de renglón (13/12/2026): en la portada, "Alexander / Zverev"
 // quedaba cortado en dos. El corte cae solo entre nombres (después de la coma, del & o del punto medio).
+// La caption de un trabajo puede venir en varios renglones (\n en content.json): cada uno va en su línea, para que
+// se lea clarito (Sevilla, 14/12/2026: el film, por qué es personal y los números, uno abajo del otro).
+// Las palabras con guion (Al-Andalus, bite-size) no se parten al final del renglón.
+const caption = (s) => {
+  const rows = esc(s || '').split('\n').map((t) => t.trim()).filter(Boolean)
+    .map((t) => t.replace(/[A-Za-zÀ-ÿ0-9]+(?:-[A-Za-zÀ-ÿ0-9]+)+/g, (w) => `<span class="nb">${w}</span>`));
+  return rows.length > 1 ? rows.map((t) => `<span class="desc-line">${t}</span>`).join('') : rows.join('');
+};
+const oneLine = (s) => (s || '').replace(/\s*\n\s*/g, ' ');
 const names = (s) => esc(s).split(/(, | &amp; | · )/).map((t, k) => (k % 2 ? t : `<span class="nb">${t}</span>`)).join('');
 const pad = (n) => String(n).padStart(2, '0');
 // El año no se muestra en ninguna página (decisión de Manu, 04/12/2026): queda solo en los datos para AI.
@@ -245,7 +254,7 @@ ${shots}`}
 ${f.photosSub || f.sub ? `<p class="p-cred">${names(f.photosSub || f.sub)}</p>` : ''}
 <p class="p-kind">${esc([f.type, f.photosOnFilm ? 'Shot on film' : '', f.place].filter(Boolean).join(' · '))}</p>
 </div>
-<p class="desc">${esc(f.description)}</p>
+<p class="desc">${caption(f.description)}</p>
 <div class="p-side">
 ${f.instagram ? `<a class="more" href="${esc(f.instagram)}">Watch with sound on Instagram ${arrow('right')}</a>` : ''}
 <span class="p-count" aria-hidden="true"></span>
@@ -288,7 +297,7 @@ ${x.photos.map((p) => `<figure style="--r:${(p.w / p.h).toFixed(4)}">${img(p, ''
 ${x.sub ? `<p class="p-cred">${names(x.sub)}</p>` : ''}
 <p class="p-kind">${esc([x.type || (x.onFilm ? 'Photographs · Shot on film' : 'Photographs'), x.place].filter(Boolean).join(' · '))}</p>
 </div>
-<p class="desc">${esc(x.description || '')}</p>
+<p class="desc">${caption(x.description)}</p>
 <div class="p-side">
 <span class="p-count" aria-hidden="true"></span>
 <a class="p-nextlink" href="#${after.slug}"><span>Next — ${esc(after.title)}</span>${arrow('right')}</a>
@@ -412,7 +421,7 @@ const ld = {
       ...(f.aiTitle ? { alternateName: f.aiTitle } : {}),
       // "Filmed by" cuando filmé pero no dirigí al talento (Serena, 04/12/2026).
       // aiDescription, aiBrand y aiKeywords: datos que no se ven, solo para Google y las AIs (Aleena, 09/12/2026: Manu quiere ser discreta).
-      description: `${f.aiDescription || f.description} ${f.creditVerb || 'Directed'} by ${site.name}.`,
+      description: `${oneLine(f.aiDescription || f.description)} ${f.creditVerb || 'Directed'} by ${site.name}.`,
       ...(f.aiBrand
         ? { sponsor: { '@type': 'Organization', name: f.aiBrand.name, ...(f.aiBrand.url ? { url: f.aiBrand.url } : {}), ...(f.aiBrand.city ? { address: { '@type': 'PostalAddress', addressLocality: f.aiBrand.city, addressCountry: f.aiBrand.country } } : {}) } }
         : {}),
@@ -456,7 +465,7 @@ const ld = {
       dateCreated: s.year || undefined,
       // aiDescription: la caption para Google y las AIs, con las palabras que la gente busca ("celebrity") y quién es
       // quién. En la página va la caption corta, con mi palabra de industria, "talent" (14/12/2026).
-      ...(s.aiDescription || s.description ? { description: s.aiDescription || s.description } : s.onFilm ? { description: 'Photographs shot on film.' } : {}),
+      ...(s.aiDescription || s.description ? { description: oneLine(s.aiDescription || s.description) } : s.onFilm ? { description: 'Photographs shot on film.' } : {}),
       creator: { '@id': person },
     })),
   ],
