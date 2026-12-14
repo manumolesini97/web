@@ -340,9 +340,9 @@ const everything = [
     kind: 'photo', media: `assets/img/${x.photos[0].src}`,
   })),
 ];
-// El orden de la lista (14/12/2026, decisión de Manu): el de workOrder, tal cual. Sigue a la portada de izquierda a
-// derecha (arranca en el proyecto que se ve a la izquierda al abrir) y termina con los trabajos que no están en la
-// portada. Antes iba lo más nuevo primero, por año; pero el año ya no se ve en la lista.
+// El orden de la lista (14/12/2026, decisión de Manu): el de workOrder, tal cual. Es mi propio orden para esta página
+// (a la tarde lo cambié: ya no copia a la portada): primero moda y marcas, después tenis, hospitality y lo personal.
+// Antes iba lo más nuevo primero, por año; pero el año ya no se ve en la lista.
 const ordered = (workOrder || everything.map((e) => e.slug)).map((slug) => everything.find((e) => e.slug === slug)).filter(Boolean);
 // Los nombres de "Selected clients & talent" llevan a su trabajo (14/12/2026, idea de Cami, OK de Manu): site.nameLinks
 // dice a qué página va cada nombre (el slug de un film, o stills-<slug> para una serie de fotos). Un nombre sin trabajo
