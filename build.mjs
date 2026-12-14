@@ -326,6 +326,9 @@ const everything = [
 const latest = (e) => Math.max(0, ...(String(e.year || '').match(/\d{4}/g) || []).map(Number));
 const ordered = (workOrder || everything.map((e) => e.slug)).map((slug) => everything.find((e) => e.slug === slug)).filter(Boolean)
   .sort((a, b) => latest(b) - latest(a));
+// Work, más limpia (14/12/2026, pedido de Manu): en la página se ve solo el título de cada trabajo. El talento o
+// cliente, el tipo y el año siguen acá, en el código, para los lectores de pantalla y las AIs (site.css los esconde).
+// --wn, en la sección, le dice a site.css cuántos trabajos hay, para repartirlos en el alto de la pantalla.
 const workList = ordered
   .map(
     (e, k) => `<li><a class="work-item" href="${e.href}" data-kind="${e.kind}" data-media="${e.media}" data-poster="assets/img/${e.pic.src}">
@@ -501,7 +504,7 @@ ${series}
 ${foot}
 </section>
 
-<section class="view view-work" data-view="work" aria-label="Work" hidden>
+<section class="view view-work" data-view="work" aria-label="Work" style="--wn:${ordered.length}" hidden>
 <h1 class="sr-only">Work</h1>
 <div class="work">
 <ul class="work-list">

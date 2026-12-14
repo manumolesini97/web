@@ -1130,6 +1130,36 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   .ab3-contact .ig { padding: calc(var(--u) * 0.75) 0; }
 }
 
+/* ---------- Work, más limpia (14/12/2026, pedido mío) ----------
+   Quise la página Work + solo con los títulos, con letra más chica y más aire entre uno y otro: limpia, como el
+   índice de Henrik o la home de Flo Pernet. Antes cada fila llevaba número, título de 37 px, talento o cliente,
+   tipo y año, y medía 52 px de alto (en una laptop de 1440).
+   - Solo el título, al centro (como la lista de Flo), en mayúsculas finitas: 20 px en una laptop de 1440.
+   - La lista ocupa la pantalla: el alto de cada renglón (--wp) sale del alto de la pantalla dividido la cantidad
+     de trabajos (--wn, que pone build.mjs), entre 36 y 54 px. La letra mide el 42 % de ese alto, así entre un
+     título y el otro queda el doble de aire que antes.
+   - El número ya no va. El talento o cliente, el tipo y el año no se ven, pero siguen en el código para los
+     lectores de pantalla y las AIs.
+   - Sigue igual: el fondo negro, el preview que acompaña al cursor y que los demás títulos se apagan.
+   En el celu, lo mismo (ahí la letra además no pasa del 4,6 % del ancho, para que los títulos largos entren). */
+.view-work:not([hidden]) { display: flex; flex-direction: column; }
+.view-work { --wp: clamp(36px, calc((100vh - 170px) / var(--wn, 13)), 54px); }
+@supports (height: 100dvh) { .view-work { --wp: clamp(36px, calc((100dvh - 170px) / var(--wn, 13)), 54px); } }
+.view-work .work { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 0; padding: 10px 0 6px; }
+.view-work .work-list { flex: 0 0 auto; }
+.view-work .foot { flex: 0 0 auto; }
+.view-work .work-item { display: flex; align-items: center; justify-content: center; min-height: var(--wp); padding: 2px var(--gutter); text-align: center; }
+.view-work .work-name { font-size: calc(var(--wp) * 0.42); font-weight: 400; letter-spacing: 0.04em; line-height: 1.15; }
+.view-work .work-num { display: none; }
+.view-work .work-sub, .view-work .work-type, .view-work .work-year {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+@media (max-width: 879px) {
+  .view-work .work-item { padding: 2px var(--gutter); }
+  .view-work .work-name { font-size: min(calc(var(--wp) * 0.42), 4.6vw); }
+  .view-work .work-sub, .view-work .work-type, .view-work .work-year { display: block; }
+}
+
 /* ---------- Portadas en prueba (13/12/2026, ideas mías) ----------
    En la compu, el lado derecho de la portada me queda vacío. Primero probé un segundo still al lado de cada frame
    (esfumado, y después entero): no me gustaron y salieron. Lo que queda en prueba, solo desde 880 px de ancho
