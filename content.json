@@ -800,36 +800,39 @@
       "videoRatio": "4/3",
       "frames": [
         {
-          "src": "radisson-collection-still-01.jpg",
+          "src": "radisson-collection-riyadh-01.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Two guests watching the sunset over the water."
+        },
+        {
+          "src": "radisson-collection-riyadh-02.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "Palm trees seen from above."
+        },
+        {
+          "src": "radisson-collection-riyadh-03.jpg",
+          "w": 2000,
+          "h": 1500,
+          "alt": "A book page that reads “Nature as Teacher” in Arabic and English."
+        },
+        {
+          "src": "radisson-collection-riyadh-04.jpg",
           "w": 2000,
           "h": 1500,
           "alt": "A guest with a cup of tea, backlit by the morning sun among the trees."
         },
         {
-          "src": "radisson-collection-still-02.jpg",
+          "src": "radisson-collection-riyadh-05.jpg",
           "w": 2000,
           "h": 1500,
-          "alt": "A hand reaching for bougainvillea against the sun."
-        },
-        {
-          "src": "radisson-collection-still-03.jpg",
-          "w": 2000,
-          "h": 1500,
-          "alt": "Giraffes reflected in a car mirror."
-        },
-        {
-          "src": "radisson-collection-still-04.jpg",
-          "w": 2000,
-          "h": 1500,
-          "alt": "Two giraffes in the desert."
-        },
-        {
-          "src": "radisson-collection-still-05.jpg",
-          "w": 2000,
-          "h": 1500,
-          "alt": "Two guests watching the sunset over the water."
+          "alt": "A figure walking along a dune at sunset."
         }
       ],
+      "loops": {
+        "0": "radisson-collection-loop.mp4"
+      },
       "instagram": "",
       "poster": {
         "src": "radisson-collection-poster.jpg",
