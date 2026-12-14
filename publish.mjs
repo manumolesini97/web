@@ -75,6 +75,8 @@ if (args[0] === '--html') {
   };
   for (const [name, text] of Object.entries(pieces)) writeFileSync(join(out, name), text);
   writeFileSync(join(out, '.nojekyll'), '');
+  // El ícono de la pestaña (15/12/2026): los navegadores también lo piden solos en /favicon.ico, así que va en la raíz.
+  if (existsSync(here('favicon.ico'))) copyFileSync(here('favicon.ico'), join(out, 'favicon.ico'));
 
   // Los archivos que la web nombra (imágenes, videos, fuentes y el lector de los films), y las licencias.
   const named = new Set();

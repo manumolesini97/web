@@ -515,6 +515,10 @@ const html = `<!DOCTYPE html>
 <meta property="og:image" content="${site.url}/assets/img/${og}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 ${preview ? '' : '<link rel="preconnect" href="https://stream.mux.com" crossorigin>\n'}<link rel="preload" href="assets/fonts/schibsted-grotesk-400-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/noto-serif-display-condensed-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
