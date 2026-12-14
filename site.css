@@ -1128,8 +1128,10 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
      menos 19 px: los 15 px en blanco que ya trae la cabecera abajo de las letras del logo y los 4 de .ab2-text. */
   .ab2.no-photo { padding-top: calc(var(--u) * 3.14 - 19px); padding-bottom: 0; }
   .ab2.no-photo .ab2-text { max-width: none; gap: calc(var(--u) * 2.4); }
-  /* La bio: 34,5 letras de ancho en cualquier pantalla, así sus renglones cortan siempre en el mismo lugar (3, 3 y 2). */
-  .ab2.no-photo .ab2-bio { max-width: calc(var(--u) * 88.2); text-align: center; }
+  /* La bio: el mismo ancho, medido en letras, en cualquier pantalla: así sus renglones cortan siempre en el mismo lugar
+     (3, 3 y 2). 14/12/2026: con la bio nueva, más corta, el segundo párrafo entraba en dos renglones largos y quedaba más
+     ancho que el primero; la angosté (de 88,2 a 78) para que los dos vuelvan a tener tres renglones parejos. */
+  .ab2.no-photo .ab2-bio { max-width: calc(var(--u) * 78); text-align: center; }
   .ab2.no-photo .ab2-bio p { font-size: calc(var(--u) * 2.556); line-height: 1.42; max-width: none; margin-bottom: 0.62em; text-wrap: balance; }
   .ab2.no-photo .ab2-bio p:last-child { margin-bottom: 0; }
   /* Mis fotos, arriba de la bio y al centro (13/12/2026, pedido mío): 222 px cada una en una laptop de 1440 (las agrandé

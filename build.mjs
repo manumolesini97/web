@@ -528,8 +528,9 @@ ${site.aboutStrip || site.aboutPolaroids || site.aboutPhotos ? '' : site.aboutPh
 ${site.aboutPhotos ? `<!-- Mis fotos en una tirita horizontal, arriba de todo en el About (04/12/2026, pedido mío). -->\n<div class="ab2-row">${site.aboutPhotos.map((p) => `<figure class="ab2-row-photo">${img(p, '', false)}</figure>`).join('')}</div>` : site.aboutPolaroids ? `<!-- Mis polaroids reales (Labbet), chicas, derechas y en hilerita, como la tira de Henrik (04/12/2026). -->\n<div class="polas">${site.aboutPolaroids.map((p) => `<figure class="pola">${img(p, '', false)}</figure>`).join('')}</div>` : site.aboutStrip ? `<figure class="ab2-strip">${img(site.aboutStrip, '', false)}</figure>` : ''}
 <!-- La bio abre directo con mi nombre (13/12/2026, pedido mío). Antes tenía arriba "Director & Photographer." y "London based. Worldwide reach.":
      mis roles ya están en la primera frase de la bio, y dónde estoy basada pasó abajo, como etiqueta de mi mail. -->
+<!-- En content.json, una virgulilla (~) dentro de la bio es un espacio que no corta el renglón: "really~are" va siempre junto (14/12/2026). -->
 <div class="ab2-bio">
-${(site.bioAbout || site.bio).map((p) => `<p>${esc(p).replace(/(\w+)-(\w+)/g, '<span class="nb">$1-$2</span>').replace(/“([^”]*)”/g, '<em class="q">“$1”</em>')}</p>`).join('\n')}
+${(site.bioAbout || site.bio).map((p) => `<p>${esc(p).replace(/~/g, '&nbsp;').replace(/(\w+)-(\w+)/g, '<span class="nb">$1-$2</span>').replace(/“([^”]*)”/g, '<em class="q">“$1”</em>')}</p>`).join('\n')}
 </div>
 </div>
 </div>
