@@ -763,7 +763,12 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   position: absolute; left: 0; top: 0; display: block; width: 0; height: 0; max-width: none; object-fit: cover;
   opacity: 0; transition: opacity 260ms ease;
 }
-.work-hover video.on, .work-hover img.on { opacity: 1; }
+/* Un poco más oscuro (14/12/2026, pedido mío): con el clip a pleno, los otros títulos (que quedan apagados) se
+   perdían sobre los frames claros. Ahora la capa se muestra al 60 %, sobre el negro de la página: es como bajarle
+   más o menos un stop y medio. Es solo cómo se muestra acá: el archivo del clip y la foto no se tocan, y en la
+   página de cada trabajo se ven tal cual. */
+.work-hover { --luz: 0.6; }
+.work-hover video.on, .work-hover img.on { opacity: var(--luz); }
 .view-work .work, .view-work .foot { position: relative; z-index: 1; }
 @media (hover: none), (pointer: coarse), (max-width: 879px) { .work-hover { display: none; } }
 /* El título que se señala lleva una sombra suave, para que se lea cuando cae sobre un frame claro (un saco blanco,
@@ -1179,6 +1184,13 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   .view-work .work-item { padding: 2px var(--gutter); }
   .view-work .work-name { font-size: min(calc(var(--wp) * 0.42), 4.6vw); }
   .view-work .work-sub, .view-work .work-type, .view-work .work-year { display: block; }
+}
+/* En el celu, letra más chica (14/12/2026, pedido mío): quise que Work se sienta igual de limpia que en la compu.
+   Antes los títulos medían 18 px y el más largo (Cobolli × Cucinelli) se partía en dos renglones. Ahora 13,5 px,
+   un poco más espaciados, y entran todos en un renglón. Los renglones quedan igual de altos: hay más aire.
+   En tablets y en el celu acostado sigue la medida de antes. */
+@media (max-width: 599px) {
+  .view-work .work-name { font-size: min(13.5px, 3.6vw); letter-spacing: 0.06em; }
 }
 
 /* ---------- La portada de costado, en la compu (idea mía del 13/12/2026; elegida el 14/12/2026 con Cami) ----------
