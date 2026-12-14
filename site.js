@@ -608,6 +608,71 @@
       }).catch(function () {});
     } catch (e) {}
   }
+  /* ---------- Film primero (14/12/2026, pedido de Manu) ----------
+     En el celu con datos, el film tardaba unos 5 segundos en moverse si se tocaba un proyecto apenas abría la web:
+     a la vez se bajaban los loops de la portada y las fotos del proyecto, y le sacaban conexión.
+     Al abrir un proyecto con film, la conexión es para el film:
+     - los loops de la portada que no terminaron de bajar se cortan (al volver a la portada se piden de nuevo);
+     - las fotos del proyecto esperan a que el film se mueva. Como mucho 4 segundos, y si la persona empieza a
+       recorrer la página, llegan en el momento. En el celu esperan todas (van debajo del film); en la compu, solo
+       las que no están en pantalla, para que al lado del film no queden huecos.
+     La portada del film nunca espera. */
+  var BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  var heldView = null, heldTimer = 0, heldOff = null;
+  function releaseStills() {
+    clearTimeout(heldTimer);
+    if (heldOff) { heldOff(); heldOff = null; }
+    if (!heldView) return;
+    $$('img[data-held]', heldView).forEach(function (im) {
+      im.setAttribute('src', im.dataset.held);
+      im.removeAttribute('data-held');
+    });
+    heldView = null;
+  }
+  function quietHome() {
+    rows.forEach(function (r) {
+      $$('video', r).forEach(function (v) {
+        if (!v.getAttribute('src')) return;
+        var whole = false;
+        try { whole = v.readyState === 4 && v.duration > 0 && v.buffered.length > 0 && v.buffered.end(v.buffered.length - 1) >= v.duration - 0.3; } catch (e) {}
+        if (whole) return;
+        v.pause();
+        v.removeAttribute('src');
+        try { v.load(); } catch (e) {}
+      });
+    });
+    if (typeof pics !== 'undefined') pics.forEach(function (im) { if (!im.ok && !im.complete) im.src = ''; });
+  }
+  function filmFirst(v, resumed) {
+    quietHome();
+    var film = $('.p-auto', v);
+    if (!film || calm || resumed) return;
+    if (film.readyState >= 2 && film.currentTime > 0) return;
+    var vw = window.innerWidth, vh = window.innerHeight, n = 0, narrow = !(wide && wide.matches);
+    $$('img', v).forEach(function (im) {
+      if (im.dataset.held || (im.complete && im.naturalWidth) || im.closest('.play')) return;
+      var r = im.getBoundingClientRect();
+      if (!narrow && r.width > 0 && r.right > 0 && r.left < vw && r.bottom > 0 && r.top < vh) return;
+      im.dataset.held = im.getAttribute('src');
+      im.setAttribute('src', BLANK);
+      n++;
+    });
+    if (!n) return;
+    heldView = v;
+    var free = function () { releaseStills(); };
+    var moved = function () { if (film.currentTime > 0) releaseStills(); };
+    film.addEventListener('timeupdate', moved);
+    v.addEventListener('scroll', free, true);
+    v.addEventListener('wheel', free, { passive: true });
+    v.addEventListener('touchmove', free, { passive: true });
+    heldOff = function () {
+      film.removeEventListener('timeupdate', moved);
+      v.removeEventListener('scroll', free, true);
+      v.removeEventListener('wheel', free);
+      v.removeEventListener('touchmove', free);
+    };
+    heldTimer = setTimeout(releaseStills, 4000);
+  }
   function slugOf(a) { var h = a ? a.getAttribute('href') : ''; return h && h.charAt(0) === '#' ? h.slice(1) : ''; }
   $$('.row a[href^="#"], .work-item, .p-nextlink, .p-prevlink, .p-ahead').forEach(function (a) {
     var wait = 0;
@@ -876,6 +941,7 @@
     var h = (location.hash || '').slice(1);
     if (h !== 'work') back = h || 'films';
     closeCine();
+    releaseStills();
     var k = slugs.indexOf(h);
     if (isProject(h) && views[h]) {
       /* Ida y vuelta (14/12/2026): si se vuelve al proyecto anterior (con "Prev", con la ruedita hacia atrás o con el
@@ -893,6 +959,7 @@
       resetReel(views[h]);
       dress();
       if (keep) resumeReel(views[h], keep);
+      filmFirst(views[h], !!keep);
       return;
     }
     if (h.indexOf('stills-') === 0 && views.stills) {
