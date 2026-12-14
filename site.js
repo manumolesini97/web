@@ -144,11 +144,14 @@
      Desde 880 px de ancho la portada es una fila de frames con el título abajo, como la de Henrik, con mis frames de
      siempre y mi rueda puesta de costado: gira de derecha a izquierda (el próximo proyecto llega por la derecha, como
      se lee). Gira sola y despacio, y frena mientras el mouse se mueve encima; si el mouse se queda quieto, sigue.
-     En el celu y en ventanas angostas queda la rueda de siempre, que va de arriba abajo.
+     En el celu y en ventanas angostas queda la rueda de siempre, que va de arriba abajo. Desde el 14/12/2026
+     (pedido de Manu) esa también gira sola, con el mismo motor: baja despacio por los proyectos, frena mientras
+     alguien la toca y sigue cuando la sueltan. Si la persona pidió menos movimiento, en el celu queda de a pasos.
      Nació como prueba ("Home B", al lado de "A" y "A auto", con un selector en el menú de la versión de revisión):
      por eso el atributo de <html> que la prende se llama data-hometest="b". Lo pone build.mjs. */
   function sideMode() { return root.getAttribute('data-hometest') === 'b' && !!wide && wide.matches && !gridMode(); }
-  function flowMode() { return sideMode(); }
+  function downMode() { return root.getAttribute('data-hometest') === 'b' && !!wide && !wide.matches && !gridMode() && !calm; }
+  function flowMode() { return sideMode() || downMode(); }
   var FLOW_SECS = 8;     /* segundos que tarda en pasar un proyecto */
   var FLOW_REST = 1500;  /* ms con el mouse quieto antes de volver a girar sola */
   var SIDE_TURN = 14;    /* B: grados que gira cada frame respecto del de al lado */
@@ -160,8 +163,9 @@
   function flowNear() { return ((Math.round(flowPos) % n) + n) % n; }
   function flowDist(idx) { var dist = idx - flowPos; return (((dist + n / 2) % n) + n) % n - n / 2; }
   /* Cuánto hay, en pixeles, de un proyecto al siguiente: sirve para que la ruedita empuje parejo. */
+  var turnPx = 0; /* en el celu: los pixeles que hay de una fila a la otra (lo calcula flowSync) */
   function flowStep() {
-    return (rows[0] ? rows[0].offsetWidth : 380) * 1.07;
+    return sideMode() ? (rows[0] ? rows[0].offsetWidth : 380) * 1.07 : (turnPx || Math.max(120, window.innerHeight * 0.31));
   }
   /* Los loops corren solo en los proyectos que se ven; se revisa recién cuando cambia cuáles son. */
   function flowVideos(on) {
@@ -202,8 +206,32 @@
     });
     flowVideos(on);
   }
+  /* En el celu: la rueda de siempre (de arriba abajo), pero cada fila puede quedar entre dos lugares. El tamaño y la
+     transparencia cambian de a poco; con un proyecto justo al medio se ve igual que la rueda de a pasos. */
+  function downPlace() {
+    var on = '';
+    rows.forEach(function (r, idx) {
+      var dist = flowDist(idx), ad = Math.abs(dist), rd = Math.round(dist);
+      /* Las filas que están lejos y ya escondidas no se tocan: en el celu cada cuenta cuesta batería. */
+      if (ad >= 2.5 && r.style.visibility === 'hidden' && r.dataset.d === String(rd)) { on += '0'; return; }
+      r.style.setProperty('--d', dist.toFixed(4));
+      r.style.setProperty('--sc', (1 - 0.08 * Math.min(1, ad)).toFixed(4));
+      r.style.setProperty('--op', (ad <= 1 ? 1 - 0.1 * ad : Math.max(0, 0.9 * (2 - ad))).toFixed(3));
+      r.style.setProperty('--gs', '0');
+      r.style.visibility = ad < 2 ? 'visible' : 'hidden';
+      r.style.zIndex = String(10 - Math.abs(rd));
+      r.style.pointerEvents = ad < 1.5 ? 'auto' : 'none';
+      r.dataset.d = String(rd); /* la fila más cerca del medio es la del frente: sus links andan */
+      r.removeAttribute('data-side');
+      if (rd === 0) r.removeAttribute('aria-hidden'); else r.setAttribute('aria-hidden', 'true');
+      $$('a.open', r).forEach(function (el) { el.tabIndex = rd === 0 ? 0 : -1; });
+      $$('.ghost', r).forEach(function (el) { el.tabIndex = -1; });
+      on += ad < 1.5 ? '1' : '0';
+    });
+    flowVideos(on);
+  }
   function flowPlace() {
-    sidePlace();
+    if (sideMode()) sidePlace(); else downPlace();
     i = flowNear();
     if (counter) counter.textContent = pad(i + 1);
   }
@@ -214,7 +242,8 @@
     flowLast = t;
     /* Gira sola si nadie mueve el mouse encima; arranca y frena de a poco. */
     var free = !calm && now() - stirred > FLOW_REST;
-    flowDrive += ((free ? 1 : 0) - flowDrive) * Math.min(1, dt * 2.5);
+    /* En el celu frena más rápido: con un dedo encima, que siga de largo se siente raro. */
+    flowDrive += ((free ? 1 : 0) - flowDrive) * Math.min(1, dt * (!free && downMode() ? 7 : 2.5));
     flowGoal += flowDrive * dt / FLOW_SECS;
     flowPos += (flowGoal - flowPos) * Math.min(1, dt * 7);
     if (flowPos > n && flowGoal > n) { flowPos -= n; flowGoal -= n; }
@@ -232,7 +261,16 @@
   /* La rueda se acomoda en el proyecto que marca "i": al elegir la portada o al volver de un proyecto. */
   function flowSync() {
     if (i !== flowNear()) { flowPos = flowGoal = i; }
-    if (wheel) wheel.style.removeProperty('--turn');
+    if (wheel) {
+      if (downMode()) {
+        /* En el celu, el espacio entre filas sale del alto real de la fila más alta, igual que en la rueda de a pasos. */
+        var tallest = 0;
+        rows.forEach(function (r) { tallest = Math.max(tallest, r.offsetHeight); });
+        if (tallest) { turnPx = Math.round(tallest * 0.96 - 6); wheel.style.setProperty('--turn', turnPx + 'px'); }
+      } else {
+        wheel.style.removeProperty('--turn');
+      }
+    }
     flowOn = '';
     flowPlace();
     flowRun();
@@ -250,8 +288,8 @@
     wheel.addEventListener('wheel', function (e) {
       if (gridMode()) return;
       if (flowMode()) {
-        /* La portada de costado: la ruedita, y también los dos dedos de costado, empujan la rueda. */
-        var push = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        /* La rueda que gira sola: la ruedita (y en la de costado, también los dos dedos de costado) la empuja. */
+        var push = sideMode() && Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
         if (e.deltaMode === 1) push *= 32; /* algunos mouses avisan en renglones, no en pixeles */
         flowGoal += Math.max(-0.6, Math.min(0.6, push / flowStep()));
         stirred = now();
@@ -284,12 +322,15 @@
       var t = e.touches && e.touches[0];
       touchY = t ? t.clientY : null;
       touchX = t ? t.clientX : 0;
+      stirred = now(); /* mientras hay un dedo encima, la rueda que gira sola espera */
     }, { passive: true });
+    wheel.addEventListener('touchmove', function () { stirred = now(); }, { passive: true });
     wheel.addEventListener('touchend', function (e) {
       var t = e.changedTouches && e.changedTouches[0];
       if (touchY == null || !t) return;
       var dy = touchY - t.clientY, dx = touchX - t.clientX;
       touchY = null;
+      stirred = now();
       /* En la portada de costado (una tablet acostada), el dedo de costado también la hace girar. */
       if (sideMode() && Math.abs(dx) > Math.abs(dy)) { if (Math.abs(dx) > 40) spin(dx > 0 ? 1 : -1); return; }
       if (Math.abs(dy) > 40) spin(dy > 0 ? 1 : -1);

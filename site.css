@@ -1229,3 +1229,10 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   html[data-home="a"] .row .title { font-size: 16px; line-height: 1.25; letter-spacing: 0.01em; }
   html[data-home="a"] .row .sub { font-size: 12.5px; color: var(--muted); }
 }
+
+/* ---------- Celu: la rueda también gira sola (14/12/2026, pedido mío) ----------
+   site.js mueve las filas cuadro a cuadro, así que acá no llevan la transición de 850 ms de la rueda de a pasos
+   (las haría ir a los saltos). Si la persona pidió menos movimiento, queda la rueda de a pasos de siempre. */
+@media (max-width: 879px) and (prefers-reduced-motion: no-preference) {
+  html[data-hometest="b"] .wheel.ready .row { transition: none; will-change: transform; }
+}
