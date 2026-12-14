@@ -852,48 +852,116 @@
     });
   }
 
-  /* ---------- Work: al pasar el mouse por un título, su preview sigue al cursor (como Massek) ----------
+  /* ---------- Work: al pasar el mouse por un título, su clip o su foto aparece detrás de los títulos ----------
+     (14/12/2026, pedido de Manu: "como Flo, que se vea atrás de las palabras, así no tapa".) Antes era una cajita
+     4:3 al lado del cursor (como Massek): tapaba los títulos vecinos y recortaba los clips.
+     - Va centrada en el cursor y lo sigue, siempre entera en pantalla y por debajo de la cabecera. De costado lo
+       sigue hasta donde llega el título: así el título siempre queda sobre su imagen (en lo de Flo pasa lo mismo,
+       porque ahí solo las palabras son link; acá es link todo el renglón, para que no parpadee al bajar por la lista).
+     - Cada clip y cada foto con su forma real, sin recortar (16:10, 4:3 o 4:5), todos con un tamaño parecido.
+     - Una capa por trabajo: se crea la primera vez que se pasa por su título y aparece cuando ya tiene imagen.
+       Al pasar de un título a otro, una se va mientras la otra llega.
      Clip en loop si el trabajo es video; foto si es una serie de fotos. Solo con mouse. */
   var hov = $('.work-hover');
-  var hovV = hov ? $('video', hov) : null, hovI = hov ? $('img', hov) : null;
+  var hovLayers = {}, hovNow = null, hovAt = null, hovSpan = null, hovTimer = 0;
   var px = 0, py = 0, qx = 0, qy = 0, glide = 0;
-  function hideHover() {
-    if (!hov) return;
-    hov.classList.remove('on');
-    if (hovV) { try { hovV.pause(); } catch (e) {} }
-  }
   function slide() {
     px += (qx - px) * 0.2; py += (qy - py) * 0.2;
     hov.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0)';
     glide = (Math.abs(qx - px) > 0.4 || Math.abs(qy - py) > 0.4) ? requestAnimationFrame(slide) : 0;
   }
-  function aim(e) {
-    var w = hov.offsetWidth, h = hov.offsetHeight, gap = 32;
-    var x = e.clientX + gap, y = e.clientY - h / 2;
-    if (x + w > window.innerWidth - 12) x = e.clientX - gap - w;
-    y = Math.max(12, Math.min(window.innerHeight - h - 12, y));
-    qx = x; qy = y;
-    if (!hov.classList.contains('on')) { px = qx; py = qy; }
+  /* El tamaño de una capa: todas con la misma superficie, cada una con su forma. Nunca más grande que el lugar
+     que queda entre la cabecera y el borde de abajo. */
+  function hovShape(L) {
+    var vw = window.innerWidth, vh = window.innerHeight, bar = $('.top');
+    var top = (bar ? bar.getBoundingClientRect().bottom : 0) + 8;
+    var side = Math.max(280, Math.min(vw * 0.38, vh * 0.62, 640));
+    var w = side * Math.sqrt(L.ar), h = side / Math.sqrt(L.ar);
+    var k = Math.min(1, (vh - top - 12) / h, (vw - 24) / w);
+    L.w = Math.round(w * k); L.h = Math.round(h * k); L.top = top;
+    L.el.style.width = L.w + 'px'; L.el.style.height = L.h + 'px';
+    L.el.style.margin = (-L.h / 2) + 'px 0 0 ' + (-L.w / 2) + 'px';
+  }
+  /* El centro de la capa va donde está el cursor, sin dejar que se salga de la pantalla. */
+  function hovAim(jump) {
+    var L = hovNow;
+    if (!hovAt || !L || !L.w) return;
+    var x = hovSpan ? Math.max(hovSpan[0], Math.min(hovSpan[1], hovAt.x)) : hovAt.x;
+    qx = Math.max(12 + L.w / 2, Math.min(window.innerWidth - 12 - L.w / 2, x));
+    qy = Math.max(L.top + L.h / 2, Math.min(window.innerHeight - 12 - L.h / 2, hovAt.y));
+    if (jump) { px = qx; py = qy; }
     if (!glide) glide = requestAnimationFrame(slide);
+  }
+  function hovShow(L) {
+    hovShape(L);
+    hovAim(!hov.classList.contains('on'));
+    hov.classList.add('on');
+    L.el.classList.add('on');
+    if (L.video) tryPlay(L.el);
+  }
+  /* La capa se va; su clip se frena cuando ya no se ve. */
+  function hovRest(L) {
+    L.el.classList.remove('on');
+    if (L.video) setTimeout(function () { if (hovNow !== L) { try { L.el.pause(); } catch (e) {} } }, 320);
+  }
+  function hovLayer(a) {
+    /* Si la persona pidió menos movimiento, en vez del clip va su frame. */
+    var still = a.dataset.kind !== 'video' || calm;
+    var src = a.dataset.kind === 'video' && still ? a.dataset.poster : a.dataset.media;
+    if (!src) return null;
+    if (hovLayers[src]) return hovLayers[src];
+    var el = d.createElement(still ? 'img' : 'video');
+    /* Hasta que llega la imagen, la capa tiene una forma de prueba y no se ve. */
+    var L = { el: el, video: !still, ar: still ? 0.8 : 1.6, w: 0, h: 0, top: 0, ready: false };
+    var ready = function () {
+      var w = still ? el.naturalWidth : el.videoWidth, h = still ? el.naturalHeight : el.videoHeight;
+      if (L.ready || !w || !h) return;
+      L.ar = w / h; L.ready = true;
+      if (hovNow === L) hovShow(L);
+    };
+    if (still) {
+      el.alt = ''; el.decoding = 'async';
+      el.addEventListener('load', ready);
+    } else {
+      el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'auto';
+      el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.setAttribute('disablepictureinpicture', '');
+      el.addEventListener('loadeddata', ready);
+    }
+    hov.appendChild(el);
+    el.src = src;
+    hovLayers[src] = L;
+    return L;
+  }
+  function hideHover() {
+    if (!hov) return;
+    var L = hovNow;
+    hovNow = null;
+    if (L) hovRest(L);
+    clearTimeout(hovTimer);
+    hovTimer = setTimeout(function () { if (!hovNow) hov.classList.remove('on'); }, 320);
   }
   if (hov && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     $$('.work-item').forEach(function (a) {
       a.addEventListener('mouseenter', function (e) {
-        var src = a.dataset.media;
-        if (a.dataset.kind === 'video' && hovV) {
-          if (hovI) hovI.hidden = true;
-          hovV.hidden = false;
-          if (hovV.getAttribute('src') !== src) { hovV.setAttribute('poster', a.dataset.poster || ''); hovV.setAttribute('src', src); }
-          if (!calm) tryPlay(hovV);
-        } else if (hovI) {
-          if (hovV) { hovV.hidden = true; try { hovV.pause(); } catch (err) {} }
-          hovI.hidden = false;
-          if (hovI.getAttribute('src') !== src) hovI.setAttribute('src', src);
-        }
-        aim(e);
-        hov.classList.add('on');
+        if (wide && !wide.matches) return;   /* en una ventana angosta no hay preview: no se carga nada */
+        var L = hovLayer(a), name = $('.work-name', a), words = name && d.createRange ? d.createRange() : null, box = null;
+        if (words) { words.selectNodeContents(name); box = words.getBoundingClientRect(); }   /* de dónde a dónde van las letras */
+        hovAt = { x: e.clientX, y: e.clientY };
+        hovSpan = box && box.width ? [box.left, box.right] : null;
+        if (hovNow && hovNow !== L) hovRest(hovNow);
+        hovNow = L;
+        clearTimeout(hovTimer);
+        if (!L) return;
+        if (L.ready) { hovShow(L); return; }
+        /* Todavía sin imagen: se acomoda bajo el cursor, invisible, y empieza a cargar. Aparece sola cuando está. */
+        hovShape(L);
+        hovAim(!hov.classList.contains('on'));
+        if (L.video) tryPlay(L.el);
       });
-      a.addEventListener('mousemove', aim);
+      a.addEventListener('mousemove', function (e) {
+        hovAt = { x: e.clientX, y: e.clientY };
+        if (hovNow) hovAim(false);
+      });
       a.addEventListener('mouseleave', hideHover);
     });
   }

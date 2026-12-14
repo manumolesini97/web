@@ -311,6 +311,8 @@ ${s.photos.map((p) => `<figure>${img(p, '', false)}</figure>`).join('\n')}
 // Work (04/12/2026): negra y numerada como el índice de Henrik. Con el año al final de cada fila y lo más nuevo primero
 // (05/12/2026, pedido de Manu: que se vea lo más nuevo; en la portada sigue sin año). Al pasar el mouse por un título,
 // su preview sigue al cursor (como Massek): un clip en loop si es video, una foto si es una serie de fotos.
+// Desde el 14/12/2026 (pedido de Manu, como en la lista de Flo) ese clip o esa foto va detrás de los títulos, centrado
+// en el cursor y con su forma real: site.js arma las capas dentro de .work-hover.
 const clipOf = (f) => (f.loops && (f.loops['0'] || Object.values(f.loops)[0])) || f.video;
 const everything = [
   ...films.map((f) => ({
@@ -511,7 +513,7 @@ ${foot}
 ${workList}
 </ul>
 </div>
-<div class="work-hover" aria-hidden="true"><video muted loop playsinline disablepictureinpicture preload="none" hidden></video><img alt="" hidden></div>
+<div class="work-hover" aria-hidden="true"></div>
 ${foot}
 </section>
 

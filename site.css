@@ -751,16 +751,26 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .view-work .work-item:focus-visible { outline: 1px solid var(--cinema-ink); outline-offset: -1px; }
 .view-work .foot { border-top: 0; color: var(--cinema-muted); }
 
-/* El preview que sigue al cursor: 4:3, como mis films. Solo en compu (con mouse). */
+/* El clip o la foto del título, detrás de los títulos (14/12/2026, pedido mío: como en la lista de Flo, así no tapa).
+   Antes era una cajita 4:3 al lado del cursor, que tapaba los títulos vecinos y recortaba los clips.
+   site.js crea una capa por trabajo, le da su tamaño (cada clip y cada foto con su forma real, sin recortar)
+   y la centra en el cursor. La lista y el pie van por encima. Solo en compu (con mouse). */
 .work-hover {
-  position: fixed; left: 0; top: 0; z-index: 40; width: clamp(240px, 25vw, 380px); aspect-ratio: 4 / 3;
-  overflow: hidden; background: #000; pointer-events: none; opacity: 0;
-  transform: translate3d(-9999px, -9999px, 0); transition: opacity 200ms ease;
+  position: fixed; left: 0; top: 0; z-index: 0; width: 0; height: 0; pointer-events: none;
+  transform: translate3d(-9999px, -9999px, 0);
 }
-.work-hover.on { opacity: 1; }
-.work-hover video, .work-hover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-.work-hover [hidden] { display: none; }
+.work-hover video, .work-hover img {
+  position: absolute; left: 0; top: 0; display: block; width: 0; height: 0; max-width: none; object-fit: cover;
+  opacity: 0; transition: opacity 260ms ease;
+}
+.work-hover video.on, .work-hover img.on { opacity: 1; }
+.view-work .work, .view-work .foot { position: relative; z-index: 1; }
 @media (hover: none), (pointer: coarse), (max-width: 879px) { .work-hover { display: none; } }
+/* El título que se señala lleva una sombra suave, para que se lea cuando cae sobre un frame claro (un saco blanco,
+   una pared). Es del texto: el clip y la foto no se tocan. Sobre el fondo negro no se nota. */
+@media (hover: hover) and (pointer: fine) {
+  .view-work .work-list .work-item:hover .work-name { text-shadow: 0 0 20px rgba(0, 0, 0, 0.55), 0 0 4px rgba(0, 0, 0, 0.38); }
+}
 
 /* En el celu, como Henrik: número, título y abajo el talento o cliente. */
 @media (max-width: 879px) {
@@ -1140,7 +1150,8 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
      título y el otro queda el doble de aire que antes.
    - El número ya no va. El talento o cliente, el tipo y el año no se ven, pero siguen en el código para los
      lectores de pantalla y las AIs.
-   - Sigue igual: el fondo negro, el preview que acompaña al cursor y que los demás títulos se apagan.
+   - Sigue igual: el fondo negro y que los demás títulos se apagan. El clip o la foto del título ahora va detrás
+     de los títulos (ver "El clip o la foto del título", más arriba).
    En el celu, lo mismo (ahí la letra además no pasa del 4,6 % del ancho, para que los títulos largos entren). */
 .view-work:not([hidden]) { display: flex; flex-direction: column; }
 .view-work { --wp: clamp(36px, calc((100vh - 170px) / var(--wn, 13)), 54px); }
