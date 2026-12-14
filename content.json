@@ -129,12 +129,6 @@
       },
       "photos": [
         {
-          "src": "35mm-02.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "Rodrigo Santoro in white beside a mirror, shot on 35mm film."
-        },
-        {
           "src": "35mm-04.jpg",
           "w": 1600,
           "h": 2000,
@@ -153,7 +147,7 @@
           "alt": "Two Stella Artois bottles between white blazers, shot on 35mm film."
         }
       ],
-      "photosSub": "Marina Ruy Barbosa, Chico Lachowski & Rodrigo Santoro",
+      "photosSub": "Marina Ruy Barbosa & Chico Lachowski",
       "photosOnFilm": true,
       "type": "Commercial + Photographs",
       "clips": [
@@ -924,7 +918,7 @@
   "stills": [
     {
       "slug": "35mm",
-      "title": "35mm",
+      "title": "35mm Photography",
       "sub": "Marina Ruy Barbosa, Rodrigo Santoro, Chico Lachowski, Alexander Zverev & Stefanos Tsitsipas",
       "place": "",
       "year": "2025 – 2026",
@@ -957,6 +951,12 @@
           "alt": "Marina Ruy Barbosa in a white suit in the stadium seats, shot on 35mm film."
         },
         {
+          "src": "35mm-07.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "Two Stella Artois bottles between white blazers, shot on 35mm film."
+        },
+        {
           "src": "35mm-05.jpg",
           "w": 1600,
           "h": 2000,
@@ -973,12 +973,6 @@
           "w": 1600,
           "h": 2000,
           "alt": "Daria Kasatkina beside a DJ booth on a tennis court, shot on 35mm film."
-        },
-        {
-          "src": "35mm-07.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "Two Stella Artois bottles between white blazers, shot on 35mm film."
         }
       ]
     },

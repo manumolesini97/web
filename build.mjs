@@ -272,7 +272,7 @@ ${x.photos.map((p) => `<figure style="--r:${(p.w / p.h).toFixed(4)}">${img(p, ''
 ${x.sub ? `<p class="p-cred">${names(x.sub)}</p>` : ''}
 <p class="p-kind">${esc([x.type || (x.onFilm ? 'Photographs · Shot on film' : 'Photographs'), x.place].filter(Boolean).join(' · '))}</p>
 </div>
-<p class="desc"></p>
+<p class="desc">${esc(x.description || '')}</p>
 <div class="p-side">
 <span class="p-count" aria-hidden="true"></span>
 <a class="p-nextlink" href="#${after.slug}"><span>Next — ${esc(after.title)}</span>${arrow('right')}</a>
@@ -437,7 +437,7 @@ const ld = {
       url: `${site.url}/#stills`,
       name: `${s.title}: ${s.sub}`,
       dateCreated: s.year || undefined,
-      ...(s.onFilm ? { description: 'Photographs shot on film.' } : {}),
+      ...(s.description ? { description: s.description } : s.onFilm ? { description: 'Photographs shot on film.' } : {}),
       creator: { '@id': person },
     })),
   ],
