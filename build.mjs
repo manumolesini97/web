@@ -467,7 +467,7 @@ const html = `<!DOCTYPE html>
 <a class="mark" href="#films">${wordmark(site.name)}</a>
 <nav aria-label="Main">
 <!-- Menú como el de Henrik (04/12/2026): Work + abre la lista de todos mis trabajos; abierta, dice Work – y la cierra. -->
-${preview ? '<!-- Solo en la versión de revisión (14/12/2026): prueba los tres loops de Sevilla en su lugar de la portada, hasta que Manu elija uno. -->\n<span class="nav-test" id="loop-test" role="group" aria-label="Sevilla loop test" data-slug="sevilla"><span class="nav-test-label">Sevilla loop</span><button type="button" data-loop="sevilla-loop-opening.mp4" aria-pressed="true" aria-label="Loop 1, as the film opens">1</button><button type="button" data-loop="sevilla-loop-flamenco.mp4" aria-pressed="false" aria-label="Loop 2, flamenco">2</button><button type="button" data-loop="sevilla-loop-al-andalus.mp4" aria-pressed="false" aria-label="Loop 3, Al-Andalus">3</button></span>\n' : ''}<a href="#work" data-nav="work" class="nav-work">Work<span class="plus" aria-hidden="true"></span></a>
+<a href="#work" data-nav="work" class="nav-work">Work<span class="plus" aria-hidden="true"></span></a>
 <a href="#about" data-nav="about">About</a>
 <a href="#contact" data-nav="contact">Contact</a>
 </nav>
