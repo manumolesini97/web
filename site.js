@@ -606,10 +606,27 @@
     if (!v) return;
     [$('.p-stage', v), $('.p-items', v)].forEach(function (sc) { if (sc) sc.scrollLeft = 0; });
   }
+  /* Ida y vuelta entre proyectos (14/12/2026, pedido de Manu). lastPos recuerda hasta dónde se movió cada tira. */
+  var lastPos = {}, wheelBack = '';
+  function prevOf(v) { var a = v ? $('.p-prevlink', v) : null; return a ? a.getAttribute('href').slice(1) : ''; }
+  /* Retoma la tira donde había quedado, pero sin dejar asomando el próximo proyecto: si no, saltaría de nuevo. */
+  function resumeReel(v, to) {
+    if (!(wide && wide.matches) || !projH()) return;
+    var go = function () {
+      var sc = scrollerOf(v), a = $('.p-ahead', v);
+      if (!sc || views[current] !== v) return;
+      var end = sc.scrollWidth - sc.clientWidth - (a ? a.getBoundingClientRect().width + 12 : 0);
+      sc.scrollLeft = Math.max(0, Math.min(to, end));
+      updateReel(v);
+    };
+    go();
+    requestAnimationFrame(function () { requestAnimationFrame(go); });
+  }
   $$('.view-project').forEach(function (v) {
     var st = $('.p-stage', v), it = $('.p-items', v);
     [st, it].forEach(function (sc) { if (sc) sc.addEventListener('scroll', function () { updateReel(v); }, { passive: true }); });
     if (!st) return;
+    st.addEventListener('scroll', function () { if (views[current] === v && wide && wide.matches) lastPos[v.dataset.view] = st.scrollLeft; }, { passive: true });
     /* La ruedita (de arriba hacia abajo) mueve la tira de costado, como en Massek. */
     st.addEventListener('wheel', function (e) {
       if (!projH() || !(wide && wide.matches)) return;
@@ -692,6 +709,25 @@
       push += dx * (e.deltaMode === 1 ? 32 : 1);
       if (push > 160) { push = 0; aheadSoon(v); }
     }, { passive: true });
+    /* Y para atrás (14/12/2026, pedido de Manu): al principio de la tira, la ruedita hacia atrás vuelve al proyecto
+       anterior. Solo cuenta un gesto que empieza con la tira ya quieta en el principio: si se viene volviendo con
+       impulso desde el medio, frena ahí y no salta sin querer. */
+    var pull = 0, lastWheel = 0, fromStart = false;
+    st.addEventListener('wheel', function (e) {
+      if (!projH() || !(wide && wide.matches)) return;
+      var now = Date.now(), gap = now - lastWheel;
+      lastWheel = now;
+      if (gap > 200) fromStart = st.scrollLeft <= 2;   /* empieza un gesto nuevo: ¿la tira ya estaba en el principio? */
+      if (gap > 700) pull = 0;
+      var dx = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (dx >= 0 || !fromStart || st.scrollLeft > 2 || now - openedAt < 900) { if (dx > 0) pull = 0; return; }
+      pull -= dx * (e.deltaMode === 1 ? 32 : 1);
+      if (pull > 200) {
+        pull = 0; fromStart = false;
+        var to = prevOf(v);
+        if (to && views[current] === v) { wheelBack = to; location.hash = to; }
+      }
+    }, { passive: true });
   });
 
   /* ---------- La sala de cine: solo mientras corre el film ---------- */
@@ -769,12 +805,20 @@
     closeCine();
     var k = slugs.indexOf(h);
     if (isProject(h) && views[h]) {
+      /* Ida y vuelta (14/12/2026): si se vuelve al proyecto anterior (con "Prev", con la ruedita hacia atrás o con el
+         botón de atrás del navegador), la tira se retoma donde había quedado. Si nunca se la movió y se llegó con la
+         ruedita, se abre por el final, como si fuera una sola tira larga. En cualquier otro caso arranca del principio. */
+      var cameFrom = isProject(current) ? views[current] : null;
+      var isBack = !!cameFrom && cameFrom !== views[h] && prevOf(cameFrom) === h;
+      var keep = isBack ? (lastPos[h] > 0 ? lastPos[h] : (wheelBack === h ? Infinity : 0)) : 0;
+      wheelBack = '';
       if (k >= 0) { i = k; place(); }
       show(h);
       views[h].scrollTop = 0;
       openedAt = Date.now();
       resetReel(views[h]);
       dress();
+      if (keep) resumeReel(views[h], keep);
       return;
     }
     if (h.indexOf('stills-') === 0 && views.stills) {

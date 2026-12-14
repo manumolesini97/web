@@ -146,6 +146,9 @@ ${tiles}
   .join('\n\n');
 
 // ---------- La vuelta entre proyectos ----------
+// Ida y vuelta (14/12/2026, pedido de Manu): antes solo se podía ir para adelante. Cada página lleva también "Prev",
+// al proyecto anterior de la vuelta, y en la compu la ruedita hacia atrás, al principio de la tira, vuelve al anterior
+// (site.js). Así, si alguien se pasa de proyecto sin querer, vuelve con un gesto y sigue donde estaba.
 // Al final de cada página asoma el próximo proyecto, en el orden de la portada, y la vuelta nunca para (05/12/2026).
 // Cada parada tiene su dirección, su título y la foto con la que asoma en "Next". Las series de fotos de la portada
 // son una parada más (13/12/2026, pedido de Manu: que al pasar de un proyecto al otro también se vean las fotos 35mm).
@@ -259,6 +262,7 @@ ${f.photosSub || f.sub ? `<p class="p-cred">${names(f.photosSub || f.sub)}</p>` 
 ${f.instagram ? `<a class="more" href="${esc(f.instagram)}">Watch with sound on Instagram ${arrow('right')}</a>` : ''}
 <span class="p-count" aria-hidden="true"></span>
 <a class="p-nextlink" href="#${after.slug}"><span>Next — ${esc(after.title)}</span>${arrow('right')}</a>
+<a class="p-prevlink" href="#${before.slug}">${arrow('left')}<span>Prev — ${esc(before.title)}</span></a>
 </div>
 <span class="p-progress" aria-hidden="true"><i></i></span>
 </div>
@@ -301,6 +305,7 @@ ${x.sub ? `<p class="p-cred">${names(x.sub)}</p>` : ''}
 <div class="p-side">
 <span class="p-count" aria-hidden="true"></span>
 <a class="p-nextlink" href="#${after.slug}"><span>Next — ${esc(after.title)}</span>${arrow('right')}</a>
+<a class="p-prevlink" href="#${before.slug}">${arrow('left')}<span>Prev — ${esc(before.title)}</span></a>
 </div>
 <span class="p-progress" aria-hidden="true"><i></i></span>
 </div>
