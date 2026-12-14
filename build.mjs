@@ -328,6 +328,16 @@ const everything = [
 // derecha (arranca en el proyecto que se ve a la izquierda al abrir) y termina con los trabajos que no están en la
 // portada. Antes iba lo más nuevo primero, por año; pero el año ya no se ve en la lista.
 const ordered = (workOrder || everything.map((e) => e.slug)).map((slug) => everything.find((e) => e.slug === slug)).filter(Boolean);
+// Los nombres de "Selected clients & talent" llevan a su trabajo (14/12/2026, idea de Cami, OK de Manu): site.nameLinks
+// dice a qué página va cada nombre (el slug de un film, o stills-<slug> para una serie de fotos). Un nombre sin trabajo
+// en la web (Oakberry) queda como texto. Si un destino no existe, el armado se frena: mejor eso que un link muerto.
+const nameLink = (n) => {
+  const to = (site.nameLinks || {})[n];
+  if (!to) return esc(n);
+  const hit = everything.find((e) => e.href === `#${to}`);
+  if (!hit) throw new Error(`nameLinks: "${n}" apunta a "${to}", que no existe`);
+  return `<a href="#${to}" aria-label="${esc(n === hit.title ? n : `${n}: ${hit.title}`)}">${esc(n)}</a>`;
+};
 // Work, más limpia (14/12/2026, pedido de Manu): en la página se ve solo el título de cada trabajo. El talento o
 // cliente, el tipo y el año siguen acá, en el código, para los lectores de pantalla y las AIs (site.css los esconde).
 // --wn, en la sección, le dice a site.css cuántos trabajos hay, para repartirlos en el alto de la pantalla.
@@ -539,7 +549,7 @@ ${
     ? `<div class="ab3-block ab3-clients">
 <h2>Selected clients &amp; talent</h2>
 <!-- Como el Info de Henrik (09/12/2026, pedido mío): una línea clara y quieta, marcas primero y después talento. Reemplaza la tirita que corría. -->
-<ul class="names-line">${[...site.clients, ...(site.talent || [])].map((n) => `<li>${esc(n)}</li>`).join('\n')}</ul>
+<ul class="names-line">${[...site.clients, ...(site.talent || [])].map((n) => `<li>${nameLink(n)}</li>`).join('\n')}</ul>
 </div>`
     : ''
 }

@@ -63,6 +63,17 @@
       "Rodrigo Santoro",
       "Stefanos Tsitsipas"
     ],
+    "nameLinks": {
+      "Lacoste": "lacoste",
+      "Stella Artois × GQ Brasil": "stella-artois",
+      "WTA": "serena-williams",
+      "ATP": "cobolli",
+      "Radisson Collection": "radisson-collection",
+      "Marina Ruy Barbosa": "stella-artois",
+      "Chico Lachowski": "stella-artois",
+      "Rodrigo Santoro": "stills-35mm",
+      "Stefanos Tsitsipas": "tsitsipas"
+    },
     "portraitPrint": {
       "src": "manu-molesini-portrait-print.jpg",
       "w": 1080,

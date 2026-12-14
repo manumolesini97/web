@@ -1283,3 +1283,11 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
 @media (max-width: 879px) {
   .names-line { font-size: 14.5px; line-height: 1.85; }
 }
+
+/* ---------- Los nombres de "Selected clients & talent" llevan a su trabajo (14/12/2026) ----------
+   Se ven igual que antes; al pasar el mouse se subrayan en mi naranja, como la marca del menú. */
+.names-line a { color: inherit; text-decoration: none; }
+@media (hover: hover) {
+  .names-line a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+}
+.names-line a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
