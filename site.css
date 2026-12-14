@@ -786,10 +786,14 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .foot { border-top: 0; }
 
 /* ---------- Mi naranja como acento (04/12/2026, a prueba) ----------
-   El mismo naranja de mi foto de perfil de Instagram (#D5834B), usado poco, como el color rico de Almodóvar:
-   la marca del menú y el texto seleccionado. Nada de puntos ni círculos (eso es de Massek).
-   Los números de los proyectos se probaron en naranja y volvieron a gris (pedido mío, 04/12/2026). */
-:root { --accent: #D5834B; }
+   El mismo naranja de mi foto de perfil de Instagram, usado poco, como el color rico de Almodóvar: la marca del
+   menú y el texto seleccionado. Nada de puntos ni círculos (eso es de Massek).
+   Los números de los proyectos se probaron en naranja y volvieron a gris (pedido mío, 04/12/2026).
+   14/12/2026: el naranja se volvió a sacar de mi foto de perfil de hoy (una captura de pantalla que dejé en la
+   carpeta Web): #FF9A57. La captura viene en el color de la pantalla de mi Mac (P3), donde ese naranja se lee
+   241, 159, 100; pasado al color de la web (sRGB) es #FF9A57, y así en mi pantalla se ve igual que en Instagram.
+   Antes era #D5834B, más oscuro. */
+:root { --accent: #FF9A57; }
 .top nav a[aria-current="page"] { text-decoration-color: var(--accent); }
 .nav-work[aria-current="page"] .plus { color: var(--accent); }
 ::selection { background: var(--accent); color: var(--ink); }
@@ -1134,7 +1138,7 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   .names-line { font-size: calc(var(--u) * 2.124); line-height: 1.65; }
   .ab3-contact { padding-top: calc(var(--u) * 2.4); padding-bottom: calc(var(--u) * 1.2); }
   .ab3-base { margin-bottom: calc(var(--u) * 1.6); font-size: max(11px, var(--u) * 1.375); }
-  .ab3-contact .ab3-mail { font-size: calc(var(--u) * 4.5); }
+  .ab3-contact .ab3-mail { font-size: calc(var(--u) * 3.6); } /* 14/12/2026: un 20 % más chico (era 4.5), para que arme con el resto */
   .ab3-contact .ab3-actions { margin-top: calc(var(--u) * 1.5); gap: calc(var(--u) * 1.25) calc(var(--u) * 3); }
   .ab3-contact .pill-btn, .ab3-contact .ig { font-size: max(12px, var(--u) * 1.5); }
   .ab3-contact .ig { padding: calc(var(--u) * 0.75) 0; }
@@ -1236,3 +1240,35 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
 @media (max-width: 879px) and (prefers-reduced-motion: no-preference) {
   html[data-hometest="b"] .wheel.ready .row { transition: none; will-change: transform; }
 }
+
+/* ---------- El mail del About: una ola de luz naranja (14/12/2026, idea mía, a prueba) ----------
+   Una luz naranja recorre el mail de izquierda a derecha, letra por letra, y descansa unos segundos antes de volver
+   a pasar. Es un degradé que se desliza por dentro de las letras (tinta, naranja, tinta); las letras no se mueven.
+   Si la persona pidió menos movimiento, el mail queda quieto, en tinta. */
+.ab3-contact .ab3-mail {
+  color: var(--ink);
+  background-image: linear-gradient(100deg, var(--ink) 0%, var(--ink) 43%, var(--accent) 50%, var(--ink) 57%, var(--ink) 100%);
+  background-size: 300% 100%; background-position: 80% 0; background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: mail-wave 6.5s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite both;
+}
+.ab3-contact .ab3-mail:hover { text-decoration-color: var(--ink); }
+.ab3-contact .ab3-mail::selection { -webkit-text-fill-color: var(--ink); }
+@keyframes mail-wave {
+  0% { background-position: 80% 0; }
+  46%, 100% { background-position: 20% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab3-contact .ab3-mail { animation: none; background-image: none; -webkit-text-fill-color: currentColor; }
+}
+
+/* ---------- El punto que sigue al mouse, en mi naranja (14/12/2026, a prueba: quiero ver cómo queda) ----------
+   Antes era blanco en modo "diferencia": negro sobre lo claro y blanco sobre lo oscuro. Ahora va en naranja:
+   chico, lleno; sobre un link se agranda y queda traslúcido, para que se lea lo que hay abajo; cuando lleva texto
+   ("Watch", "Play", "Drag") va lleno, con la letra oscura.
+   Ojo: el 04/12 había descartado puntos y círculos naranjas, porque son la marca de Massek. */
+.dot { background: var(--accent); mix-blend-mode: normal; }
+.dot.big { background: rgba(255, 154, 87, 0.42); background: color-mix(in srgb, var(--accent) 42%, transparent); }
+.dot.label { background: var(--accent); }
+.dot span { color: var(--ink); }
