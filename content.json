@@ -786,13 +786,13 @@
       "slug": "radisson-collection",
       "title": "Radisson Collection",
       "listTitle": "Radisson Collection Riyadh",
-      "sub": "Riyadh",
+      "sub": "Nature as Teacher · الطبيعة كمعلّم",
       "place": "",
       "year": "2025",
       "genre": "Luxury hospitality film",
-      "type": "Luxury Hospitality",
+      "type": "Luxury Hospitality · Director's Cut",
       "home": false,
-      "description": "A luxury hospitality film for Radisson Collection in Riyadh.",
+      "description": "A director's cut for Radisson Collection in Riyadh: a contemplative luxury hospitality film.",
       "about": [
         "Radisson Collection",
         "Riyadh"
@@ -841,7 +841,11 @@
         "alt": "Desert dunes at first light, Saudi Arabia."
       },
       "mux": "BIoBE022LRhuTx7RcO7jnQkY1znhNKFM1X9VyMVUa2Z00",
-      "silent": true
+      "silent": true,
+      "aiTitle": "Nature as Teacher",
+      "aiPlaces": [
+        "Riyadh, Saudi Arabia"
+      ]
     },
     {
       "slug": "tsitsipas",
