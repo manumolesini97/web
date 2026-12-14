@@ -54,7 +54,7 @@
     rows.forEach(function (r) { $$('.row-hero video', r).forEach(function (v) { io.unobserve(v); io.observe(v); }); });
   }
   function place() {
-    if (flowMode()) { flowSync(); return; } /* portadas en prueba que giran solas (A auto y B): se acomodan aparte */
+    if (flowMode()) { flowSync(); return; } /* en la compu, la portada va de costado y se acomoda aparte */
     var grid = gridMode(), pairs = pairMode(), color = dens() === 'a' || dens() === 'b';
     var np = Math.ceil(n / 2), cp = Math.floor(i / 2);
     rows.forEach(function (r, idx) {
@@ -140,19 +140,15 @@
     }
   }
 
-  /* ---------- Portadas en prueba (13/12/2026, ideas de Manu) ----------
-     Solo en la versión de revisión y en la compu. "Home A · A auto · B", en el menú, elige:
-     A: la portada de hoy.
-     A auto: la misma, pero la rueda baja sola, con el mismo giro fluido que la B (antes daba un paso cada 4 segundos
-        y Manu la quiso fluida).
-     B: como la portada de Henrik (una fila de frames con el título abajo), con mis frames de siempre y mi rueda
-        puesta de costado: gira de derecha a izquierda (el próximo proyecto llega por la derecha, como se lee).
-     Las dos giran solas y despacio, y frenan mientras el mouse se mueve encima de la rueda. Si el mouse se queda
-     quieto, siguen. La web publicada no trae el selector, así que nada de esto se prende ahí. */
-  function homeTest() { return root.getAttribute('data-hometest') || 'a'; }
-  function sideMode() { return homeTest() === 'b' && !!wide && wide.matches && !gridMode(); }
-  function downMode() { return homeTest() === 'auto' && !!wide && wide.matches && !gridMode(); }
-  function flowMode() { return sideMode() || downMode(); }
+  /* ---------- La portada de costado, en la compu (idea de Manu, 13/12/2026; elegida el 14/12/2026 con Cami) ----------
+     Desde 880 px de ancho la portada es una fila de frames con el título abajo, como la de Henrik, con mis frames de
+     siempre y mi rueda puesta de costado: gira de derecha a izquierda (el próximo proyecto llega por la derecha, como
+     se lee). Gira sola y despacio, y frena mientras el mouse se mueve encima; si el mouse se queda quieto, sigue.
+     En el celu y en ventanas angostas queda la rueda de siempre, que va de arriba abajo.
+     Nació como prueba ("Home B", al lado de "A" y "A auto", con un selector en el menú de la versión de revisión):
+     por eso el atributo de <html> que la prende se llama data-hometest="b". Lo pone build.mjs. */
+  function sideMode() { return root.getAttribute('data-hometest') === 'b' && !!wide && wide.matches && !gridMode(); }
+  function flowMode() { return sideMode(); }
   var FLOW_SECS = 8;     /* segundos que tarda en pasar un proyecto */
   var FLOW_REST = 1500;  /* ms con el mouse quieto antes de volver a girar sola */
   var SIDE_TURN = 14;    /* B: grados que gira cada frame respecto del de al lado */
@@ -165,7 +161,7 @@
   function flowDist(idx) { var dist = idx - flowPos; return (((dist + n / 2) % n) + n) % n - n / 2; }
   /* Cuánto hay, en pixeles, de un proyecto al siguiente: sirve para que la ruedita empuje parejo. */
   function flowStep() {
-    return sideMode() ? (rows[0] ? rows[0].offsetWidth : 380) * 1.07 : Math.max(120, window.innerHeight * 0.31);
+    return (rows[0] ? rows[0].offsetWidth : 380) * 1.07;
   }
   /* Los loops corren solo en los proyectos que se ven; se revisa recién cuando cambia cuáles son. */
   function flowVideos(on) {
@@ -183,7 +179,7 @@
       });
     });
   }
-  /* B: dónde va cada proyecto en la rueda de costado. */
+  /* Dónde va cada proyecto en la rueda de costado. */
   function sidePlace() {
     var ang = SIDE_TURN * Math.PI / 180;
     var R = flowStep() / ang; /* el radio de la rueda: entre un frame y el otro queda un 7 % de aire */
@@ -206,29 +202,8 @@
     });
     flowVideos(on);
   }
-  /* A auto: la rueda de siempre, pero cada fila puede quedar entre dos lugares. El tamaño y la transparencia
-     cambian de a poco, igual que cuando la rueda de hoy da un paso. */
-  function downPlace() {
-    var on = '';
-    rows.forEach(function (r, idx) {
-      var dist = flowDist(idx), ad = Math.abs(dist), rd = Math.round(dist);
-      r.style.setProperty('--d', dist.toFixed(4));
-      r.style.setProperty('--sc', (1 - 0.08 * Math.min(1, ad)).toFixed(4));
-      r.style.setProperty('--op', (ad <= 1 ? 1 - 0.1 * ad : Math.max(0, 0.9 * (2 - ad))).toFixed(3));
-      r.style.setProperty('--gs', '0');
-      r.style.visibility = ad < 2 ? 'visible' : 'hidden';
-      r.style.zIndex = String(10 - Math.abs(rd));
-      r.style.pointerEvents = ad < 1.5 ? 'auto' : 'none';
-      r.dataset.d = String(rd); /* la fila más cerca del medio es la del frente: sus links andan */
-      r.removeAttribute('data-side');
-      if (rd === 0) r.removeAttribute('aria-hidden'); else r.setAttribute('aria-hidden', 'true');
-      $$('.ghost', r).forEach(function (el) { el.tabIndex = -1; });
-      on += ad < 1.5 ? '1' : '0';
-    });
-    flowVideos(on);
-  }
   function flowPlace() {
-    if (sideMode()) sidePlace(); else downPlace();
+    sidePlace();
     i = flowNear();
     if (counter) counter.textContent = pad(i + 1);
   }
@@ -275,9 +250,8 @@
     wheel.addEventListener('wheel', function (e) {
       if (gridMode()) return;
       if (flowMode()) {
-        /* Portadas que giran solas: la ruedita (en la B, también los dos dedos de costado) empuja la rueda. */
-        var side = sideMode();
-        var push = side && Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        /* La portada de costado: la ruedita, y también los dos dedos de costado, empujan la rueda. */
+        var push = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
         if (e.deltaMode === 1) push *= 32; /* algunos mouses avisan en renglones, no en pixeles */
         flowGoal += Math.max(-0.6, Math.min(0.6, push / flowStep()));
         stirred = now();
@@ -296,25 +270,28 @@
       acc = 0; locked = true; lastSpin = at;
       spin(dir);
     }, { passive: true });
-    /* Portada B: con dos dedos de costado, Safari vuelve a la página anterior. Acá ese gesto mueve la rueda. */
+    /* Portada de costado: con dos dedos de costado, Safari vuelve a la página anterior. Acá ese gesto mueve la rueda. */
     wheel.addEventListener('wheel', function (e) {
       if (sideMode() && Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault();
     }, { passive: false });
-    /* Mientras el mouse se mueve sobre la rueda, las portadas que giran solas frenan. */
+    /* Mientras el mouse se mueve sobre la rueda, la portada de costado frena. */
     ['pointermove', 'pointerdown'].forEach(function (ev) {
       wheel.addEventListener(ev, function () { stirred = now(); }, { passive: true });
     });
 
-    var touchY = null;
+    var touchY = null, touchX = 0;
     wheel.addEventListener('touchstart', function (e) {
       var t = e.touches && e.touches[0];
       touchY = t ? t.clientY : null;
+      touchX = t ? t.clientX : 0;
     }, { passive: true });
     wheel.addEventListener('touchend', function (e) {
       var t = e.changedTouches && e.changedTouches[0];
       if (touchY == null || !t) return;
-      var dy = touchY - t.clientY;
+      var dy = touchY - t.clientY, dx = touchX - t.clientX;
       touchY = null;
+      /* En la portada de costado (una tablet acostada), el dedo de costado también la hace girar. */
+      if (sideMode() && Math.abs(dx) > Math.abs(dy)) { if (Math.abs(dx) > 40) spin(dx > 0 ? 1 : -1); return; }
       if (Math.abs(dy) > 40) spin(dy > 0 ? 1 : -1);
     }, { passive: true });
   }
@@ -826,32 +803,6 @@
     });
   });
 
-  /* ---------- El selector de las portadas en prueba (13/12/2026) ----------
-     "Home A · A auto · B", en el menú de la versión de revisión. Cómo funciona cada una está arriba, con la rueda.
-     Recuerda la elección en este navegador, si se puede, para que al recargar la preview siga en la que estaba. */
-  var homeTestEl = $('#home-test');
-  function setHomeTest(mode) {
-    if (mode !== 'auto' && mode !== 'b') mode = 'a';
-    if (mode === 'a') root.removeAttribute('data-hometest'); else root.setAttribute('data-hometest', mode);
-    $$('button', homeTestEl).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-home-test') === mode ? 'true' : 'false'); });
-    try { window.localStorage.setItem('mm-home-test', mode); } catch (e) {}
-    /* Arranca quieta en el proyecto que estaba al frente y empieza a girar enseguida. */
-    flowPos = flowGoal = i; flowDrive = 0;
-    stirred = now() - FLOW_REST + 500;
-  }
-  if (homeTestEl) {
-    var keptTest = null;
-    try { keptTest = window.localStorage.getItem('mm-home-test'); } catch (e) {}
-    /* Solo en la compu: en el celu las portadas en prueba no existen. */
-    if ((keptTest === 'auto' || keptTest === 'b') && wide && wide.matches) setHomeTest(keptTest);
-    $$('button', homeTestEl).forEach(function (b) {
-      b.addEventListener('click', function () {
-        setHomeTest(b.getAttribute('data-home-test'));
-        if (current !== 'films') location.hash = 'films'; else place();
-      });
-    });
-  }
-
   /* ---------- Work: al pasar el mouse por un título, su clip o su foto aparece detrás de los títulos ----------
      (14/12/2026, pedido de Manu: "como Flo, que se vea atrás de las palabras, así no tapa".) Antes era una cajita
      4:3 al lado del cursor (como Massek): tapaba los títulos vecinos y recortaba los clips.
@@ -1039,6 +990,9 @@
     intro.classList.remove('in', 'out');
     clean();
     loadReel();
+    /* La portada de costado espera quieta, con el primer proyecto al medio, hasta que la página termina de abrirse
+       (3,55 s) y un ratito más; después empieza a girar. */
+    stirred = now() + 2750;
     void intro.offsetWidth;
     intro.classList.add('in');
     later(function () {

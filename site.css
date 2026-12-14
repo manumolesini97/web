@@ -1171,25 +1171,16 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   .view-work .work-sub, .view-work .work-type, .view-work .work-year { display: block; }
 }
 
-/* ---------- Portadas en prueba (13/12/2026, ideas mías) ----------
-   En la compu, el lado derecho de la portada me queda vacío. Primero probé un segundo still al lado de cada frame
-   (esfumado, y después entero): no me gustaron y salieron. Lo que queda en prueba, solo desde 880 px de ancho
-   (en el celu no cambia nada) y solo en la versión de revisión, con el selector "Home A · A auto · B" del menú:
-   - A: la portada de hoy.
-   - A auto (data-hometest="auto"): la misma, y la rueda baja sola, con el mismo giro fluido que la B. El script
-     mueve cada fila de a poquito, así que acá las filas no llevan la transición de 850 ms de la rueda de hoy.
-   - B (data-hometest="b" en <html>): como la portada de Henrik, una fila de frames con el título abajo, pero con mis
-     frames de siempre (un frame por video; dos fotos 4:5 en las series de fotos, que ocupan el mismo lugar) y mi
-     rueda puesta de costado, que gira sola y despacio. El script le dice a cada fila dónde va (--bx, --bz, --by). */
-.nav-test { display: none; }
+/* ---------- La portada de costado, en la compu (idea mía del 13/12/2026; elegida el 14/12/2026 con Cami) ----------
+   En la compu, el lado derecho de la portada me quedaba vacío. Probé un segundo still al lado de cada frame (no me
+   gustó), la rueda de siempre bajando sola ("A auto") y esta, que fue la que quedó: como la portada de Henrik, una
+   fila de frames con el título abajo, pero con mis frames de siempre (un frame por video; dos fotos 4:5 en las
+   series de fotos, que ocupan el mismo lugar) y mi rueda puesta de costado, que gira sola y despacio.
+   Va desde 880 px de ancho. En el celu y en ventanas angostas queda la rueda de siempre, de arriba abajo.
+   Nació como prueba ("Home B"), por eso el atributo que la prende se llama data-hometest="b": build.mjs lo pone
+   en <html>. site.js le dice a cada fila dónde va (--bx, --bz, --by). */
 @media (min-width: 880px) {
-  .nav-test { display: inline-flex; align-items: center; }
-  .nav-test-label { margin-right: 5px; opacity: 0.5; }
-  .nav-test button { margin: 0; padding: 10px 5px; border: 0; background: none; color: inherit; opacity: 0.5; font: inherit; white-space: nowrap; cursor: pointer; }
-  .nav-test button:hover, .nav-test button[aria-pressed="true"] { opacity: 1; }
-  .nav-test button[aria-pressed="true"] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 1px; }
-
-  /* B · el ancho de cada frame: un poco más de un cuarto de la pantalla, así se ven tres enteros y dos que asoman. */
+  /* El ancho de cada frame: un poco más de un cuarto de la pantalla, así se ven tres enteros y dos que asoman. */
   html[data-hometest="b"] { --bw: clamp(300px, min(28vw, 62vh), 480px); }
   /* La rueda se esfuma en los costados (en la de hoy se esfuma arriba y abajo). */
   html[data-hometest="b"][data-home="a"] .wheel {
@@ -1223,14 +1214,6 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   html[data-hometest="b"][data-home="a"][data-dens="b"][data-comp="1"] .row .sub {
     align-self: auto; justify-self: auto; margin-top: 0; text-align: left; font-size: 12.5px; color: var(--muted);
   }
-  /* A auto · el script mueve las filas cuadro a cuadro: sin la transición de la rueda de hoy, que las haría ir a los saltos. */
-  html[data-hometest="auto"] .wheel.ready .row { transition: none; will-change: transform; }
-
   /* Las flechas de abajo pasan a ser izquierda y derecha. */
   html[data-hometest="b"] #prev svg, html[data-hometest="b"] #next svg { transform: rotate(-90deg); }
-}
-/* En una ventana angosta el menú queda justo: el selector se acorta a "A  A↓  B". */
-@media (min-width: 880px) and (max-width: 999px) {
-  .nav-test-label, .nav-test-long { display: none; }
-  .nav-test button[data-home-test="auto"]::after { content: "↓"; }
 }

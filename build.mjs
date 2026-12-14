@@ -439,7 +439,7 @@ const muxAttrs = films.some((f) => f.mux || (f.clips || []).some((c) => c.mux))
   : '';
 
 const html = `<!DOCTYPE html>
-<html lang="en" data-home="a" data-titles="2" data-dens="b" data-comp="1" data-proj="h"${muxAttrs}>
+<html lang="en" data-home="a" data-hometest="b" data-titles="2" data-dens="b" data-comp="1" data-proj="h"${muxAttrs}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -465,7 +465,7 @@ const html = `<!DOCTYPE html>
 <a class="mark" href="#films">${wordmark(site.name)}</a>
 <nav aria-label="Main">
 <!-- Menú como el de Henrik (04/12/2026): Work + abre la lista de todos mis trabajos; abierta, dice Work – y la cierra. -->
-${preview ? '<!-- Solo en la versión de revisión (13/12/2026): elige entre la portada de hoy (A), la misma girando sola (A auto) y la de costado, como la de Henrik (B). -->\n<span class="nav-test" id="home-test" role="group" aria-label="Home test"><span class="nav-test-label">Home</span><button type="button" data-home-test="a" aria-pressed="true" aria-label="Home A, as it is today">A</button><button type="button" data-home-test="auto" aria-pressed="false" aria-label="Home A, spinning by itself">A<span class="nav-test-long"> auto</span></button><button type="button" data-home-test="b" aria-pressed="false" aria-label="Home B, sideways">B</button></span>\n' : ''}<a href="#work" data-nav="work" class="nav-work">Work<span class="plus" aria-hidden="true"></span></a>
+<a href="#work" data-nav="work" class="nav-work">Work<span class="plus" aria-hidden="true"></span></a>
 <a href="#about" data-nav="about">About</a>
 <a href="#contact" data-nav="contact">Contact</a>
 </nav>
