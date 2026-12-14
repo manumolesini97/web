@@ -982,6 +982,7 @@
       "slug": "tennis",
       "title": "Tennis Photography",
       "sub": "Rome, Roland-Garros & Queen's",
+      "description": "Movement, shadows and details from clay, grass and hard courts.",
       "place": "",
       "year": "2026",
       "onFilm": false,
@@ -999,34 +1000,16 @@
           "alt": "A player between points at Queen's Club, London."
         },
         {
-          "src": "tennis-queens-02.jpg",
-          "w": 1440,
-          "h": 1800,
-          "alt": "A racket and a ball at Queen's Club, London."
+          "src": "tennis-rome-01.jpg",
+          "w": 1080,
+          "h": 1350,
+          "alt": "A player's shadow on the clay at the Foro Italico, Rome."
         },
         {
           "src": "tennis-hard-court-02.jpg",
           "w": 1600,
           "h": 1999,
           "alt": "A player reaching for the ball, seen from above, on a hard court."
-        },
-        {
-          "src": "tennis-roland-garros-01.jpg",
-          "w": 1600,
-          "h": 2000,
-          "alt": "A player in motion on the clay at Roland-Garros, Paris."
-        },
-        {
-          "src": "tennis-hard-court-03.jpg",
-          "w": 1600,
-          "h": 1999,
-          "alt": "A player between points, racket raised."
-        },
-        {
-          "src": "tennis-rome-01.jpg",
-          "w": 1080,
-          "h": 1350,
-          "alt": "A player's shadow on the clay at the Foro Italico, Rome."
         },
         {
           "src": "tennis-rome-02.jpg",
@@ -1039,6 +1022,24 @@
           "w": 1440,
           "h": 1800,
           "alt": "A shot on the grass, seen from above, at Queen's Club, London."
+        },
+        {
+          "src": "tennis-roland-garros-01.jpg",
+          "w": 1600,
+          "h": 2000,
+          "alt": "A player in motion on the clay at Roland-Garros, Paris."
+        },
+        {
+          "src": "tennis-queens-02.jpg",
+          "w": 1440,
+          "h": 1800,
+          "alt": "A racket and a ball at Queen's Club, London."
+        },
+        {
+          "src": "tennis-hard-court-03.jpg",
+          "w": 1600,
+          "h": 1999,
+          "alt": "A player between points, racket raised."
         },
         {
           "src": "tennis-roland-garros-02.jpg",
