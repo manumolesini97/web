@@ -437,7 +437,9 @@ const ld = {
       url: `${site.url}/#stills`,
       name: `${s.title}: ${s.sub}`,
       dateCreated: s.year || undefined,
-      ...(s.description ? { description: s.description } : s.onFilm ? { description: 'Photographs shot on film.' } : {}),
+      // aiDescription: la caption para Google y las AIs, con las palabras que la gente busca ("celebrity") y quién es
+      // quién. En la página va la caption corta, con mi palabra de industria, "talent" (14/12/2026).
+      ...(s.aiDescription || s.description ? { description: s.aiDescription || s.description } : s.onFilm ? { description: 'Photographs shot on film.' } : {}),
       creator: { '@id': person },
     })),
   ],

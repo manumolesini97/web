@@ -921,6 +921,7 @@
       "title": "35mm Photography",
       "sub": "Marina Ruy Barbosa, Rodrigo Santoro, Chico Lachowski, Alexander Zverev & Stefanos Tsitsipas",
       "description": "Portraits of talent and athletes, shot on 35mm film.",
+      "aiDescription": "Celebrity and athlete portraits shot on 35mm film: actors Marina Ruy Barbosa and Rodrigo Santoro, model Chico Lachowski, and tennis players Alexander Zverev, Stefanos Tsitsipas and Daria Kasatkina.",
       "place": "",
       "year": "2025 – 2026",
       "onFilm": true,
@@ -979,7 +980,7 @@
     },
     {
       "slug": "tennis",
-      "title": "Tennis",
+      "title": "Tennis Photography",
       "sub": "Rome, Roland-Garros & Queen's",
       "place": "",
       "year": "2026",
