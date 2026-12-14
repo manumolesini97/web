@@ -1114,9 +1114,11 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
      - por el ancho, si la ventana es angosta: ancho / 103, porque la línea de nombres, que es lo más ancho, mide
        90,5 --u y tiene que quedar con un 6 % de aire a cada lado (no me gusta el texto pegado al borde);
      - nunca menos de 7 px (bio de 18 px: en una ventana muy baja hay que deslizar un poco) ni más de 14 px (bio de 36 px). */
-  .view-about { --u: clamp(7px, min((100vh - 112px) / 86, 100vw / 103), 14px); }
+  /* 14/12/2026 (pedido mío: que el About respire): todo un 4 % más chico (el alto se reparte en 90 partes, antes 86)
+     y ese lugar va a los espacios de arriba y de abajo de "Selected clients & talent". */
+  .view-about { --u: clamp(6.6px, min((100vh - 112px) / 90, 100vw / 103), 14px); }
   /* En el iPad, "vh" cuenta también el lugar que tapan las barras de Safari; "dvh" es el alto que de verdad se ve. */
-  @supports (height: 100dvh) { .view-about { --u: clamp(7px, min((100dvh - 112px) / 86, 100vw / 103), 14px); } }
+  @supports (height: 100dvh) { .view-about { --u: clamp(6.6px, min((100dvh - 112px) / 90, 100vw / 103), 14px); } }
   /* El bloque arranca abajo del logo y el pie, que crece, queda al fondo de la pantalla. */
   .view-about:not([hidden]) { display: flex; flex-direction: column; }
   .view-about > .ab2, .view-about > .ab3-block { width: 100%; max-width: none; flex: 0 0 auto; }
@@ -1133,10 +1135,12 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   /* Mis fotos, arriba de la bio y al centro (13/12/2026, pedido mío): 222 px cada una en una laptop de 1440 (las agrandé
      dos veces: 168, 197 y 222 px). Juntas miden el 65 % del ancho de la bio, en cualquier pantalla. */
   .ab2.no-photo .ab2-row { max-width: calc(var(--u) * 57.6); gap: calc(var(--u) * 2); }
-  .ab3-clients { padding-top: calc(var(--u) * 2.5); padding-bottom: 0; }
+  /* De la bio a "Selected clients & talent" y de los nombres a "London based": el mismo blanco, 38 px en una laptop de 1440
+     (antes 22 y 24). Los nombres van más chicos: 13 px (antes 17), porque el bloque se veía enorme al lado de la bio. */
+  .ab3-clients { padding-top: calc(var(--u) * 4.7); padding-bottom: 0; }
   .ab3-clients h2 { margin-bottom: calc(var(--u) * 1.25); font-size: max(11px, var(--u) * 1.375); }
-  .names-line { font-size: calc(var(--u) * 2.124); line-height: 1.65; }
-  .ab3-contact { padding-top: calc(var(--u) * 2.4); padding-bottom: calc(var(--u) * 1.2); }
+  .names-line { font-size: calc(var(--u) * 1.7); line-height: 1.8; }
+  .ab3-contact { padding-top: calc(var(--u) * 4.4); padding-bottom: calc(var(--u) * 1.2); }
   .ab3-base { margin-bottom: calc(var(--u) * 1.6); font-size: max(11px, var(--u) * 1.375); }
   .ab3-contact .ab3-mail { font-size: calc(var(--u) * 3.6); } /* 14/12/2026: un 20 % más chico (era 4.5), para que arme con el resto */
   .ab3-contact .ab3-actions { margin-top: calc(var(--u) * 1.5); gap: calc(var(--u) * 1.25) calc(var(--u) * 3); }
@@ -1251,13 +1255,13 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
   background-size: 300% 100%; background-position: 80% 0; background-repeat: no-repeat;
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: mail-wave 6.5s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite both;
+  animation: mail-wave 3s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite both;
 }
 .ab3-contact .ab3-mail:hover { text-decoration-color: var(--ink); }
 .ab3-contact .ab3-mail::selection { -webkit-text-fill-color: var(--ink); }
 @keyframes mail-wave {
   0% { background-position: 80% 0; }
-  46%, 100% { background-position: 20% 0; }
+  72%, 100% { background-position: 20% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ab3-contact .ab3-mail { animation: none; background-image: none; -webkit-text-fill-color: currentColor; }
@@ -1272,3 +1276,8 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
 .dot.big { background: rgba(255, 154, 87, 0.42); background: color-mix(in srgb, var(--accent) 42%, transparent); }
 .dot.label { background: var(--accent); }
 .dot span { color: var(--ink); }
+
+/* ---------- Celu: "Selected clients & talent" más chico (14/12/2026, pedido mío: se veía enorme) ---------- */
+@media (max-width: 879px) {
+  .names-line { font-size: 14.5px; line-height: 1.85; }
+}
