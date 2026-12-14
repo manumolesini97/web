@@ -976,7 +976,8 @@ html[data-proj="h"] .view-project .pager, html[data-proj="h"] .view-project .foo
 
   .ab3-clients { padding-top: calc(var(--u) * 4.7); padding-bottom: 0; }
   .ab3-clients h2 { margin-bottom: calc(var(--u) * 1.25); font-size: max(11px, var(--u) * 1.375); }
-  .names-line { font-size: calc(var(--u) * 1.7); line-height: 1.8; }
+
+  .names-line { font-size: max(10.5px, calc(var(--u) * 1.5)); line-height: 1.8; }
   .ab3-contact { padding-top: calc(var(--u) * 4.4); padding-bottom: calc(var(--u) * 1.2); }
   .ab3-base { margin-bottom: calc(var(--u) * 1.6); font-size: max(11px, var(--u) * 1.375); }
   .ab3-contact .ab3-mail { font-size: calc(var(--u) * 3.6); }
