@@ -412,7 +412,8 @@ const ld = {
       '@id': person,
       name: site.name,
       url: site.url,
-      jobTitle: ['Director', 'Photographer'],
+      // 15/12/2026: suma DP, como en su About ("director, DP and photographer").
+      jobTitle: ['Director', 'Director of Photography', 'Photographer'],
       // Para las AIs, la bio completa (04/12/2026): la visible es corta (menos es más) y lo demás vive acá.
       description: site.aiAbout || site.description,
       image: `${site.url}/assets/img/${site.portrait.src}`,
@@ -508,7 +509,7 @@ const html = `<!DOCTYPE html>
 <meta name="description" content="${esc(site.description)}">
 <link rel="canonical" href="${site.url}/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="${esc(site.name)}, ${esc(site.role)}">
+<meta property="og:title" content="${esc(site.title)}">
 <meta property="og:description" content="${esc(site.description)}">
 <meta property="og:url" content="${site.url}/">
 <meta property="og:image" content="${site.url}/assets/img/${og}">
@@ -587,7 +588,7 @@ ${site.aboutStrip || site.aboutPolaroids || site.aboutPhotos ? '' : site.aboutPh
 ${site.aboutPhotos ? `<!-- Mis fotos en una tirita horizontal, arriba de todo en el About (04/12/2026, pedido mío). -->\n<div class="ab2-row">${site.aboutPhotos.map((p) => `<figure class="ab2-row-photo">${img(p, '', false)}</figure>`).join('')}</div>` : site.aboutPolaroids ? `<!-- Mis polaroids reales (Labbet), chicas, derechas y en hilerita, como la tira de Henrik (04/12/2026). -->\n<div class="polas">${site.aboutPolaroids.map((p) => `<figure class="pola">${img(p, '', false)}</figure>`).join('')}</div>` : site.aboutStrip ? `<figure class="ab2-strip">${img(site.aboutStrip, '', false)}</figure>` : ''}
 <!-- La bio abre directo con mi nombre (13/12/2026, pedido mío). Antes tenía arriba "Director & Photographer." y "London based. Worldwide reach.":
      mis roles ya están en la primera frase de la bio, y dónde estoy basada pasó abajo, como etiqueta de mi mail. -->
-<!-- En content.json, una virgulilla (~) dentro de la bio es un espacio que no corta el renglón: "really~are" va siempre junto (14/12/2026). -->
+<!-- En content.json, una virgulilla (~) dentro de la bio es un espacio que no corta el renglón: ejemplo, "really~are" (14/12/2026; el 15/12 esa frase cambió y hoy no hay ninguna). -->
 <div class="ab2-bio">
 ${(site.bioAbout || site.bio).map((p) => `<p>${esc(p).replace(/~/g, '&nbsp;').replace(/(\w+)-(\w+)/g, '<span class="nb">$1-$2</span>').replace(/“([^”]*)”/g, '<em class="q">“$1”</em>')}</p>`).join('\n')}
 </div>
