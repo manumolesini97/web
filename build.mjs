@@ -148,6 +148,22 @@ const around = (slug) => {
   const at = loop.findIndex((s) => s.slug === slug);
   return at < 0 ? null : { before: loop[(at - 1 + loop.length) % loop.length], after: loop[(at + 1) % loop.length] };
 };
+// Los trabajos que no están en la portada (solo en Work +) siguen el orden de la lista: uno lleva al siguiente y el
+// último vuelve al primero de la portada. Desde el 14/12/2026 entran también las series de fotos que no están en la
+// portada (Tennis), que ahora tienen su página de costado como todos: Radisson, Tennis, Tsitsipas y de vuelta a Stella.
+const everyStop = [
+  ...films.map((f) => ({ key: f.slug, ...stop({ kind: 'film', f }) })),
+  ...stills.map((s) => ({ key: s.slug, ...stop({ kind: 'still', s }) })),
+];
+const offWheel = (s) => !loop.some((l) => l.slug === s.slug);
+const tail = (workOrder || []).map((key) => everyStop.find((s) => s.key === key)).filter((s) => s && offWheel(s));
+everyStop.forEach((s) => { if (offWheel(s) && !tail.includes(s)) tail.push(s); });
+const near = (slug) => {
+  const on = around(slug);
+  if (on) return on;
+  const at = tail.findIndex((s) => s.slug === slug);
+  return { before: at > 0 ? tail[at - 1] : loop[loop.length - 1], after: at < tail.length - 1 ? tail[at + 1] : loop[0] };
+};
 
 // ---------- La página de cada film: título gigante y mosaico ----------
 const projects = films
@@ -155,9 +171,7 @@ const projects = films
     // El orden sigue la línea de la portada y vuelve a empezar (05/12/2026, pedido de Manu: que la rueda nunca pare).
     // Los que van solo en More work siguen el orden de la lista.
     // Desde el 13/12/2026 (pedido de Manu) la vuelta también pasa por las series de fotos de la portada (35mm).
-    const near = around(f.slug);
-    const before = near ? near.before : stop({ kind: 'film', f: films[(k - 1 + films.length) % films.length] });
-    const after = near ? near.after : stop({ kind: 'film', f: films[(k + 1) % films.length] });
+    const { before, after } = near(f.slug);
     const ahead = after.pic;
     // poster (opcional): el primer frame real del film, para que no salte al arrancar. Si está, todos los frames son stills.
     const poster = f.poster || f.frames[0];
@@ -248,12 +262,14 @@ ${foot}
   })
   .join('\n\n');
 
-// ---------- Las series de fotos de la portada: su página de costado, igual que la de un film (13/12/2026) ----------
+// ---------- Las series de fotos: su página de costado, igual que la de un film (13/12/2026) ----------
 // Se abre con la misma dirección de siempre (#stills-35mm) y entra en la vuelta entre proyectos.
-const stillPages = homeStills
+// Desde el 14/12/2026 (OK de Manu) también Tennis, que no está en la portada: antes abría en la página vieja de
+// Stills, con el título gigante, la cola de 35mm arriba y sin lugar para la caption.
+const stillPages = stills
   .map((x) => {
     const slug = `stills-${x.slug}`;
-    const { before, after } = around(slug);
+    const { before, after } = near(slug);
     const ahead = after.pic;
     return `<section class="view view-project" data-view="${slug}" aria-labelledby="p-${slug}" hidden>
 <div class="p-stage">
@@ -434,7 +450,7 @@ const ld = {
     ...stills.map((s) => ({
       '@type': 'ImageGallery',
       '@id': `${site.url}/#stills-${s.slug}`,
-      url: `${site.url}/#stills`,
+      url: `${site.url}/#stills-${s.slug}`,
       name: `${s.title}: ${s.sub}`,
       dateCreated: s.year || undefined,
       // aiDescription: la caption para Google y las AIs, con las palabras que la gente busca ("celebrity") y quién es
