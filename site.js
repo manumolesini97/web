@@ -555,6 +555,79 @@
       }
     });
   }
+  /* ---------- Velocidad (14/12/2026, pedido de Manu) ----------
+     Al abrir la web solo se baja lo que se ve. Lo de cada proyecto llega cuando hace falta:
+     - Los pósters de los clips se ponen recién al abrir su página (antes se bajaban todos de entrada).
+     - Cuando alguien apunta a un proyecto (el mouse encima un instante, o el dedo que lo toca), se pide por
+       adelantado lo primero que muestra su página (la portada del film o del primer clip): al entrar ya está.
+     - En Chrome, Firefox y Edge, el lector de los films de Mux (hls.js) se baja en un rato libre después de abrir, y
+       no recién cuando se abre el primer film. Y al apuntar a un proyecto se abren las conexiones con Mux: medido
+       ese día con el film de Falconeri a 20 Mbps, el primer frame llega alrededor de medio segundo antes.
+       Safari y el iPhone leen los films con su propio lector, que no usa nada de esto: ahí no se hace. */
+  function dressPosters(v) {
+    $$('video[data-poster]', v).forEach(function (c) { if (!c.getAttribute('poster')) c.setAttribute('poster', c.dataset.poster); });
+  }
+  var hlsByScript = (function () {
+    var probe = d.createElement('video');
+    var nativeHls = !!(probe.canPlayType && probe.canPlayType('application/vnd.apple.mpegurl'));
+    var apple = /Apple/.test(navigator.vendor || '');
+    var mse = !!(window.MediaSource || window.ManagedMediaSource);
+    return mse && !(nativeHls && apple);
+  })();
+  var warmed = {}, warmedMux = {};
+  function prewarm(slug) {
+    var v = views[slug];
+    if (!v || warmed[slug] || !isProject(slug)) return;
+    warmed[slug] = 1;
+    var first = $('.p-items > *', v);
+    if (!first) return;
+    var clip = $('video[data-poster]', first), im = $('img', first);
+    var src = clip ? clip.dataset.poster : (im ? im.getAttribute('src') : '');
+    if (src) { var pre = new Image(); pre.decoding = 'async'; pre.src = src; }
+  }
+  function warmMux(slug) {
+    var v = views[slug];
+    var el = v ? $('.p-auto[data-mux]', v) : null;
+    if (!el || el.dataset.loaded || !hlsByScript || !window.fetch) return;
+    var t = Date.now();
+    if (warmedMux[slug] && t - warmedMux[slug] < 15000) return;
+    warmedMux[slug] = t;
+    var text = function (r) { return r.ok ? r.text() : ''; };
+    try {
+      /* La lista del film nombra el servidor de las listas; la lista de una calidad, el de los pedazos de video. */
+      fetch(muxBase + el.dataset.mux + '.m3u8' + (muxQuery ? '?' + muxQuery : '')).then(text).then(function (m) {
+        var one = (m.match(/^https:\/\/\S+/m) || [])[0];
+        return one ? fetch(one).then(text) : '';
+      }).then(function (pl) {
+        var host = (pl.match(/^https:\/\/[^\/\s]+/m) || [])[0];
+        if (!host) return;
+        var l = d.createElement('link');
+        l.rel = 'preconnect'; l.href = host; l.crossOrigin = 'anonymous';
+        d.head.appendChild(l);
+        setTimeout(function () { if (l.parentNode) l.parentNode.removeChild(l); }, 12000);
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function slugOf(a) { var h = a ? a.getAttribute('href') : ''; return h && h.charAt(0) === '#' ? h.slice(1) : ''; }
+  $$('.row a[href^="#"], .work-item, .p-nextlink, .p-prevlink, .p-ahead').forEach(function (a) {
+    var wait = 0;
+    var go = function () { var s = slugOf(a); prewarm(s); warmMux(s); };
+    /* Con el mouse, recién si se queda un instante: pasar de largo por la lista no pide nada. */
+    a.addEventListener('pointerenter', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      clearTimeout(wait); wait = setTimeout(go, 120);
+    }, { passive: true });
+    a.addEventListener('pointerleave', function () { clearTimeout(wait); }, { passive: true });
+    a.addEventListener('touchstart', go, { passive: true });
+    a.addEventListener('focus', go);
+  });
+  (function () {
+    if (!hlsByScript || !$('[data-mux]')) return;
+    var warm = function () { withHls(function () {}); };
+    var later = function () { if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 1500); };
+    if (d.readyState === 'complete') setTimeout(later, 3000); else window.addEventListener('load', function () { setTimeout(later, 3000); });
+  })();
+
   /* Cada clip arranca cuando aparece en la tira y se frena cuando sale. */
   if ('IntersectionObserver' in window) {
     var clipIO = new IntersectionObserver(function (es) {
@@ -813,6 +886,7 @@
       var keep = isBack ? (lastPos[h] > 0 ? lastPos[h] : (wheelBack === h ? Infinity : 0)) : 0;
       wheelBack = '';
       if (k >= 0) { i = k; place(); }
+      dressPosters(views[h]);
       show(h);
       views[h].scrollTop = 0;
       openedAt = Date.now();

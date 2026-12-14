@@ -92,6 +92,22 @@ const heroOf = (f) => {
   // (Cobolli es vertical: el recorte al centro de su póster dejaba un torso sin cabeza; 13/12/2026).
   return { loop: keys.length ? f.loops[String(k)] : null, poster: f.homePoster || f.frames[k] };
 };
+// Velocidad (14/12/2026): las fotos que la portada muestra de a dos se ven a 150-240 px de ancho, pero se bajaban a
+// 1600 px (unos 400 KB cada una). Si existe "<nombre>-sm.jpg" (720 px de ancho, unos 70 KB), la portada usa esa.
+// La página del proyecto sigue usando la grande.
+const small = (p) => {
+  const sm = p.src.replace(/\.jpg$/, '-sm.jpg');
+  return sm !== p.src && existsSync(here(`./assets/img/${sm}`)) ? { ...p, src: sm, w: 720, h: Math.round((p.h * 720) / p.w) } : p;
+};
+// La entrada (mi nombre con mis frames pasando por dentro de las letras) usaba 13 fotos grandes: 3,6 MB que se
+// pedían en el primer segundo, antes que la portada. Si existe "<nombre>-reel.jpg" (960 px de ancho), usa esa:
+// cada frame se ve una décima de segundo y solo a través de las letras. Si falta alguna, avisa y usa la grande.
+const reelOf = (src) => {
+  const sm = src.replace(/\.jpg$/, '-reel.jpg');
+  if (sm !== src && existsSync(here(`./assets/img/${sm}`))) return sm;
+  console.warn(`Aviso: falta la versión chica para la entrada de ${src} (se usa la grande)`);
+  return src;
+};
 const mediaOf = (p, loop) => (loop
   ? `<video muted loop playsinline disablepictureinpicture preload="none" poster="assets/img/${p.src}" data-src="assets/video/${loop}" aria-label="${esc(p.alt)}"></video>`
   : `<img src="assets/img/${p.src}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}">`);
@@ -101,8 +117,10 @@ const rows = wheelItems
       // Una serie de fotos: en "Hoy", su tira; en las variantes nuevas, dos fotos 4:5 que ocupan lo mismo que un frame.
       const x = it.s;
       const strip = x.photos.slice(0, 8);
-      const tiles = strip.map((p, j) => `<span class="tile" style="aspect-ratio:${crops[j % 2]}">${mediaOf(p, null)}</span>`).join('\n');
-      const pair = x.photos.slice(0, 2).map((p) => `<span class="pair-cell">${mediaOf(p, null)}</span>`).join('');
+      // Velocidad (14/12/2026): la tira de la portada vieja ("Hoy") ya no se ve en ninguna portada (site.css la esconde),
+      // pero sus fotos se bajaban igual al abrir la web: 29 fotos, 11,9 MB que nadie veía. Ya no se escriben.
+      const tiles = '';
+      const pair = x.photos.slice(0, 2).map((p) => `<span class="pair-cell">${mediaOf(small(p), null)}</span>`).join('');
       return `<article class="row row-photos" data-slug="stills-${x.slug}" data-n="${Math.min(3, strip.length)}" data-label="View">
 <div class="row-text">
 <span class="eyebrow"><span class="num">${pad(k + 1)}</span>${[x.onFilm ? 'Photographs · Shot on film' : 'Photographs', x.place].filter(Boolean).map((t) => ` · ${esc(t)}`).join('')}</span>
@@ -118,14 +136,12 @@ ${tiles}
     }
     const f = it.f;
     const strip = f.frames.slice(0, 8);
-    const tiles = strip
-      .map((p, j) => `<span class="tile" style="aspect-ratio:${crops[j % 2]}">${mediaOf(p, f.loops && f.loops[j])}</span>`)
-      .join('\n');
+    const tiles = ''; // la tira vieja ya no se escribe (ver arriba, en las series de fotos)
     const hero = heroOf(f);
     // Material 4:5 (Lacoste, 12/12/2026, elección de Manu): dos 4:5 juntos en el lugar del frame, como las series de fotos,
     // para que se vean completos y la fila siga alineada. Cada uno puede ser un loop (con su póster 4:5) o una foto.
     const heroCell = f.homePair
-      ? `<span class="hero-pair">${f.homePair.map((p) => `<span class="pair-cell">${mediaOf(p, p.loop)}</span>`).join('')}</span>`
+      ? `<span class="hero-pair">${f.homePair.map((p) => `<span class="pair-cell">${mediaOf(small(p), p.loop)}</span>`).join('')}</span>`
       : `<span class="hero-one">${mediaOf(hero.poster, hero.loop)}</span>`;
     // Sin "Open film": el título es el link, y en la compu el punto que sigue al mouse dice "Watch".
     // Arriba del título va qué es el proyecto: Film, Film + Photographs o Photographs.
@@ -194,11 +210,11 @@ const projects = films
       ? ''
       : f.silent
         ? `<figure class="play is-silent" style="--r:${videoRatio(f).replace('/', ' / ')}" aria-label="${label}">
-${poster ? img(poster, '', true) : ''}
+${poster ? img(poster, '', false) : ''}
 <video class="p-auto" muted loop playsinline preload="none" ${vidAttrs(f)} aria-hidden="true"></video>
 </figure>`
         : `<button type="button" class="play"${f.video ? ` data-video="assets/video/${f.video}"` : ''}${f.mux ? ` data-mux="${esc(f.mux)}"` : ''} data-title="${esc(f.title)}" style="--r:${videoRatio(f).replace('/', ' / ')}" aria-label="Play ${label}">
-${poster ? img(poster, '', true) : ''}
+${poster ? img(poster, '', false) : ''}
 <video class="p-auto" muted loop playsinline preload="none" ${vidAttrs(f)} aria-hidden="true"></video>
 <span class="play-label"><span class="ball" aria-hidden="true"></span><span class="pl-play">Play film</span><span class="pl-sound">Sound off</span></span>
 </button>`;
@@ -206,7 +222,7 @@ ${poster ? img(poster, '', true) : ''}
     // y cada uno arranca solo, en mudo, cuando aparece.
     const clips = (f.clips || [])
       .map((c) => `<figure class="clip" style="--r:${(c.w / c.h).toFixed(4)}">
-<video muted loop playsinline disablepictureinpicture preload="none"${c.poster ? ` poster="assets/img/${c.poster}"` : ''} ${vidAttrs(c)} aria-label="${esc(c.alt || f.title)}"></video>
+<video muted loop playsinline disablepictureinpicture preload="none"${c.poster ? ` data-poster="assets/img/${c.poster}"` : ''} ${vidAttrs(c)} aria-label="${esc(c.alt || f.title)}"></video>
 </figure>`)
       .join('\n');
     // Con clips (Stella), el primer frame es solo el póster para "Next" y la entrada: no se repite en la tira.
@@ -219,7 +235,7 @@ ${poster ? img(poster, '', true) : ''}
     const items = (f.items || [])
       .map((c) => (c.video
         ? `<figure class="clip" style="--r:${(c.w / c.h).toFixed(4)}">
-<video muted loop playsinline disablepictureinpicture preload="none"${c.poster ? ` poster="assets/img/${c.poster}"` : ''} ${vidAttrs(c)} aria-label="${esc(c.alt || f.title)}"></video>
+<video muted loop playsinline disablepictureinpicture preload="none"${c.poster ? ` data-poster="assets/img/${c.poster}"` : ''} ${vidAttrs(c)} aria-label="${esc(c.alt || f.title)}"></video>
 </figure>`
         : `<figure style="--r:${(c.w / c.h).toFixed(4)}">${img(c, '', false)}</figure>`))
       .join('\n');
@@ -498,14 +514,14 @@ const html = `<!DOCTYPE html>
 <meta property="og:image" content="${site.url}/assets/img/${og}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="preload" href="assets/fonts/schibsted-grotesk-400-700.woff2" as="font" type="font/woff2" crossorigin>
+${preview ? '' : '<link rel="preconnect" href="https://stream.mux.com" crossorigin>\n'}<link rel="preload" href="assets/fonts/schibsted-grotesk-400-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/noto-serif-display-condensed-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
 <div class="app" id="app">
-<div class="intro" id="intro" aria-hidden="true" data-reel="${[...homeFilms.map((f) => f.frames[0]), ...homeFilms.slice(0, 5).map((f) => f.frames[1])].filter(Boolean).map((p) => `assets/img/${p.src}`).join(',')}"><div class="intro-name"><span class="mask"><span>${wordmark("Manu")}</span></span><span class="mask"><span>${wordmark("Molesini")}</span></span></div></div>
+<div class="intro" id="intro" aria-hidden="true" data-reel="${[...homeFilms.map((f) => f.frames[0]), ...homeFilms.slice(0, 5).map((f) => f.frames[1])].filter(Boolean).map((p) => `assets/img/${reelOf(p.src)}`).join(',')}"><div class="intro-name"><span class="mask"><span>${wordmark("Manu")}</span></span><span class="mask"><span>${wordmark("Molesini")}</span></span></div></div>
 <header class="top" id="top">
 <a class="mark" href="#films">${wordmark(site.name)}</a>
 <nav aria-label="Main">
