@@ -493,6 +493,11 @@ const ld = {
   ],
 };
 
+// El contador de visitas (19/12/2026): Cloudflare Web Analytics, sin cookies. Va solo en la web publicada, no en la
+// vista previa, para que mis pruebas no cuenten como visitas.
+const beacon = !preview && site.analytics && site.analytics.cloudflareToken
+  ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: site.analytics.cloudflareToken })}'></script>\n`
+  : '';
 const og = films[0] && films[0].frames[0] ? films[0].frames[0].src : site.portrait.src;
 const title = preview ? 'Manu Molesini Web' : site.title;
 // Dónde están los films de Mux. rendition_order=desc: arranca en la mejor calidad (la calidad manda, Manu, 06/12/2026).
@@ -637,7 +642,7 @@ ${foot}
 <div class="dot" id="dot" aria-hidden="true"><span>Watch</span></div>
 </div>
 <script src="site.js"></script>
-</body>
+${beacon}</body>
 </html>
 `;
 
