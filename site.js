@@ -518,7 +518,9 @@
     hlsWaiting.push(cb);
     if (hlsWaiting.length > 1) return;
     var s = d.createElement('script');
-    s.src = 'assets/js/hls.light.min.js';
+    /* 23/12/2026: va el hls.js completo, no el "light". Mux manda el audio en una pista aparte, y el light no la lee:
+       en Chrome, Edge y Firefox los films se veían pero nunca sonaban, aunque dijera "Sound on". Safari no usa esto. */
+    s.src = 'assets/js/hls.min.js';
     s.async = true;
     function done() { var q = hlsWaiting; hlsWaiting = []; q.forEach(function (f) { f(window.Hls || null); }); }
     s.onload = done; s.onerror = done;
