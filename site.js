@@ -490,7 +490,8 @@
     hlsWaiting.push(cb);
     if (hlsWaiting.length > 1) return;
     var s = d.createElement('script');
-    s.src = 'assets/js/hls.light.min.js';
+
+    s.src = 'assets/js/hls.min.js';
     s.async = true;
     function done() { var q = hlsWaiting; hlsWaiting = []; q.forEach(function (f) { f(window.Hls || null); }); }
     s.onload = done; s.onerror = done;
