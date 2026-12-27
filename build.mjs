@@ -13,6 +13,11 @@ const { site, films: everyFilm, stills: everyStill, workOrder } = JSON.parse(rea
 // de un film guardado pasa a ir después del film anterior que sí se ve.
 const hiddenSlugs = new Set(everyFilm.filter((f) => f.hidden).map((f) => f.slug));
 const allFilms = everyFilm.filter((f) => !f.hidden);
+// Lo mismo con un párrafo de la bio del About (27/12/2026, pedido de Manu): en content.json puede ir como texto o como
+// { "text": "...", "hidden": true }. Guardado, no sale en la página; el texto queda ahí para volver a mostrarlo.
+const bioParas = (site.bioAbout || site.bio).filter((p) => !(p && p.hidden)).map((p) => (typeof p === 'string' ? p : p.text));
+// La etiqueta de arriba de mi mail en el About (site.baseLine) va por partes, con la misma regla: una parte guardada no sale.
+const baseLine = (site.baseLine || ['London based.', 'Worldwide reach.']).filter((p) => !(p && p.hidden)).map((p) => (typeof p === 'string' ? p : p.text)).join(' ');
 const stills = everyStill.map((x) => {
   if (!hiddenSlugs.has(x.homeAfter)) return x;
   const onHome = everyFilm.filter((f) => f.home !== false);
@@ -611,7 +616,7 @@ ${site.aboutPhotos ? `<!-- Mis fotos en una tirita horizontal, arriba de todo en
      mis roles ya están en la primera frase de la bio, y dónde estoy basada pasó abajo, como etiqueta de mi mail. -->
 <!-- En content.json, una virgulilla (~) dentro de la bio es un espacio que no corta el renglón: ejemplo, "really~are" (14/12/2026; el 15/12 esa frase cambió y hoy no hay ninguna). -->
 <div class="ab2-bio">
-${(site.bioAbout || site.bio).map((p) => `<p>${esc(p).replace(/~/g, '&nbsp;').replace(/(\w+)-(\w+)/g, '<span class="nb">$1-$2</span>').replace(/“([^”]*)”/g, '<em class="q">“$1”</em>')}</p>`).join('\n')}
+${bioParas.map((p) => `<p>${esc(p).replace(/~/g, '&nbsp;').replace(/(\w+)-(\w+)/g, '<span class="nb">$1-$2</span>').replace(/“([^”]*)”/g, '<em class="q">“$1”</em>')}</p>`).join('\n')}
 </div>
 </div>
 </div>
@@ -628,7 +633,7 @@ ${
 <h2 class="sr-only">Contact</h2>
 <!-- Dónde estoy basada, como etiqueta arriba de mi mail (13/12/2026, elegido por mí). Mismo estilo que "Selected clients & talent".
      Antes iba arriba de la bio, pegada a "her home is the world", y se repetía en el pie. -->
-<p class="ab3-base">London based. Worldwide reach.</p>
+<p class="ab3-base">${esc(baseLine)}</p>
 <!-- El mail, en Aspekta (la letra del mail de Samba), al 75 % del tamaño del de Massek (04/12/2026). -->
 <a class="ab3-mail" href="mailto:${site.email}">${site.email}</a>
 <div class="ab3-actions">

@@ -46,7 +46,17 @@
     "bioAbout": [
       "Manu Molesini is a director, DP and photographer, and a former competitive tennis player. Her roots are Italian, Argentine and Spanish, and she works in English, Italian, Spanish and Portuguese.",
       "She looks for art with a soul. Whether the stage is fashion, sport or a major event, she captures authentic moments with~talent, in work that resonates with audiences worldwide.",
-      "The Athletic (The New York Times) called her WTA series in Rome “bite-size pieces of Italian cinema.”"
+      {
+        "text": "The Athletic (The New York Times) called her WTA series in Rome “bite-size pieces of Italian cinema.”",
+        "hidden": true
+      }
+    ],
+    "baseLine": [
+      "London based.",
+      {
+        "text": "Worldwide reach.",
+        "hidden": true
+      }
     ],
     "aiAbout": "Manu Molesini is a director, DP and photographer based in London, and a former competitive tennis player. Her roots are Italian, Argentine and Spanish. She directs fashion, sport and event films starring athletes and talent, and captures authentic moments in work that resonates with audiences worldwide. She often leads small, trusted crews, and photographs on both digital and film. She has worked with Lacoste, Stella Artois, the WTA and the ATP. The Athletic (The New York Times) called her WTA series in Rome “bite-size pieces of Italian cinema.” Her personal film “Authentic Moments in Sevilla” reached 2.6 million views on Instagram. She works in English, Italian, Spanish and Portuguese.",
     "clients": [
