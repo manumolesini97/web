@@ -306,7 +306,8 @@
         "w": 2000,
         "h": 1500,
         "alt": "Serena Williams in profile, backlit, at Queen's Club."
-      }
+      },
+      "hidden": true
     },
     {
       "slug": "cobolli",
@@ -708,7 +709,8 @@
         "w": 2000,
         "h": 1500,
         "alt": "Zeynep Sönmez about to serve on a clay court in Rome."
-      }
+      },
+      "hidden": true
     },
     {
       "slug": "lacoste",

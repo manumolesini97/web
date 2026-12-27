@@ -6,7 +6,19 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const preview = process.argv.includes('--preview');
 const here = (p) => new URL(p, import.meta.url);
 const source = process.env.CONTENT || './content.json';
-const { site, films: allFilms, stills, workOrder } = JSON.parse(readFileSync(here(source), 'utf8'));
+const { site, films: everyFilm, stills: everyStill, workOrder } = JSON.parse(readFileSync(here(source), 'utf8'));
+// Proyectos guardados (27/12/2026, pedido de Manu): un film con "hidden": true en content.json no sale en ninguna parte
+// de la web (portada, Work, su página, los datos para Google y las AIs) y sus archivos no se publican. Todo lo suyo
+// queda en content.json, así volver a mostrarlo es sacar esa línea. Una serie de fotos que iba en la portada después
+// de un film guardado pasa a ir después del film anterior que sí se ve.
+const hiddenSlugs = new Set(everyFilm.filter((f) => f.hidden).map((f) => f.slug));
+const allFilms = everyFilm.filter((f) => !f.hidden);
+const stills = everyStill.map((x) => {
+  if (!hiddenSlugs.has(x.homeAfter)) return x;
+  const onHome = everyFilm.filter((f) => f.home !== false);
+  const before = onHome.slice(0, onHome.findIndex((f) => f.slug === x.homeAfter)).filter((f) => !f.hidden).pop();
+  return { ...x, homeAfter: (before || onHome.find((f) => !f.hidden) || {}).slug };
+});
 // Vista previa (10/12/2026): adentro del artifact de revisión no se puede leer Mux, y el film no arranca.
 // Si existe una copia liviana (assets/video/<slug>-preview.mp4, que no va al repositorio), la vista previa usa esa.
 // La web real lee siempre de Mux.
@@ -377,10 +389,10 @@ const everything = [
 const ordered = (workOrder || everything.map((e) => e.slug)).map((slug) => everything.find((e) => e.slug === slug)).filter(Boolean);
 // Los nombres de "Selected clients & talent" llevan a su trabajo (14/12/2026, idea de Cami, OK de Manu): site.nameLinks
 // dice a qué página va cada nombre (el slug de un film, o stills-<slug> para una serie de fotos). Un nombre sin trabajo
-// en la web (Oakberry) queda como texto. Si un destino no existe, el armado se frena: mejor eso que un link muerto.
+// en la web (Oakberry), o con su trabajo guardado, queda como texto. Si un destino no existe, el armado se frena: mejor eso que un link muerto.
 const nameLink = (n) => {
   const to = (site.nameLinks || {})[n];
-  if (!to) return esc(n);
+  if (!to || hiddenSlugs.has(to)) return esc(n);
   const hit = everything.find((e) => e.href === `#${to}`);
   if (!hit) throw new Error(`nameLinks: "${n}" apunta a "${to}", que no existe`);
   return `<a href="#${to}" aria-label="${esc(n === hit.title ? n : `${n}: ${hit.title}`)}">${esc(n)}</a>`;
