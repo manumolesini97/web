@@ -18,6 +18,10 @@ const allFilms = everyFilm.filter((f) => !f.hidden);
 const bioParas = (site.bioAbout || site.bio).filter((p) => !(p && p.hidden)).map((p) => (typeof p === 'string' ? p : p.text));
 // La etiqueta de arriba de mi mail en el About (site.baseLine) va por partes, con la misma regla: una parte guardada no sale.
 const baseLine = (site.baseLine || ['London based.', 'Worldwide reach.']).filter((p) => !(p && p.hidden)).map((p) => (typeof p === 'string' ? p : p.text)).join(' ');
+// Mi mail también se puede guardar (31/12/2026, pedido de Manu): con "emailHidden": true en content.json no sale en el About
+// (ni la dirección ni "Copy address") ni en los datos para Google y las AIs. La dirección sigue anotada en site.email.
+// "Contact", arriba, sigue llevando a ese bloque, donde quedan la etiqueta e Instagram.
+const showMail = !site.emailHidden;
 const stills = everyStill.map((x) => {
   if (!hiddenSlugs.has(x.homeAfter)) return x;
   const onHome = everyFilm.filter((f) => f.home !== false);
@@ -434,7 +438,7 @@ const ld = {
       // Para las AIs, la bio completa (04/12/2026): la visible es corta (menos es más) y lo demás vive acá.
       description: site.aiAbout || site.description,
       image: `${site.url}/assets/img/${site.portrait.src}`,
-      email: `mailto:${site.email}`,
+      ...(showMail ? { email: `mailto:${site.email}` } : {}),
       sameAs: [site.instagram],
       workLocation: [{ '@type': 'Place', name: 'London' }],
       knowsLanguage: site.languages,
@@ -635,9 +639,9 @@ ${
      Antes iba arriba de la bio, pegada a "her home is the world", y se repetía en el pie. -->
 <p class="ab3-base">${esc(baseLine)}</p>
 <!-- El mail, en Aspekta (la letra del mail de Samba), al 75 % del tamaño del de Massek (04/12/2026). -->
-<a class="ab3-mail" href="mailto:${site.email}">${site.email}</a>
+${showMail ? `<a class="ab3-mail" href="mailto:${site.email}">${site.email}</a>` : ''}
 <div class="ab3-actions">
-<button type="button" class="pill-btn" id="copy" data-copy="${site.email}">Copy address</button>
+${showMail ? `<button type="button" class="pill-btn" id="copy" data-copy="${site.email}">Copy address</button>` : ''}
 <a class="ig" href="${site.instagram}">Instagram</a>
 </div>
 </div>
